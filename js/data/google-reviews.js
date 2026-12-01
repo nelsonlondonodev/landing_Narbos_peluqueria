@@ -1,12 +1,12 @@
 /**
  * AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
- * Última sincronización con Google Business Profile: 2026-11-27T08:12:18.005Z
+ * Última sincronización con Google Business Profile: 2026-12-01T11:16:47.356Z
  */
 const googleReviews = {
-    "lastSync": "2026-11-27T08:12:18.005Z",
+    "lastSync": "2026-12-01T11:16:47.356Z",
     "source": "Google Places API (Sincronizado)",
     "rating": 5,
-    "userRatingCount": 382,
+    "userRatingCount": 384,
     "reviews": [
         {
             "author": "Allyhome Manager",
@@ -26,20 +26,20 @@ const googleReviews = {
             "author": "JANETH GRANADOS CAMACHO",
             "rating": 5,
             "text": "Sencillamente espectacular la experiencia, lograron lo imposible con mi cabello, era un tono negro negro y lograron un color espectacular, Cristian es un mago. Adicionalmente tiene una mano tan suavecita q mi sensación fue como si me hicieran un masaje en todo momento. Gracias gracias, la calidad humana, la atención y la sonrisa q cada uno de los colaboradores del salón hacen q se sienta el cliente super cómodo. Muy muy recomendados",
-            "relativeTime": "en la última semana",
+            "relativeTime": "Hace una semana",
+            "verified": true
+        },
+        {
+            "author": "Mariana",
+            "rating": 5,
+            "text": "Son super amables!! Ambiente tranquilo.\nMe maquilla una chica súper querida llamada Mónica y quedé espectacular!\nYo soy crespa y la verdad quedé sorprendida cuando aproveche su servicio de definición, increíble! Al igual la persona que me atendió Martha!! Todos son un amor ❤️❤️",
+            "relativeTime": "Hace 2 meses",
             "verified": true
         },
         {
             "author": "L A",
             "rating": 5,
             "text": "Excelente trabajo en Narbo’s !! Vine para que me hicieran “alguito” para un evento que tengo hoy y quedé impresionada !  La calidad, el profesionalismo, la asesoría de Martica y Mónica y sobretodo el buen ambiente (y la música)  hacen de este salón toda una experiencia…súper recomendado !!",
-            "relativeTime": "Hace 3 meses",
-            "verified": true
-        },
-        {
-            "author": "Valentina Paez",
-            "rating": 5,
-            "text": "Nabo's salón es increíble desde el inicio hasta la salida, yo me realice un servicio de manicure y pedicure y me encantó relsultado, cumplieron mis expectativas en todo lo que quería, el servicio y la atención es espectacular muy atentas,  amables y cuidadosas con cada parte del proceso. Definitivamente volveré ✨️",
             "relativeTime": "Hace 3 meses",
             "verified": true
         }
