@@ -70,11 +70,11 @@ export const hairPageServices = Object.freeze([
         id: 6,
         category: 'hub',
         title: "Alisados Permanentes Progresivos",
-        description: "Liso natural, reducción de volumen y brillo extremo sin frizz.",
-        link: "servicios/peluqueria/tratamientos-capilares",
+        description: "Liso natural sin formol, con aminoácidos y keratina orgánica. Menos volumen y sin frizz.",
+        link: "servicios/peluqueria/alisados",
         image: "images/pages/peluqueria/lavado-spa-capilar.webp",
         price: `Desde ${masterPrices.hair.tratamientos.alisadoProgresivo}`,
-        duration: '3 - 4 horas',
+        duration: '2 - 4 horas',
         variant: "standard"
     },
     {
@@ -163,12 +163,12 @@ export const hairPageServices = Object.freeze([
     /* -------------------------------------------------------------------------- */
     {
         id: 30,
-        category: 'tratamientos',
+        category: 'alisados',
         title: "Alisado Progresivo",
-        description: "<strong>Liso natural y sin frizz.</strong> Tratamiento que alisa la onda, reduce el volumen y aporta brillo extremo. Duración de 3 a 5 meses.",
+        description: "<strong>Liso natural y sin formol.</strong> Aminoácidos y keratina orgánica que alisan la onda, reducen el volumen y quitan el frizz. Para cabello natural o con color. El precio depende del largo y la abundancia.",
         image: "images/pages/peluqueria/lavado-spa-capilar.webp",
         price: `Desde ${masterPrices.hair.tratamientos.alisadoProgresivo}`,
-        duration: '3 - 4 horas',
+        duration: '2 - 4 horas',
         reserva: true
     },
     {
@@ -345,7 +345,8 @@ const SUBPAGINAS = {
             ]
         }
     },
-    'extensiones-cabello': { categorias: ['extensiones'] }
+    'extensiones-cabello': { categorias: ['extensiones'] },
+    'alisados': { categorias: ['alisados'] }
 };
 
 export const HAIR_SUBPAGES = Object.keys(SUBPAGINAS);

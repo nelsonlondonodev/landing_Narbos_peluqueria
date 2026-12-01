@@ -41,6 +41,13 @@ export const hairSalonServices = Object.freeze([
         variant: "standard"
     },
     {
+        title: "Alisados",
+        description: "Sin formol, con aminoácidos y keratina orgánica, para cabello natural o con color.",
+        link: "servicios/peluqueria/alisados",
+        image: "images/pages/peluqueria/lavado-spa-capilar.webp",
+        variant: "standard"
+    },
+    {
         title: "Extensiones",
         description: "Cabello natural punto a punto, adhesivo o cortina invisible.",
         link: "servicios/peluqueria/extensiones-cabello",

@@ -632,6 +632,32 @@ export const pagesData = Object.freeze({
             }
         ]
     },
+    // Sin fotos propias todavía: hero con la del lavado capilar y sin galería hasta
+    // que Jimena mande las de antes y después.
+    'alisados': {
+        hero: {
+            eyebrow: "Peluquería · Chía",
+            title: "Alisados sin formol <span class=\"text-brand-green\">en Chía</span>",
+            subtitle: "Aminoácidos y keratina orgánica para un liso natural, en cabello natural o con color.",
+            imageSrc: "images/pages/peluqueria/lavado-spa-capilar.webp",
+            imageSrcMobile: "images/pages/peluqueria/lavado-spa-capilar-mobile.webp",
+            imageAlt: "Lavado capilar en Narbo's Salón Spa, Chía",
+            breadcrumb: "Alisados",
+            ctaMessage: "Hola, vengo de la página de alisados de la web de Narbo's y quiero agendar una valoración"
+        },
+        metaTitle: "Alisados sin Formol en Chía | Narbo's Salón Spa",
+        metaDescription: "Alisados sin formol en Chía con aminoácidos y keratina orgánica, para cabello natural o con color. Desde $420.000 según largo y abundancia; de 2 a 4 horas.",
+        video: {
+            id: 'QHgV5Pr6PqM',
+            headingId: 'alisados-video-title',
+            heading: 'Así queda un <span class="text-brand-green">alisado real</span>',
+            body: 'Un alisado de aminoácidos sin formol en una clienta con mechas: cabello liso, con brillo y manejable desde el primer peinado.',
+            ctaLabel: 'Agendar mi valoración',
+            ctaMessage: 'Hola, vi el video del alisado en su web y quiero agendar una valoración.',
+            alt: "Alisado de aminoácidos sin formol en Narbo's Salón Spa Chía",
+            ariaLabel: 'Reproducir video: Alisado de Aminoácidos sin Formol en Chía'
+        }
+    },
     'tratamientos-capilares': {
         hero: {
             eyebrow: "Peluquería · Chía",
@@ -644,7 +670,7 @@ export const pagesData = Object.freeze({
             ctaMessage: "Hola, vengo de la página de tratamientos capilares de la web de Narbo's y quiero agendar una cita"
         },
         metaTitle: "Tratamientos capilares en Chía: keratina y botox | Narbo's",
-        metaDescription: "Recuperación capilar en Chía y Cajicá: keratina, botox capilar, tratamientos intensivos y alisados progresivos. Diagnóstico del cabello antes de tratar.",
+        metaDescription: "Recuperación capilar en Chía y Cajicá: keratina, botox capilar y tratamientos intensivos. Diagnóstico del cabello antes de tratar.",
         video: {
             id: 'awhFr49nfpI',
             // La portada de la edición (una sola foto, «Masaje»), 9:16 nativa.

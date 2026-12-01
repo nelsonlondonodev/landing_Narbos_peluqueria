@@ -157,6 +157,17 @@ export const videoCatalog = [
         thumbnailUrl: getYouTubeThumbnail('tuJcoHSWLDM', 'maxresdefault')
     },
     {
+        id: 'QHgV5Pr6PqM',
+        orientation: 'horizontal',   // apaisado, no es un short (/shorts/ redirige)
+        // Fuera de la galería de la home mientras se mide el botón «Ver más» (hasta el
+        // 2026-12-27); vive en la página de alisados.
+        excludeFromGallery: true,
+        title: "Alisado de Aminoácidos sin Formol en Chía",
+        description: "Así queda un alisado de aminoácidos real, sin formol: cabello liso, con brillo y manejable en una clienta con mechas. Narbo's Salón Spa, Chía.",
+        uploadDate: "2026-08-31T12:24:50-05:00",
+        thumbnailUrl: getYouTubeThumbnail('QHgV5Pr6PqM', 'maxresdefault')
+    },
+    {
         id: 'swn-iS5gujQ',
         orientation: 'horizontal',   // se publicó apaisado: el 9:16 original va con relleno difuminado
         excludeFromGallery: true,    // vive en `nosotros`, no en la parrilla de transformaciones
