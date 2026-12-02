@@ -23,6 +23,7 @@ const H1_ESPERADOS = Object.freeze({
     'color-tinturas-cabello': 'Tinturas y Color en Chía',
     'cortes-de-pelo': 'Cortes de Pelo en Chía y Cajicá | Estilo y Tendencia',
     'extensiones-cabello': 'Extensiones de cabello natural en Chía',
+    alisados: 'Alisados sin formol en Chía',
     'tratamientos-capilares': 'Tratamientos Capilares y Recuperación',
     'unas-spa': 'Salón de Uñas en Chía',
     'manicure-pedicure': 'Manicure y Pedicure Spa en Chía',

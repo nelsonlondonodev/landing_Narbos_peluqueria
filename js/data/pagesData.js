@@ -1,3 +1,6 @@
+import { fotoAlisado } from './fotoAlisado.js';
+import { masterPrices } from './masterPrices.js';
+
 /**
  * @typedef {Object} HeroData
  * @property {string} title - Título H1 de la página.
@@ -580,7 +583,7 @@ export const pagesData = Object.freeze({
             ctaMessage: "Hola, vengo de la página de extensiones de la web de Narbo's y quiero agendar una cita"
         },
         metaTitle: "Extensiones de Cabello Natural en Chía | Narbo's Salón Spa",
-        metaDescription: "Extensiones de cabello natural en Chía: punto a punto desde $18.000 por punto, adhesivo desde $160.000 el par y cortina invisible. Mantenimiento y retiro.",
+        metaDescription: `Extensiones de cabello natural en Chía: punto a punto desde ${masterPrices.hair.extensiones.porPunto} por punto, adhesivo desde ${masterPrices.hair.extensiones.adhesivoPar} el par y cortina invisible. Mantenimiento y retiro.`,
         video: {
             id: 'tuJcoHSWLDM',
             headingId: 'extensiones-video-title',
@@ -632,6 +635,31 @@ export const pagesData = Object.freeze({
             }
         ]
     },
+    // Foto provisional (un botox capilar): ver `fotoAlisado`.
+    'alisados': {
+        hero: {
+            eyebrow: "Peluquería · Chía",
+            title: "Alisados sin formol <span class=\"text-brand-green\">en Chía</span>",
+            subtitle: "Aminoácidos y keratina orgánica para un liso natural, en cabello natural o con color.",
+            imageSrc: fotoAlisado.hero,
+            imageSrcMobile: fotoAlisado.heroMobile,
+            imageAlt: fotoAlisado.alt,
+            breadcrumb: "Alisados",
+            ctaMessage: "Hola, vengo de la página de alisados de la web de Narbo's y quiero agendar una valoración"
+        },
+        metaTitle: "Alisados sin Formol en Chía | Narbo's Salón Spa",
+        metaDescription: `Alisados sin formol en Chía con aminoácidos y keratina orgánica, para cabello natural o con color. Desde ${masterPrices.hair.tratamientos.alisadoProgresivo} según largo y abundancia; de 2 a 4 horas.`,
+        video: {
+            id: 'QHgV5Pr6PqM',
+            headingId: 'alisados-video-title',
+            heading: 'Así queda un <span class="text-brand-green">alisado real</span>',
+            body: 'Un alisado de aminoácidos sin formol en una clienta con mechas: cabello liso, con brillo y manejable desde el primer peinado.',
+            ctaLabel: 'Agendar mi valoración',
+            ctaMessage: 'Hola, vi el video del alisado en su web y quiero agendar una valoración.',
+            alt: "Alisado de aminoácidos sin formol en Narbo's Salón Spa Chía",
+            ariaLabel: 'Reproducir video: Alisado de Aminoácidos sin Formol en Chía'
+        }
+    },
     'tratamientos-capilares': {
         hero: {
             eyebrow: "Peluquería · Chía",
@@ -644,7 +672,7 @@ export const pagesData = Object.freeze({
             ctaMessage: "Hola, vengo de la página de tratamientos capilares de la web de Narbo's y quiero agendar una cita"
         },
         metaTitle: "Tratamientos capilares en Chía: keratina y botox | Narbo's",
-        metaDescription: "Recuperación capilar en Chía y Cajicá: keratina, botox capilar, tratamientos intensivos y alisados progresivos. Diagnóstico del cabello antes de tratar.",
+        metaDescription: "Recuperación capilar en Chía y Cajicá: keratina, botox capilar y tratamientos intensivos. Diagnóstico del cabello antes de tratar.",
         video: {
             id: 'awhFr49nfpI',
             // La portada de la edición (una sola foto, «Masaje»), 9:16 nativa.

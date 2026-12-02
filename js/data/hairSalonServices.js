@@ -1,3 +1,5 @@
+import { fotoAlisado } from './fotoAlisado.js';
+
 /**
  * @typedef {Object} HairSalonService
  * @property {string} title - Título del servicio.
@@ -38,6 +40,14 @@ export const hairSalonServices = Object.freeze([
         description: "Recuperación profunda, keratinas, cirugía capilar y botox.",
         link: "servicios/peluqueria/tratamientos-capilares",
         image: "images/pages/peluqueria/lavado-cabello-spa-capilar-narbos-salon-chia.webp",
+        variant: "standard"
+    },
+    {
+        title: "Alisados",
+        description: "Sin formol, con aminoácidos y keratina orgánica, para cabello natural o con color.",
+        link: "servicios/peluqueria/alisados",
+        image: fotoAlisado.tarjeta,
+        imageAlt: fotoAlisado.alt,
         variant: "standard"
     },
     {

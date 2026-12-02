@@ -6,6 +6,18 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 💇‍♀️ Página de alisados y precios que no se quedan viejos v2.8.87 (2 de diciembre de 2026)
+
+*   **Página nueva de alisados** (`/servicios/peluqueria/alisados`): sin formol, con aminoácidos y keratina orgánica, de 2 a 4 horas y desde $420.000, con preguntas frecuentes, el vídeo del alisado real y enlaces desde el menú, el hub, tratamientos capilares y el artículo de alisados (`0df7295`).
+*   **Alisados, diseño**: foto real del salón (provisional) en el hero y las tarjetas, con un texto alternativo que no la presenta como alisado; en escritorio el texto y la tarjeta van en dos columnas y la página alterna las imágenes a un lado y a otro (`14cd873`, `bee46ab`, `2f5e9ad`, `1aab038`).
+*   **Galería del inicio**: la encabeza el Short del botox capilar (`f8d040a`).
+*   **Precios siempre al día**: la publicación se cancela si un precio escrito en el texto, en un `Offer` del schema o en una tarjeta deja de coincidir con la lista maestra; las tarjetas y los `Offer` toman su precio de ella (`0a16f72`, `5a5f3b1`, `66baeeb`).
+*   **Schema**: los precios «Desde» se publican como mínimo (`minPrice`), no como tarifa exacta (`191079f`).
+*   **Datos**: horarios y reseñas (384) sincronizados con Google (`470e51d`); la foto del alisado y el formato «Desde» en un solo sitio (`4f594bf`).
+*   **Versión**: `v2.8.87`.
+
+---
+
 ## 🖼️ Imagen para compartir de contacto v2.8.86 (28 de noviembre de 2026)
 
 *   **Fallo corregido**: al compartir la página de contacto no salía foto, porque la imagen enlazada ya no existía; ahora es la de la recepción (`dbba404`).

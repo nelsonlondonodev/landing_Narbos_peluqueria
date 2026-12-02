@@ -25,14 +25,23 @@ test('la carta se declara en las ofertas, pero no entra en el grid de tarjetas',
 });
 
 test('la oferta del schema lleva el importe solo cuando el precio trae cifras', () => {
-    const conPrecio = hairOfferSchema({ title: 'Quinoa 911', description: '<strong>Repara</strong>', price: 'Desde $120.000' });
+    const fijo = hairOfferSchema({ title: 'Shampoo', description: 'Texto', price: '$12.000' });
+    const desde = hairOfferSchema({ title: 'Quinoa 911', description: '<strong>Repara</strong>', price: 'Desde $120.000' });
     const sinPrecio = hairOfferSchema({ title: 'Cortina Invisible', description: 'Texto', price: 'Según valoración' });
 
-    assert.equal(conPrecio.price, '120000');
-    assert.equal(conPrecio.priceCurrency, 'COP');
-    assert.equal(conPrecio.itemOffered.description, 'Repara');
+    assert.equal(fijo.price, '12000');
+    assert.equal(fijo.priceCurrency, 'COP');
+    assert.equal(desde.itemOffered.description, 'Repara');
     assert.equal('price' in sinPrecio, false);
     assert.equal('priceCurrency' in sinPrecio, false);
+    assert.equal('priceSpecification' in sinPrecio, false);
+});
+
+test('un precio «Desde» va como mínimo, no como precio exacto', () => {
+    const desde = hairOfferSchema({ title: 'Balayage', description: 'Texto', price: 'Desde $450.000' });
+
+    assert.equal('price' in desde, false);
+    assert.deepEqual(desde.priceSpecification, { '@type': 'PriceSpecification', minPrice: '450000', priceCurrency: 'COP' });
 });
 
 test('las páginas sin carta ofrecen lo mismo que sus tarjetas', () => {

@@ -110,8 +110,11 @@
               "name": "Uñas Acrílicas Profesionales",
               "description": "Extensiones resistentes y duraderas esculpidas con productos de alta gama (Organic Nails). Precio base para básicas; diseño aparte."
             },
-            "price": "160000",
-            "priceCurrency": "COP"
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": "{{precio:nails.extensiones.acrilicas}}",
+              "priceCurrency": "COP"
+            }
           },
           {
             "@type": "Offer",
@@ -120,8 +123,11 @@
               "name": "Uñas en Polygel / Acrigel",
               "description": "Técnica híbrida ligera y resistente con acabado ultra natural. Precio base para básicas; diseño aparte."
             },
-            "price": "130000",
-            "priceCurrency": "COP"
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": "{{precio:nails.extensiones.poligel}}",
+              "priceCurrency": "COP"
+            }
           },
           {
             "@type": "Offer",
@@ -138,7 +144,7 @@
               "name": "Uñas Press On",
               "description": "Sistema rápido de extensión con acabado natural y aplicación semipermanente."
             },
-            "price": "130000",
+            "price": "{{precio:nails.extensiones.pressOn}}",
             "priceCurrency": "COP"
           },
           {
@@ -148,8 +154,11 @@
               "name": "Nail Art y Diseños Personalizados",
               "description": "Diseños artísticos a mano alzada: animal print, minimalista, 3D, cat eye y tendencias 2026."
             },
-            "price": "3000",
-            "priceCurrency": "COP"
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": "{{precio:nails.disenos.nailArt}}",
+              "priceCurrency": "COP"
+            }
           }
         ]
       }

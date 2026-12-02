@@ -73,7 +73,7 @@
             "aggregateRating": {
               "@type": "AggregateRating",
               "ratingValue": "5.0",
-              "reviewCount": "382"
+              "reviewCount": "384"
             },
             "address": {
               "@type": "PostalAddress",
@@ -108,8 +108,11 @@
                     "description": "Luce espectacular en tus eventos. Maquillaje de alta duración adaptado a tus facciones y tipo de piel.",
                     "offers": {
                       "@type": "Offer",
-                      "price": "120000",
-                      "priceCurrency": "COP"
+                      "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": "{{precio:makeup.social}}",
+                        "priceCurrency": "COP"
+                      }
                     }
                   }
                 },
@@ -129,8 +132,11 @@
                     "description": "Look natural y elegante ideal para reuniones importantes, fotos corporativas o el día a día.",
                     "offers": {
                       "@type": "Offer",
-                      "price": "95000",
-                      "priceCurrency": "COP"
+                      "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": "{{precio:makeup.diario}}",
+                        "priceCurrency": "COP"
+                      }
                     }
                   }
                 }

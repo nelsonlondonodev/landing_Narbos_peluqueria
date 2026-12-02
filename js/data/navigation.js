@@ -25,6 +25,7 @@ export const getMenuCategories = () => [
             { label: "Balayage y Mechas", link: "servicios/peluqueria/balayage-mechas" },
             { label: "Color y Tinturas", link: "servicios/peluqueria/color-tinturas-cabello" },
             { label: "Tratamientos", link: "servicios/peluqueria/tratamientos-capilares" },
+            { label: "Alisados", link: "servicios/peluqueria/alisados" },
             { label: "Extensiones", link: "servicios/peluqueria/extensiones-cabello" }
         ]
     },

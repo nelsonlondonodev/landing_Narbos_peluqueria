@@ -3,6 +3,19 @@
  * Fuente única de verdad para los precios de servicios.
  * Se exporta como objeto congelado para prevenir modificaciones accidentales.
  */
+/**
+ * Un precio como mínimo: «Desde $420.000».
+ *
+ * La palabra no es solo texto: `hairOfferSchema` publica en el schema un `minPrice` en
+ * vez de un `price` cuando la tarjeta empieza por ella. Formato e intérprete viven aquí
+ * juntos para que no se separen.
+ * @param {string} precio - Un precio de `masterPrices`.
+ */
+export const desde = precio => `Desde ${precio}`;
+
+/** Si el texto de una tarjeta anuncia un mínimo (lo que escribe `desde`). */
+export const esDesde = (texto = '') => /^\s*desde\b/i.test(texto);
+
 export const masterPrices = Object.freeze({
     nails: {
         manicura: {
@@ -49,7 +62,8 @@ export const masterPrices = Object.freeze({
         color: {
             tintes: '$200.000', // Desde
             balayage: '$450.000', // Desde
-            iluminaciones: '$320.000' // Desde
+            iluminaciones: '$320.000', // Desde
+            retoqueRaiz: '$120.000' // Desde; el de la tarjeta desde feb-2026, Nelson lo dio por bueno el 2026-12-02
         },
         tratamientos: {
             alisadoProgresivo: '$420.000', // Desde, con aminoácidos
@@ -75,7 +89,8 @@ export const masterPrices = Object.freeze({
         extensiones: {
             porPunto: '$18.000', // Desde
             adhesivoPar: '$160.000', // Desde
-            mantenimientoPunto: '$4.000' // Desde; entre 4.000 y 5.000 por punto
+            mantenimientoPunto: '$4.000', // Desde; entre 4.000 y 5.000 por punto
+            mantenimientoPuntoHasta: '$5.000' // Tope de ese rango, que la FAQ publica
         }
     },
     makeup: {

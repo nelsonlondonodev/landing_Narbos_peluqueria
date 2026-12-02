@@ -157,6 +157,17 @@ export const videoCatalog = [
         thumbnailUrl: getYouTubeThumbnail('tuJcoHSWLDM', 'maxresdefault')
     },
     {
+        id: 'QHgV5Pr6PqM',
+        orientation: 'horizontal',   // apaisado, no es un short (/shorts/ redirige)
+        // Fuera de la galería de la home mientras se mide el botón «Ver más» (hasta el
+        // 2026-12-27); vive en la página de alisados.
+        excludeFromGallery: true,
+        title: "Alisado de Aminoácidos sin Formol en Chía",
+        description: "Así queda un alisado de aminoácidos real, sin formol: cabello liso, con brillo y manejable en una clienta con mechas. Narbo's Salón Spa, Chía.",
+        uploadDate: "2026-08-31T12:24:50-05:00",
+        thumbnailUrl: getYouTubeThumbnail('QHgV5Pr6PqM', 'maxresdefault')
+    },
+    {
         id: 'swn-iS5gujQ',
         orientation: 'horizontal',   // se publicó apaisado: el 9:16 original va con relleno difuminado
         excludeFromGallery: true,    // vive en `nosotros`, no en la parrilla de transformaciones
@@ -216,6 +227,15 @@ export const videoCatalog = [
         uploadDate: "2026-11-27T03:06:43-05:00",
         // Miniatura propia (la portada antes/después), como `iwFafry7iWk`.
         thumbnailUrl: getYouTubeThumbnail('sIE44s_NKvc', 'maxresdefault')
+    },
+    {
+        id: '2e7Ez6TS-lM',
+        title: "Botox Capilar: del Frizz a un Liso con Brillo en Chía",
+        description: "De unas puntas abiertas, con frizz y sin brillo, a un cabello liso, suave y con brillo tras un botox capilar. Narbo's Salón Spa, Chía.",
+        uploadDate: "2026-12-02T02:02:27-05:00",
+        // Solo en la galería de la home: tratamientos capilares conserva el del masaje.
+        // Miniatura propia (la portada antes/después, «Botox»).
+        thumbnailUrl: getYouTubeThumbnail('2e7Ez6TS-lM', 'maxresdefault')
     }
 ];
 
