@@ -634,16 +634,16 @@ export const pagesData = Object.freeze({
             }
         ]
     },
-    // Sin fotos propias todavía: hero con la del lavado capilar y sin galería hasta
-    // que Jimena mande las de antes y después.
+    // Foto provisional: es un botox capilar, no un alisado (Jimena la mandó para esta
+    // página). El alt no la presenta como alisado; cambiarla cuando llegue una de alisado.
     'alisados': {
         hero: {
             eyebrow: "Peluquería · Chía",
             title: "Alisados sin formol <span class=\"text-brand-green\">en Chía</span>",
             subtitle: "Aminoácidos y keratina orgánica para un liso natural, en cabello natural o con color.",
-            imageSrc: "images/pages/peluqueria/lavado-spa-capilar.webp",
-            imageSrcMobile: "images/pages/peluqueria/lavado-spa-capilar-mobile.webp",
-            imageAlt: "Lavado capilar en Narbo's Salón Spa, Chía",
+            imageSrc: "images/pages/peluqueria/cabello-liso-brillo-narbos-chia.webp",
+            imageSrcMobile: "images/pages/peluqueria/cabello-liso-brillo-narbos-chia-mobile.webp",
+            imageAlt: "Cabello liso y con brillo en Narbo's Salón Spa, Chía",
             breadcrumb: "Alisados",
             ctaMessage: "Hola, vengo de la página de alisados de la web de Narbo's y quiero agendar una valoración"
         },

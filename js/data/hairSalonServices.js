@@ -44,7 +44,7 @@ export const hairSalonServices = Object.freeze([
         title: "Alisados",
         description: "Sin formol, con aminoácidos y keratina orgánica, para cabello natural o con color.",
         link: "servicios/peluqueria/alisados",
-        image: "images/pages/peluqueria/lavado-spa-capilar.webp",
+        image: "images/pages/peluqueria/cabello-liso-brillo-narbos-chia-tarjeta.webp",
         variant: "standard"
     },
     {
