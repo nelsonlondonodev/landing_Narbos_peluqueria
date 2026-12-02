@@ -49,7 +49,8 @@ export const masterPrices = Object.freeze({
         color: {
             tintes: '$200.000', // Desde
             balayage: '$450.000', // Desde
-            iluminaciones: '$320.000' // Desde
+            iluminaciones: '$320.000', // Desde
+            retoqueRaiz: '$120.000' // Desde; el de la tarjeta desde feb-2026, Nelson lo dio por bueno el 2026-12-02
         },
         tratamientos: {
             alisadoProgresivo: '$420.000', // Desde, con aminoácidos

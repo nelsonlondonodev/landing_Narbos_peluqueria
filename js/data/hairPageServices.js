@@ -40,7 +40,7 @@ export const hairPageServices = Object.freeze([
         description: "Color uniforme y vibrante. Cubrimiento de canas y cambio total de color.",
         link: "servicios/peluqueria/color-tinturas-cabello",
         image: "images/pages/peluqueria/cubrimiento-de-canas-natural.webp",
-        price: 'Desde $200.000',
+        price: `Desde ${masterPrices.hair.color.tintes}`,
         duration: '2 horas',
         variant: "standard"
     },
@@ -51,7 +51,7 @@ export const hairPageServices = Object.freeze([
         description: "Degradado natural y luminoso. La técnica experta para rubios soñados.",
         link: "servicios/peluqueria/balayage-mechas",
         image: "images/pages/peluqueria/balayage-rubio-perfecto-ondas-chia-narbos.webp",
-        price: 'Desde $450.000',
+        price: `Desde ${masterPrices.hair.color.balayage}`,
         duration: '4 - 6 horas',
         variant: "standard"
     },
@@ -62,7 +62,7 @@ export const hairPageServices = Object.freeze([
         description: "Destellos sutiles de luz (Babylights) para dar dimensión sin cambios drásticos.",
         link: "servicios/peluqueria/balayage-mechas",
         image: "images/pages/peluqueria/imagen-balayage_chia.webp",
-        price: 'Desde $320.000',
+        price: `Desde ${masterPrices.hair.color.iluminaciones}`,
         duration: '3 - 5 horas',
         variant: "standard"
     },
@@ -123,7 +123,7 @@ export const hairPageServices = Object.freeze([
         title: "Balayage",
         description: "<strong>Degradado natural y luminoso.</strong> Técnica a mano alzada para crear un efecto de barrido de color. Incluye decoloración, matizante y tratamiento post-color.",
         image: "images/pages/peluqueria/balayage-rubio-perfecto-ondas-chia-narbos.webp",
-        price: 'Desde $450.000',
+        price: `Desde ${masterPrices.hair.color.balayage}`,
         duration: '4 - 6 horas',
         reserva: true
     },
@@ -133,7 +133,7 @@ export const hairPageServices = Object.freeze([
         title: "Babylights / Iluminaciones",
         description: "<strong>Destellos sutiles de luz.</strong> Mechas muy finas que imitan el brillo natural del sol en el cabello. Ideales para dar dimensión sin cambios drásticos.",
         image: "images/pages/peluqueria/imagen-balayage_chia.webp",
-        price: 'Desde $320.000',
+        price: `Desde ${masterPrices.hair.color.iluminaciones}`,
         duration: '3 - 5 horas',
         reserva: true
     },
@@ -143,7 +143,7 @@ export const hairPageServices = Object.freeze([
         title: "Aplicación de tintes",
         description: "<strong>Color uniforme y vibrante.</strong> Aplicación de tinte global de raíz a puntas. Usamos marcas premium como Wella y L'Oréal para cuidar tu fibra.",
         image: "images/pages/peluqueria/cubrimiento-de-canas-natural.webp",
-        price: 'Desde $200.000',
+        price: `Desde ${masterPrices.hair.color.tintes}`,
         duration: '2 horas',
         reserva: true
     },
@@ -153,7 +153,7 @@ export const hairPageServices = Object.freeze([
         title: "Retoque de Raíz",
         description: "<strong>Mantén tu color perfecto.</strong> Aplicación de tinte solo en el crecimiento (máximo 3cm). Incluye lavado y secado.",
         image: "images/pages/peluqueria/retoque-de-raiz-tinte.webp",
-        price: 'Desde $120.000',
+        price: `Desde ${masterPrices.hair.color.retoqueRaiz}`,
         duration: '90 min',
         reserva: true
     },

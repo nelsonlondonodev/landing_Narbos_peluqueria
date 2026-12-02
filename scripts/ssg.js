@@ -847,11 +847,41 @@ function permitirImagenGrande(document) {
     meta.setAttribute('content', content.trim() ? `${content}, ${IMAGEN_GRANDE}` : IMAGEN_GRANDE);
 }
 
+/**
+ * Sustituye cada `{{precio:ruta}}` de los `Offer` escritos a mano por la cifra de
+ * `masterPrices`, y rechaza los que siguen trayendo el número a mano.
+ *
+ * `checkPreciosMarcado` solo puede comprobar que el número exista en la lista, porque
+ * en el JSON-LD no hay nada que diga de qué servicio es: si el masaje relajante sube y
+ * el `Offer` se queda en la cifra vieja, que coincide con la de otro servicio, pasa.
+ * Con la ruta escrita en el propio `Offer`, el precio publicado es el de ese servicio
+ * por construcción. Se mira el HTML tal como llega del repo: los catálogos de
+ * peluquería se inyectan después, ya con su cifra, desde los mismos datos.
+ *
+ * @returns {{ html: string, issues: string[] }}
+ */
+function resolverPreciosOffer(html, pagePath) {
+    const issues = [...html.matchAll(/"price"\s*:\s*"(\d+)"/g)].map(([, precio]) =>
+        `${pagePath}: Offer con price "${precio}" escrito a mano; usa "{{precio:ruta}}"`
+    );
+
+    const resuelto = html.replace(/\{\{precio:([\w.]+)\}\}/g, (token, ruta) => {
+        const precio = precioMaestro(ruta);
+        if (typeof precio === 'string') return precio.replace(/\D/g, '');
+        issues.push(`${pagePath}: ${token} no existe en masterPrices`);
+        return token;
+    });
+
+    return { html: resuelto, issues };
+}
+
 async function processPage(pageConfig) {
     const fullPath = path.join(DIST_DIR, pageConfig.path);
     if (!fs.existsSync(fullPath)) return;
 
-    const html = fs.readFileSync(fullPath, 'utf8');
+    const { html, issues: precioIssues } = resolverPreciosOffer(
+        fs.readFileSync(fullPath, 'utf8'), pageConfig.path
+    );
     const dom = new JSDOM(html);
     const { document } = dom.window;
 
@@ -892,7 +922,7 @@ async function processPage(pageConfig) {
 
     fs.writeFileSync(fullPath, dom.serialize(), 'utf8');
 
-    return { videoIssue, catalogIssue, faqIssues, breadcrumbIssues: checkBreadcrumbs(document, pageConfig.path) };
+    return { videoIssue, catalogIssue, faqIssues, precioIssues, breadcrumbIssues: checkBreadcrumbs(document, pageConfig.path) };
 }
 
 
@@ -1716,11 +1746,13 @@ async function runSSG() {
     const catalogIssues = [];
     const faqIssues = [];
     const breadcrumbIssues = [];
+    const precioIssues = [];
 
     for (const page of pages) {
         try {
-            const { videoIssue, catalogIssue, faqIssues: faqs, breadcrumbIssues: crumbs } = await processPage(page);
+            const { videoIssue, catalogIssue, faqIssues: faqs, precioIssues: precios, breadcrumbIssues: crumbs } = await processPage(page);
             faqIssues.push(...faqs);
+            precioIssues.push(...precios);
             if (videoIssue) videoIssues.push(videoIssue);
             if (catalogIssue) catalogIssues.push(catalogIssue);
             breadcrumbIssues.push(...crumbs);
@@ -1840,6 +1872,11 @@ async function runSSG() {
             titulo: 'Offers del JSON-LD con un precio que ya no existe',
             issues: checkPreciosMarcado(),
             motivo: 'ese número es el que Google publica en el fragmento de producto, donde se lee antes de entrar en la página.'
+        },
+        {
+            titulo: 'Offers escritos a mano sin ruta en masterPrices',
+            issues: precioIssues,
+            motivo: 'sin la ruta, el precio del Offer no está atado a su servicio y puede quedarse viejo con un número que la lista todavía tiene para otro.'
         },
         {
             titulo: 'Precios escritos en el texto que ya no están en masterPrices',
