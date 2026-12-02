@@ -861,7 +861,7 @@ function permitirImagenGrande(document) {
  * @returns {{ html: string, issues: string[] }}
  */
 function resolverPreciosOffer(html, pagePath) {
-    const issues = [...html.matchAll(/"price"\s*:\s*"(\d+)"/g)].map(([, precio]) =>
+    const issues = [...html.matchAll(/"(?:price|minPrice)"\s*:\s*"(\d+)"/g)].map(([, precio]) =>
         `${pagePath}: Offer con price "${precio}" escrito a mano; usa "{{precio:ruta}}"`
     );
 
@@ -1410,7 +1410,8 @@ function checkPreciosVisibles() {
  * el corte y el arreglo de barba, que nunca llegaron a la lista maestra.
  */
 function checkPreciosMarcado() {
-    const OFFER_PRICE_RE = /"price"\s*:\s*"(\d+)"/g;
+    // `minPrice` es el precio de los «Desde» (ver `hairOfferSchema`): se vigila igual.
+    const OFFER_PRICE_RE = /"(?:price|minPrice)"\s*:\s*"(\d+)"/g;
     const catalogo = catalogoDePrecios();
     const issues = [];
 

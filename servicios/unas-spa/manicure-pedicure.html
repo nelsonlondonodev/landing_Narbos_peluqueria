@@ -86,8 +86,11 @@
               "@type": "Service",
               "name": "Manicura Tradicional"
             },
-            "price": "{{precio:nails.manicura.tradicional}}",
-            "priceCurrency": "COP"
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": "{{precio:nails.manicura.tradicional}}",
+              "priceCurrency": "COP"
+            }
           },
           {
             "@type": "Offer",
@@ -95,8 +98,11 @@
               "@type": "Service",
               "name": "Manicura Semipermanente"
             },
-            "price": "{{precio:nails.manicura.semipermanente}}",
-            "priceCurrency": "COP"
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": "{{precio:nails.manicura.semipermanente}}",
+              "priceCurrency": "COP"
+            }
           },
           {
             "@type": "Offer",

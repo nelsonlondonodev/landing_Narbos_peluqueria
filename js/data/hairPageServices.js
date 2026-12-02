@@ -415,10 +415,16 @@ export function hairOffersFor(pagina) {
 /**
  * Un servicio como `Offer` del JSON-LD. El precio solo sale si el texto trae cifras:
  * «Según valoración» se anuncia sin `price`, nunca con uno vacío.
+ *
+ * «Desde $450.000» es un mínimo, no la tarifa: `price` lo declararía como precio exacto,
+ * así que esos van como `priceSpecification` con `minPrice`, que es lo que dice la tarjeta.
  * @param {{ title: string, description: string, price?: string }} item
  */
 export function hairOfferSchema(item) {
     const importe = item.price?.replace(/\D/g, '') ?? '';
+    const precio = /^\s*desde/i.test(item.price ?? '')
+        ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: importe, priceCurrency: 'COP' } }
+        : { price: importe, priceCurrency: 'COP' };
     return {
         '@type': 'Offer',
         itemOffered: {
@@ -426,6 +432,6 @@ export function hairOfferSchema(item) {
             name: item.title,
             description: item.description.replace(/<[^>]+>/g, '')
         },
-        ...(importe && { price: importe, priceCurrency: 'COP' })
+        ...(importe && precio)
     };
 }

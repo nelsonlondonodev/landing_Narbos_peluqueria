@@ -108,8 +108,11 @@
                     "description": "Luce espectacular en tus eventos. Maquillaje de alta duración adaptado a tus facciones y tipo de piel.",
                     "offers": {
                       "@type": "Offer",
-                      "price": "{{precio:makeup.social}}",
-                      "priceCurrency": "COP"
+                      "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": "{{precio:makeup.social}}",
+                        "priceCurrency": "COP"
+                      }
                     }
                   }
                 },
@@ -129,8 +132,11 @@
                     "description": "Look natural y elegante ideal para reuniones importantes, fotos corporativas o el día a día.",
                     "offers": {
                       "@type": "Offer",
-                      "price": "{{precio:makeup.diario}}",
-                      "priceCurrency": "COP"
+                      "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": "{{precio:makeup.diario}}",
+                        "priceCurrency": "COP"
+                      }
                     }
                   }
                 }
