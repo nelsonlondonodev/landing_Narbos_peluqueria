@@ -227,6 +227,15 @@ export const videoCatalog = [
         uploadDate: "2026-11-27T03:06:43-05:00",
         // Miniatura propia (la portada antes/después), como `iwFafry7iWk`.
         thumbnailUrl: getYouTubeThumbnail('sIE44s_NKvc', 'maxresdefault')
+    },
+    {
+        id: '2e7Ez6TS-lM',
+        title: "Botox Capilar: del Frizz a un Liso con Brillo en Chía",
+        description: "De unas puntas abiertas, con frizz y sin brillo, a un cabello liso, suave y con brillo tras un botox capilar. Narbo's Salón Spa, Chía.",
+        uploadDate: "2026-12-02T02:02:27-05:00",
+        // Solo en la galería de la home: tratamientos capilares conserva el del masaje.
+        // Miniatura propia (la portada antes/después, «Botox»).
+        thumbnailUrl: getYouTubeThumbnail('2e7Ez6TS-lM', 'maxresdefault')
     }
 ];
 
