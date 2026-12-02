@@ -205,19 +205,23 @@
           <!-- Sección 1: Introducción y tarjeta (hairPageServices, categoría «alisados») -->
           <section class="relative z-10 bg-white pt-16 md:pt-24 pb-16 md:pb-24 overflow-x-hidden">
             <div class="container mx-auto px-6 max-w-screen-xl">
-                <div class="text-center mb-16" data-animation="fadeInUp">
+                <!-- Texto y tarjeta en dos columnas desde lg: la tarjeta toma su ancho (24rem) y el
+                     texto el resto. En móvil se apilan como antes. -->
+                <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center lg:gap-16">
+                <div class="text-center lg:text-left" data-animation="fadeInUp">
                   <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-6">
                     Alisado con aminoácidos y keratina orgánica
                   </h2>
-                  <p class="text-lg text-gray-700 max-w-2xl mx-auto">
+                  <p class="text-lg text-gray-700 max-w-2xl mx-auto lg:mx-0">
                     Ninguno de nuestros alisados lleva <strong>formol</strong>. Trabajamos con <strong>aminoácidos y keratina orgánica</strong>, y tenemos uno que sirve tanto para cabello natural como para cabello con color. El servicio dura <strong>entre 2 y 4 horas</strong> y el precio depende del largo y la abundancia de tu cabello.
                   </p>
-                  <p class="text-lg text-gray-700 max-w-2xl mx-auto mt-4">
+                  <p class="text-lg text-gray-700 max-w-2xl mx-auto lg:mx-0 mt-4">
                     ¿Dudas entre keratina, aminoácidos u orgánico? Te lo explicamos en nuestra <a href="../../blog/articles/alisados-cabello-chia" class="text-brand-green font-semibold hover:underline">guía de alisados</a>. Si lo que buscas es recuperar el cabello sin alisarlo, mira nuestros <a href="tratamientos-capilares" class="text-brand-green font-semibold hover:underline">tratamientos capilares</a>.
                   </p>
                 </div>
     
-                <div id="hair-services-grid" class="grid gap-8 max-w-sm mx-auto">
+                <div id="hair-services-grid" class="grid gap-8 w-full max-w-sm mx-auto">
+                </div>
                 </div>
             </div>
           </section>
