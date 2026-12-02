@@ -1396,6 +1396,41 @@ function checkPreciosMarcado() {
 }
 
 /**
+ * Aborta si un precio escrito en el texto ya no existe en `masterPrices`.
+ *
+ * `checkPreciosVisibles` compara con exactitud, pero solo lo que lleva `data-precio`.
+ * El resto —meta descriptions, FAQ, artículos del blog, `llms.txt`— eran copias a mano
+ * que nadie vigilaba: la página de alisados salió con «$420.000» escrito en siete
+ * sitios. Como en los `Offer`, es pertenencia y no correspondencia: caza la tarifa que
+ * se cambia en la lista maestra y sigue vieja en el texto.
+ *
+ * Las cifras que no son tarifas van en EXENTAS con su página, para que cada excepción
+ * sea una decisión y no un hueco.
+ */
+function checkPreciosEnTexto() {
+    const PRECIO_RE = /\$\s?(\d{1,3}(?:\.\d{3})+)/g;
+    const EXENTAS = new Set([
+        // Ticket promedio de las transacciones digitales: un dato del sector, no una tarifa.
+        'blog/articles/spa-amor-amistad-chia.html|116641'
+    ]);
+    const catalogo = catalogoDePrecios();
+    const issues = new Set();
+
+    const revisar = (relPath, texto) => {
+        for (const [, cifra] of texto.matchAll(PRECIO_RE)) {
+            const precio = cifra.replace(/\D/g, '');
+            if (catalogo.has(precio) || EXENTAS.has(`${relPath}|${precio}`)) continue;
+            issues.add(`${relPath} — "$${cifra}" no está en masterPrices`);
+        }
+    };
+
+    forEachDistPage(revisar);
+    revisar('llms.txt', fs.readFileSync(path.join(__dirname, '../llms.txt'), 'utf8'));
+
+    return [...issues];
+}
+
+/**
  * Aborta si una página se publica sin `<title>`, o si dos comparten el mismo.
  *
  * `injectSEO` compone el title como `metaTitle || hero.title`, así que una entrada de
@@ -1805,6 +1840,11 @@ async function runSSG() {
             titulo: 'Offers del JSON-LD con un precio que ya no existe',
             issues: checkPreciosMarcado(),
             motivo: 'ese número es el que Google publica en el fragmento de producto, donde se lee antes de entrar en la página.'
+        },
+        {
+            titulo: 'Precios escritos en el texto que ya no están en masterPrices',
+            issues: checkPreciosEnTexto(),
+            motivo: 'la meta description o la FAQ siguen anunciando una tarifa vieja, y es lo primero que se lee en Google antes de reservar.'
         },
         {
             titulo: 'Páginas que vuelven a cargar animate.css desde cdnjs',

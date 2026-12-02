@@ -75,7 +75,8 @@ export const masterPrices = Object.freeze({
         extensiones: {
             porPunto: '$18.000', // Desde
             adhesivoPar: '$160.000', // Desde
-            mantenimientoPunto: '$4.000' // Desde; entre 4.000 y 5.000 por punto
+            mantenimientoPunto: '$4.000', // Desde; entre 4.000 y 5.000 por punto
+            mantenimientoPuntoHasta: '$5.000' // Tope de ese rango, que la FAQ publica
         }
     },
     makeup: {

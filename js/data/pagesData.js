@@ -1,3 +1,5 @@
+import { masterPrices } from './masterPrices.js';
+
 /**
  * @typedef {Object} HeroData
  * @property {string} title - Título H1 de la página.
@@ -580,7 +582,7 @@ export const pagesData = Object.freeze({
             ctaMessage: "Hola, vengo de la página de extensiones de la web de Narbo's y quiero agendar una cita"
         },
         metaTitle: "Extensiones de Cabello Natural en Chía | Narbo's Salón Spa",
-        metaDescription: "Extensiones de cabello natural en Chía: punto a punto desde $18.000 por punto, adhesivo desde $160.000 el par y cortina invisible. Mantenimiento y retiro.",
+        metaDescription: `Extensiones de cabello natural en Chía: punto a punto desde ${masterPrices.hair.extensiones.porPunto} por punto, adhesivo desde ${masterPrices.hair.extensiones.adhesivoPar} el par y cortina invisible. Mantenimiento y retiro.`,
         video: {
             id: 'tuJcoHSWLDM',
             headingId: 'extensiones-video-title',
@@ -646,7 +648,7 @@ export const pagesData = Object.freeze({
             ctaMessage: "Hola, vengo de la página de alisados de la web de Narbo's y quiero agendar una valoración"
         },
         metaTitle: "Alisados sin Formol en Chía | Narbo's Salón Spa",
-        metaDescription: "Alisados sin formol en Chía con aminoácidos y keratina orgánica, para cabello natural o con color. Desde $420.000 según largo y abundancia; de 2 a 4 horas.",
+        metaDescription: `Alisados sin formol en Chía con aminoácidos y keratina orgánica, para cabello natural o con color. Desde ${masterPrices.hair.tratamientos.alisadoProgresivo} según largo y abundancia; de 2 a 4 horas.`,
         video: {
             id: 'QHgV5Pr6PqM',
             headingId: 'alisados-video-title',
