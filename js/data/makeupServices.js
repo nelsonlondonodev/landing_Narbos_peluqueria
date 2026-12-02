@@ -1,4 +1,4 @@
-import { masterPrices } from './masterPrices.js';
+import { desde, masterPrices } from './masterPrices.js';
 
 export const makeupServices = Object.freeze([
     {
@@ -7,7 +7,7 @@ export const makeupServices = Object.freeze([
         title: "Maquillaje social",
         description: "Luce espectacular en tus eventos. Maquillaje de alta duración adaptado a tus facciones y tipo de piel.",
         image: "images/pages/maquillaje/maquillaje-social-chia-trabajo-1.webp",
-        price: `Desde ${masterPrices.makeup.social}`,
+        price: desde(masterPrices.makeup.social),
         duration: '60 min',
         reserva: true
     },
@@ -27,7 +27,7 @@ export const makeupServices = Object.freeze([
         title: "Maquillaje profesional diario",
         description: "Un look natural y elegante. Ideal para reuniones importantes, fotos corporativas o simplemente sentirte hermosa en tu día a día.",
         image: "images/pages/maquillaje/maquillaje-profesional-chia-narbos-spa.webp",
-        price: `Desde ${masterPrices.makeup.diario}`,
+        price: desde(masterPrices.makeup.diario),
         duration: '45 min',
         reserva: true
     }

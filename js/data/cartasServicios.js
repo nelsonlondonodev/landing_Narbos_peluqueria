@@ -1,4 +1,4 @@
-import { masterPrices } from './masterPrices.js';
+import { desde, masterPrices } from './masterPrices.js';
 import { hairCartaFor } from './hairPageServices.js';
 
 const { tecnicas, arreglos, disenos } = masterPrices.nails;
@@ -54,7 +54,7 @@ const CARTAS = Object.freeze({
                     { title: 'Reparación de uña', description: 'Por uña partida o despegada.', price: arreglos.reparacion },
                     { title: 'Alargamiento de uña', description: 'Por uña, para emparejar el largo.', price: arreglos.alargamiento },
                     { title: 'Efectos', description: 'Acabados especiales sobre tu esmaltado.', price: arreglos.efectos },
-                    { title: 'Decoración', description: 'Diseños y detalles por uña.', price: `Desde ${disenos.nailArt}` }
+                    { title: 'Decoración', description: 'Diseños y detalles por uña.', price: desde(disenos.nailArt) }
                 ]
             }
         ]

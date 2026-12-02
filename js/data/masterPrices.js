@@ -3,6 +3,19 @@
  * Fuente única de verdad para los precios de servicios.
  * Se exporta como objeto congelado para prevenir modificaciones accidentales.
  */
+/**
+ * Un precio como mínimo: «Desde $420.000».
+ *
+ * La palabra no es solo texto: `hairOfferSchema` publica en el schema un `minPrice` en
+ * vez de un `price` cuando la tarjeta empieza por ella. Formato e intérprete viven aquí
+ * juntos para que no se separen.
+ * @param {string} precio - Un precio de `masterPrices`.
+ */
+export const desde = precio => `Desde ${precio}`;
+
+/** Si el texto de una tarjeta anuncia un mínimo (lo que escribe `desde`). */
+export const esDesde = (texto = '') => /^\s*desde\b/i.test(texto);
+
 export const masterPrices = Object.freeze({
     nails: {
         manicura: {

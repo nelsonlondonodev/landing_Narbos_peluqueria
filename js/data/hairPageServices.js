@@ -1,4 +1,5 @@
-import { masterPrices } from './masterPrices.js';
+import { fotoAlisado } from './fotoAlisado.js';
+import { desde, esDesde, masterPrices } from './masterPrices.js';
 
 /**
  * @template T
@@ -18,7 +19,7 @@ export const hairPageServices = Object.freeze([
         description: "Diseños personalizados, puntas perfectas y cambios de look completos.",
         link: "servicios/peluqueria/cortes-de-pelo",
         image: "images/pages/peluqueria/corte-cabello-dama-salon-belleza-chia-narbos.webp",
-        price: `Desde ${masterPrices.hair.corte.dama}`,
+        price: desde(masterPrices.hair.corte.dama),
         duration: '45 min',
         variant: "standard"
     },
@@ -29,7 +30,7 @@ export const hairPageServices = Object.freeze([
         description: "Luce una melena de impacto. Incluye lavado y estilizado profesional.",
         link: "servicios/peluqueria/cortes-de-pelo",
         image: "images/pages/peluqueria/corte-de-cabello-color-en-chia.webp", 
-        price: `Desde ${masterPrices.hair.corte.cepillados}`,
+        price: desde(masterPrices.hair.corte.cepillados),
         duration: '45 min',
         variant: "standard"
     },
@@ -40,7 +41,7 @@ export const hairPageServices = Object.freeze([
         description: "Color uniforme y vibrante. Cubrimiento de canas y cambio total de color.",
         link: "servicios/peluqueria/color-tinturas-cabello",
         image: "images/pages/peluqueria/cubrimiento-de-canas-natural.webp",
-        price: `Desde ${masterPrices.hair.color.tintes}`,
+        price: desde(masterPrices.hair.color.tintes),
         duration: '2 horas',
         variant: "standard"
     },
@@ -51,7 +52,7 @@ export const hairPageServices = Object.freeze([
         description: "Degradado natural y luminoso. La técnica experta para rubios soñados.",
         link: "servicios/peluqueria/balayage-mechas",
         image: "images/pages/peluqueria/balayage-rubio-perfecto-ondas-chia-narbos.webp",
-        price: `Desde ${masterPrices.hair.color.balayage}`,
+        price: desde(masterPrices.hair.color.balayage),
         duration: '4 - 6 horas',
         variant: "standard"
     },
@@ -62,7 +63,7 @@ export const hairPageServices = Object.freeze([
         description: "Destellos sutiles de luz (Babylights) para dar dimensión sin cambios drásticos.",
         link: "servicios/peluqueria/balayage-mechas",
         image: "images/pages/peluqueria/imagen-balayage_chia.webp",
-        price: `Desde ${masterPrices.hair.color.iluminaciones}`,
+        price: desde(masterPrices.hair.color.iluminaciones),
         duration: '3 - 5 horas',
         variant: "standard"
     },
@@ -72,9 +73,9 @@ export const hairPageServices = Object.freeze([
         title: "Alisados Permanentes Progresivos",
         description: "Liso natural sin formol, con aminoácidos y keratina orgánica. Menos volumen y sin frizz.",
         link: "servicios/peluqueria/alisados",
-        image: "images/pages/peluqueria/cabello-liso-brillo-narbos-chia-tarjeta.webp",
-        imageAlt: "Cabello liso y con brillo en Narbo's Salón Spa, Chía", // foto provisional (un botox capilar): no se presenta como alisado
-        price: `Desde ${masterPrices.hair.tratamientos.alisadoProgresivo}`,
+        image: fotoAlisado.tarjeta,
+        imageAlt: fotoAlisado.alt,
+        price: desde(masterPrices.hair.tratamientos.alisadoProgresivo),
         duration: '2 - 4 horas',
         variant: "standard"
     },
@@ -85,7 +86,7 @@ export const hairPageServices = Object.freeze([
         description: "Limpieza profunda y revitalizante con productos profesionales. Incluye masaje capilar relajante.",
         link: "servicios/peluqueria/tratamientos-capilares",
         image: "images/pages/peluqueria/lavado-spa-capilar.webp",
-        price: `Desde ${masterPrices.hair.tratamientos.shampoo}`,
+        price: desde(masterPrices.hair.tratamientos.shampoo),
         duration: '20 min',
         variant: "standard"
     },
@@ -99,7 +100,7 @@ export const hairPageServices = Object.freeze([
         title: "Corte para Dama",
         description: "<strong>El corte perfecto para ti.</strong> Incluye asesoría de imagen, lavado spa y cepillado básico. Realizamos cortes Bob, capas, rectos y en V.",
         image: "images/pages/peluqueria/corte-cabello-dama-salon-belleza-chia-narbos.webp",
-        price: `Desde ${masterPrices.hair.corte.dama}`,
+        price: desde(masterPrices.hair.corte.dama),
         duration: '45 min',
         reserva: true
     },
@@ -110,7 +111,7 @@ export const hairPageServices = Object.freeze([
         title: "Cepillados",
         description: "<strong>Luce una melena de impacto.</strong> Incluye lavado y estilizado con secador y plancha/pinzas para ondas. Perfecto para eventos o tu día a día.",
         image: "images/pages/peluqueria/corte-de-cabello-color-en-chia.webp",
-        price: `Desde ${masterPrices.hair.corte.cepillados}`,
+        price: desde(masterPrices.hair.corte.cepillados),
         duration: '45 min',
         reserva: true
     },
@@ -124,7 +125,7 @@ export const hairPageServices = Object.freeze([
         title: "Balayage",
         description: "<strong>Degradado natural y luminoso.</strong> Técnica a mano alzada para crear un efecto de barrido de color. Incluye decoloración, matizante y tratamiento post-color.",
         image: "images/pages/peluqueria/balayage-rubio-perfecto-ondas-chia-narbos.webp",
-        price: `Desde ${masterPrices.hair.color.balayage}`,
+        price: desde(masterPrices.hair.color.balayage),
         duration: '4 - 6 horas',
         reserva: true
     },
@@ -134,7 +135,7 @@ export const hairPageServices = Object.freeze([
         title: "Babylights / Iluminaciones",
         description: "<strong>Destellos sutiles de luz.</strong> Mechas muy finas que imitan el brillo natural del sol en el cabello. Ideales para dar dimensión sin cambios drásticos.",
         image: "images/pages/peluqueria/imagen-balayage_chia.webp",
-        price: `Desde ${masterPrices.hair.color.iluminaciones}`,
+        price: desde(masterPrices.hair.color.iluminaciones),
         duration: '3 - 5 horas',
         reserva: true
     },
@@ -144,7 +145,7 @@ export const hairPageServices = Object.freeze([
         title: "Aplicación de tintes",
         description: "<strong>Color uniforme y vibrante.</strong> Aplicación de tinte global de raíz a puntas. Usamos marcas premium como Wella y L'Oréal para cuidar tu fibra.",
         image: "images/pages/peluqueria/cubrimiento-de-canas-natural.webp",
-        price: `Desde ${masterPrices.hair.color.tintes}`,
+        price: desde(masterPrices.hair.color.tintes),
         duration: '2 horas',
         reserva: true
     },
@@ -154,7 +155,7 @@ export const hairPageServices = Object.freeze([
         title: "Retoque de Raíz",
         description: "<strong>Mantén tu color perfecto.</strong> Aplicación de tinte solo en el crecimiento (máximo 3cm). Incluye lavado y secado.",
         image: "images/pages/peluqueria/retoque-de-raiz-tinte.webp",
-        price: `Desde ${masterPrices.hair.color.retoqueRaiz}`,
+        price: desde(masterPrices.hair.color.retoqueRaiz),
         duration: '90 min',
         reserva: true
     },
@@ -167,9 +168,9 @@ export const hairPageServices = Object.freeze([
         category: 'alisados',
         title: "Alisado Progresivo",
         description: "<strong>Liso natural y sin formol.</strong> Aminoácidos y keratina orgánica que alisan la onda, reducen el volumen y quitan el frizz. Para cabello natural o con color. El precio depende del largo y la abundancia.",
-        image: "images/pages/peluqueria/cabello-liso-brillo-narbos-chia-tarjeta.webp",
-        imageAlt: "Cabello liso y con brillo en Narbo's Salón Spa, Chía", // foto provisional (un botox capilar): no se presenta como alisado
-        price: `Desde ${masterPrices.hair.tratamientos.alisadoProgresivo}`,
+        image: fotoAlisado.tarjeta,
+        imageAlt: fotoAlisado.alt,
+        price: desde(masterPrices.hair.tratamientos.alisadoProgresivo),
         duration: '2 - 4 horas',
         reserva: true
     },
@@ -179,7 +180,7 @@ export const hairPageServices = Object.freeze([
         title: "Botox Capilar",
         description: "<strong>Rejuvenecimiento instantáneo.</strong> Rellena la fibra capilar dañada, eliminando el frizz y aportando cuerpo y suavidad sin alisar completamente.",
         image: "images/pages/peluqueria/lavado-spa-capilar.webp", // Placeholder reused
-        price: `Desde ${masterPrices.hair.tratamientos.botoxCapilar}`,
+        price: desde(masterPrices.hair.tratamientos.botoxCapilar),
         duration: '2 horas',
         reserva: true
     },
@@ -189,7 +190,7 @@ export const hairPageServices = Object.freeze([
         title: "Shampoo",
         description: "<strong>Limpieza revitalizante.</strong> Lavado profundo con masaje capilar y productos profesionales. Ideal para refrescar tu cuero cabelludo.",
         image: "images/pages/peluqueria/lavado-spa-capilar.webp",
-        price: `Desde ${masterPrices.hair.tratamientos.shampoo}`,
+        price: desde(masterPrices.hair.tratamientos.shampoo),
         duration: '20 min',
         reserva: true
     },
@@ -203,7 +204,7 @@ export const hairPageServices = Object.freeze([
         title: "Extensiones Punto a Punto",
         description: "<strong>Cabello natural, mechón a mechón.</strong> Se colocan por puntos para sumar largo y volumen donde lo necesitas.",
         image: "images/pages/peluqueria/extensiones-cabello-natural-chia-narbos-mobile.webp",
-        price: `Desde ${masterPrices.hair.extensiones.porPunto} por punto`,
+        price: `${desde(masterPrices.hair.extensiones.porPunto)} por punto`,
         duration: '2 a 4 horas',
         reserva: true
     },
@@ -216,7 +217,7 @@ export const hairPageServices = Object.freeze([
         // apaisada y la foto de la galería, vertical, se quedaría en una franja.
         image: "images/pages/peluqueria/extensiones-adhesivas-cabello-natural-colocacion-chia-tarjeta.webp",
         imageAlt: "Colocación de extensiones adhesivas de cabello natural en Narbo's Salón Spa Chía",
-        price: `Desde ${masterPrices.hair.extensiones.adhesivoPar} el par`,
+        price: `${desde(masterPrices.hair.extensiones.adhesivoPar)} el par`,
         duration: '2 a 4 horas',
         reserva: true
     },
@@ -236,7 +237,7 @@ export const hairPageServices = Object.freeze([
         title: "Mantenimiento de Extensiones",
         description: "<strong>Reacomodo cada 2 o 3 meses.</strong> De él depende cuánto te duran las extensiones. Si te las pusimos aquí, el retiro no tiene costo.",
         image: "images/pages/peluqueria/extensiones-cabello-natural-chia-narbos-mobile.webp",
-        price: `Desde ${masterPrices.hair.extensiones.mantenimientoPunto} por punto`,
+        price: `${desde(masterPrices.hair.extensiones.mantenimientoPunto)} por punto`,
         duration: 'Según la cantidad de puntos',
         reserva: true
     },
@@ -269,7 +270,7 @@ export const hairPageServices = Object.freeze([
         {
             title: "Tratamiento Nutritivo más Ampolleta",
             description: "Cabello seco, opaco o sin vida: nutre en profundidad y devuelve la vitalidad y el brillo. El valor depende de lo que necesite tu cabello.",
-            price: `Desde ${masterPrices.hair.tratamientos.nutritivoAmpolleta}`
+            price: desde(masterPrices.hair.tratamientos.nutritivoAmpolleta)
         }
     ]),
     ...enCategoria('tratamientos-intensivos', [
@@ -422,7 +423,7 @@ export function hairOffersFor(pagina) {
  */
 export function hairOfferSchema(item) {
     const importe = item.price?.replace(/\D/g, '') ?? '';
-    const precio = /^\s*desde/i.test(item.price ?? '')
+    const precio = esDesde(item.price)
         ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: importe, priceCurrency: 'COP' } }
         : { price: importe, priceCurrency: 'COP' };
     return {

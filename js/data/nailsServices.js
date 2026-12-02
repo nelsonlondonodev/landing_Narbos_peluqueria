@@ -1,10 +1,10 @@
-import { masterPrices } from './masterPrices.js';
+import { desde, masterPrices } from './masterPrices.js';
 
 export const nailsServices = [
     {
         id: 1,
         title: 'Manicura Tradicional',
-        price: `Desde ${masterPrices.nails.manicura.tradicional}`,
+        price: desde(masterPrices.nails.manicura.tradicional),
         duration: '45 min',
         summary: 'Limpieza, cuidado de cutículas y esmaltado clásico para el día a día.',
         description: 'Incluye limado y esmaltado con productos de alta calidad.',
@@ -14,7 +14,7 @@ export const nailsServices = [
     {
         id: 2,
         title: 'Manicura Semipermanente',
-        price: `Desde ${masterPrices.nails.manicura.semipermanente}`,
+        price: desde(masterPrices.nails.manicura.semipermanente),
         duration: '60 min',
         summary: 'Color vibrante y brillo espejo garantizado por hasta 21 días.',
         description: 'Manicura en seco (rusa combinada) con Organic Nails y Masglo Gel Evolution, curada en lámpara LED.',
@@ -47,7 +47,7 @@ export const nailsServices = [
     {
         id: 5,
         title: 'Uñas Polygel',
-        price: `Desde ${masterPrices.nails.extensiones.poligel}`,
+        price: desde(masterPrices.nails.extensiones.poligel),
         duration: '120 min',
         summary: 'Extensiones ligeras y resistentes de acabado natural. Precio base para básicas; el diseño se cobra aparte.',
         description: 'Formas Coffin, Stiletto o Almendra. Incluye manicura completa y esmaltado semipermanente básico (nail art adicional).',
@@ -60,7 +60,7 @@ export const nailsServices = [
     {
         id: 11,
         title: 'Uñas Acrílicas',
-        price: `Desde ${masterPrices.nails.extensiones.acrilicas}`,
+        price: desde(masterPrices.nails.extensiones.acrilicas),
         duration: '120 min',
         summary: 'Extensiones esculpidas de alta resistencia y duración. Precio base para básicas; el diseño se cobra aparte.',
         description: 'Formas Coffin, Stiletto o Almendra. Incluye manicura completa y esmaltado semipermanente básico (nail art adicional).',
@@ -90,7 +90,7 @@ export const nailsServices = [
     {
         id: 8,
         title: 'Diseños (Nail Art)',
-        price: `Desde ${masterPrices.nails.disenos.nailArt}`,
+        price: desde(masterPrices.nails.disenos.nailArt),
         duration: '15+ min',
         summary: 'Personalización total: tendencias, mano alzada y decoración.',
         description: 'Desde líneas minimalistas y francesas modernas hasta efectos especiales.',

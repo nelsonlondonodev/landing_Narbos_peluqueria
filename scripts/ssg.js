@@ -847,6 +847,15 @@ function permitirImagenGrande(document) {
     meta.setAttribute('content', content.trim() ? `${content}, ${IMAGEN_GRANDE}` : IMAGEN_GRANDE);
 }
 
+/** El importe de un `Offer` del JSON-LD: `price` si es fijo, `minPrice` si es «Desde». */
+const OFFER_PRECIO_RE = /"(?:price|minPrice)"\s*:\s*"(\d+)"/g;
+
+/**
+ * Un precio solo con sus cifras: '$120.000' en `masterPrices` y "120000" en el JSON-LD
+ * son el mismo precio escrito de dos formas.
+ */
+const aDigitos = texto => texto.replace(/\D/g, '');
+
 /**
  * Sustituye cada `{{precio:ruta}}` de los `Offer` escritos a mano por la cifra de
  * `masterPrices`, y rechaza los que siguen trayendo el número a mano.
@@ -861,13 +870,13 @@ function permitirImagenGrande(document) {
  * @returns {{ html: string, issues: string[] }}
  */
 function resolverPreciosOffer(html, pagePath) {
-    const issues = [...html.matchAll(/"(?:price|minPrice)"\s*:\s*"(\d+)"/g)].map(([, precio]) =>
+    const issues = [...html.matchAll(OFFER_PRECIO_RE)].map(([, precio]) =>
         `${pagePath}: Offer con price "${precio}" escrito a mano; usa "{{precio:ruta}}"`
     );
 
     const resuelto = html.replace(/\{\{precio:([\w.]+)\}\}/g, (token, ruta) => {
         const precio = precioMaestro(ruta);
-        if (typeof precio === 'string') return precio.replace(/\D/g, '');
+        if (typeof precio === 'string') return aDigitos(precio);
         issues.push(`${pagePath}: ${token} no existe en masterPrices`);
         return token;
     });
@@ -1348,15 +1357,12 @@ function precioMaestro(ruta) {
 }
 
 /**
- * Todos los precios de la lista maestra, en dígitos.
- *
- * '$120.000' en `masterPrices` y "120000" en el JSON-LD son el mismo precio escrito
- * de dos formas, así que la comparación se hace sobre la única parte que comparten.
+ * Todos los precios de la lista maestra, en dígitos (ver `aDigitos`).
  */
 function catalogoDePrecios() {
     const precios = new Set();
     const recorrer = nodo => {
-        if (typeof nodo === 'string') { precios.add(nodo.replace(/\D/g, '')); return; }
+        if (typeof nodo === 'string') { precios.add(aDigitos(nodo)); return; }
         if (nodo && typeof nodo === 'object') Object.values(nodo).forEach(recorrer);
     };
     recorrer(masterPrices);
@@ -1410,13 +1416,11 @@ function checkPreciosVisibles() {
  * el corte y el arreglo de barba, que nunca llegaron a la lista maestra.
  */
 function checkPreciosMarcado() {
-    // `minPrice` es el precio de los «Desde» (ver `hairOfferSchema`): se vigila igual.
-    const OFFER_PRICE_RE = /"(?:price|minPrice)"\s*:\s*"(\d+)"/g;
     const catalogo = catalogoDePrecios();
     const issues = [];
 
     forEachDistPage((relPath, html) => {
-        for (const [, precio] of html.matchAll(OFFER_PRICE_RE)) {
+        for (const [, precio] of html.matchAll(OFFER_PRECIO_RE)) {
             if (!catalogo.has(precio)) {
                 issues.push(`${relPath} — Offer con price "${precio}", que no está en masterPrices`);
             }
@@ -1449,7 +1453,7 @@ function checkPreciosEnTexto() {
 
     const revisar = (relPath, texto) => {
         for (const [, cifra] of texto.matchAll(PRECIO_RE)) {
-            const precio = cifra.replace(/\D/g, '');
+            const precio = aDigitos(cifra);
             if (catalogo.has(precio) || EXENTAS.has(`${relPath}|${precio}`)) continue;
             issues.add(`${relPath} — "$${cifra}" no está en masterPrices`);
         }

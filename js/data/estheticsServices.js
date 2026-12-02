@@ -1,4 +1,4 @@
-import { masterPrices } from './masterPrices.js';
+import { desde, masterPrices } from './masterPrices.js';
 
 // Dimensiones estándar para imágenes de servicios
 const IMG_DIM_DEPILACION = { width: 784, height: 1168 };
@@ -12,7 +12,7 @@ export const estheticsServices = [
         description: 'Protocolo esencial para eliminar impurezas y restaurar el equilibrio de tu piel.',
         image: '/images/pages/estetica/limpieza-facial-profunda-proceso.webp',
         link: 'servicios/estetica/spa-facial-integral',
-        price: `Desde ${masterPrices.esthetics.facial.basico}`,
+        price: desde(masterPrices.esthetics.facial.basico),
         variant: 'standard'
     },
     {
@@ -20,7 +20,7 @@ export const estheticsServices = [
         description: 'Exfoliación profunda que renueva la textura de la piel y atenúa manchas.',
         image: '/images/pages/estetica/microdermoabrasion-hidrofacial-equipos-chia.webp',
         link: 'servicios/estetica/spa-facial-integral',
-        price: `Desde ${masterPrices.esthetics.facial.microdermoabrasion}`,
+        price: desde(masterPrices.esthetics.facial.microdermoabrasion),
         variant: 'standard'
     },
     {
@@ -123,7 +123,7 @@ export const estheticsServices = [
         description: 'Mentón, nariz, patillas o mejillas, con cera o con hilo.',
         image: '/images/brand/logo_narbos.webp',
         link: 'servicios/estetica/cejas-y-pestanas',
-        price: `Desde ${masterPrices.esthetics.depilacion.cera.menton}`,
+        price: desde(masterPrices.esthetics.depilacion.cera.menton),
         variant: 'logo'
     },
 

@@ -1,3 +1,5 @@
+import { fotoAlisado } from './fotoAlisado.js';
+
 /**
  * @typedef {Object} HairSalonService
  * @property {string} title - Título del servicio.
@@ -44,8 +46,8 @@ export const hairSalonServices = Object.freeze([
         title: "Alisados",
         description: "Sin formol, con aminoácidos y keratina orgánica, para cabello natural o con color.",
         link: "servicios/peluqueria/alisados",
-        image: "images/pages/peluqueria/cabello-liso-brillo-narbos-chia-tarjeta.webp",
-        imageAlt: "Cabello liso y con brillo en Narbo's Salón Spa, Chía", // foto provisional (un botox capilar): no se presenta como alisado
+        image: fotoAlisado.tarjeta,
+        imageAlt: fotoAlisado.alt,
         variant: "standard"
     },
     {
