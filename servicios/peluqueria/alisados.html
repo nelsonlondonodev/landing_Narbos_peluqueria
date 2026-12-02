@@ -206,8 +206,9 @@
           <section class="relative z-10 bg-white pt-16 md:pt-24 pb-16 md:pb-24 overflow-x-hidden">
             <div class="container mx-auto px-6 max-w-screen-xl">
                 <!-- Texto y tarjeta en dos columnas desde lg: la tarjeta toma su ancho (24rem) y el
-                     texto el resto. En móvil se apilan como antes. -->
-                <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center lg:gap-16">
+                     texto el resto. La tarjeta va a la izquierda porque el hero y el vídeo tienen la
+                     imagen a la derecha: así la página alterna. En móvil se apilan, texto primero. -->
+                <div class="grid gap-12 lg:grid-cols-[24rem_minmax(0,1fr)] lg:items-center lg:gap-16">
                 <div class="text-center lg:text-left" data-animation="fadeInUp">
                   <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-6">
                     Alisado con aminoácidos y keratina orgánica
@@ -220,7 +221,7 @@
                   </p>
                 </div>
     
-                <div id="hair-services-grid" class="grid gap-8 w-full max-w-sm mx-auto">
+                <div id="hair-services-grid" class="grid gap-8 w-full max-w-sm mx-auto lg:order-first">
                 </div>
                 </div>
             </div>
