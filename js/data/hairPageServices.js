@@ -73,6 +73,7 @@ export const hairPageServices = Object.freeze([
         description: "Liso natural sin formol, con aminoácidos y keratina orgánica. Menos volumen y sin frizz.",
         link: "servicios/peluqueria/alisados",
         image: "images/pages/peluqueria/cabello-liso-brillo-narbos-chia-tarjeta.webp",
+        imageAlt: "Cabello liso y con brillo en Narbo's Salón Spa, Chía", // foto provisional (un botox capilar): no se presenta como alisado
         price: `Desde ${masterPrices.hair.tratamientos.alisadoProgresivo}`,
         duration: '2 - 4 horas',
         variant: "standard"
@@ -167,6 +168,7 @@ export const hairPageServices = Object.freeze([
         title: "Alisado Progresivo",
         description: "<strong>Liso natural y sin formol.</strong> Aminoácidos y keratina orgánica que alisan la onda, reducen el volumen y quitan el frizz. Para cabello natural o con color. El precio depende del largo y la abundancia.",
         image: "images/pages/peluqueria/cabello-liso-brillo-narbos-chia-tarjeta.webp",
+        imageAlt: "Cabello liso y con brillo en Narbo's Salón Spa, Chía", // foto provisional (un botox capilar): no se presenta como alisado
         price: `Desde ${masterPrices.hair.tratamientos.alisadoProgresivo}`,
         duration: '2 - 4 horas',
         reserva: true

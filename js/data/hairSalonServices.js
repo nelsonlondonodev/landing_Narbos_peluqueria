@@ -45,6 +45,7 @@ export const hairSalonServices = Object.freeze([
         description: "Sin formol, con aminoácidos y keratina orgánica, para cabello natural o con color.",
         link: "servicios/peluqueria/alisados",
         image: "images/pages/peluqueria/cabello-liso-brillo-narbos-chia-tarjeta.webp",
+        imageAlt: "Cabello liso y con brillo en Narbo's Salón Spa, Chía", // foto provisional (un botox capilar): no se presenta como alisado
         variant: "standard"
     },
     {
