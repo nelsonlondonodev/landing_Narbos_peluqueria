@@ -15,10 +15,11 @@ import { getPlayIconHTML } from '../utils/playIcon.js';
  *   a la conversación. El enlace lo compone `getWhatsAppUrl`.
  * @property {string} alt - Texto alternativo de la miniatura.
  * @property {string} ariaLabel - Etiqueta accesible del disparador del modal.
- * @property {'hqdefault'|'maxresdefault'|'sddefault'} [thumbnailQuality='maxresdefault']
- *   Calidad de la miniatura. La tarjeta recorta con `object-cover`, así que en los
- *   verticales la elección depende de cómo haya rellenado YouTube cada short: ver el
- *   comentario de cada entrada en `videoData.js`.
+ * @property {'hqdefault'|'maxresdefault'|'sddefault'} [thumbnailQuality]
+ *   Calidad de la miniatura; por defecto, la de su orientación (ver `ORIENTATION_STYLES`).
+ *   La tarjeta recorta con `object-cover`, así que en los verticales la elección depende
+ *   de cómo haya rellenado YouTube cada short: ver el comentario de cada entrada en
+ *   `videoData.js`.
  * @property {string} [poster] - Imagen propia en lugar de la miniatura de YouTube, para
  *   cuando ningún recorte de las suyas queda limpio. Ruta relativa a la raíz: la
  *   resuelven el SSG y `resolveDeep` según la profundidad de la página.
@@ -35,10 +36,17 @@ import { getPlayIconHTML } from '../utils/playIcon.js';
  *
  * El vertical se limita a `max-w-xs` para que no domine la columna; el apaisado ocupa el
  * ancho disponible, que a 16:9 es lo que necesita para no quedar diminuto.
+ *
+ * La miniatura del apaisado es `sddefault` (640x480, ~70 KB) y no `maxresdefault`
+ * (1280x720, ~200 KB): la tarjeta mide unos 350 px en móvil, y YouTube la sirve con
+ * dos horas de caché, así que Lighthouse cobraba los 200 KB en la entrega de imágenes y
+ * en la caché. Es 4:3 con el fotograma 16:9 entre franjas negras (filas 0-59 y 420-479),
+ * y la tarjeta 16:9 las recorta exactas. En el vertical esas franjas quedarían a la
+ * vista, por eso sigue en `maxresdefault`.
  */
 const ORIENTATION_STYLES = {
-    vertical: { aspect: 'aspect-[9/16]', width: 'max-w-xs' },
-    horizontal: { aspect: 'aspect-video', width: 'max-w-2xl' }
+    vertical: { aspect: 'aspect-[9/16]', width: 'max-w-xs', thumbnailQuality: 'maxresdefault' },
+    horizontal: { aspect: 'aspect-video', width: 'max-w-2xl', thumbnailQuality: 'sddefault' }
 };
 
 /**
@@ -58,10 +66,9 @@ const ORIENTATION_STYLES = {
  * @returns {string} HTML de la sección.
  */
 export function getVideoSectionHTML(data) {
-    const quality = data.thumbnailQuality || 'maxresdefault';
-    const thumbnail = data.poster || getYouTubeThumbnail(data.id, quality);
     const orientation = getVideoById(data.id)?.orientation;
-    const { aspect, width } = ORIENTATION_STYLES[orientation] || ORIENTATION_STYLES.vertical;
+    const { aspect, width, thumbnailQuality } = ORIENTATION_STYLES[orientation] || ORIENTATION_STYLES.vertical;
+    const thumbnail = data.poster || getYouTubeThumbnail(data.id, data.thumbnailQuality || thumbnailQuality);
 
     return `
         <section class="py-16 md:py-24 bg-white" aria-labelledby="${data.headingId}">

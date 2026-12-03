@@ -6,6 +6,13 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 🎞️ Miniaturas de vídeo más ligeras v2.8.88 (3 de diciembre de 2026)
+
+*   **Rendimiento**: los vídeos apaisados de las páginas de servicio usan la miniatura `sddefault` de YouTube (640x480, ~70 KB) en vez de `maxresdefault` (1280x720, ~200 KB); la tarjeta recorta las franjas negras y los verticales no cambian. Le quita a la página de alisados los ~170 KiB que PageSpeed marcaba en entrega de imágenes y caché (`4300365`).
+*   **Versión**: `v2.8.88`.
+
+---
+
 ## 💇‍♀️ Página de alisados y precios que no se quedan viejos v2.8.87 (2 de diciembre de 2026)
 
 *   **Página nueva de alisados** (`/servicios/peluqueria/alisados`): sin formol, con aminoácidos y keratina orgánica, de 2 a 4 horas y desde $420.000, con preguntas frecuentes, el vídeo del alisado real y enlaces desde el menú, el hub, tratamientos capilares y el artículo de alisados (`0df7295`).
