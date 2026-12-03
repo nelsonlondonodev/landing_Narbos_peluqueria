@@ -384,10 +384,21 @@ function injectArticles(document, pageKey, prefix) {
  * Va fuera de `injectSEO` a propósito: esa sale temprano cuando la página no está en
  * `pagesData`, que es el caso de los 23 artículos del blog, y son parte del problema.
  * Aquí se lee lo que el documento ya tiene, venga de donde venga.
+ *
+ * La imagen sigue la misma lógica con el hero: `nosotros` cambió de hero y se siguió
+ * compartiendo con la foto del equipo de 2024, y otras siete páginas enseñaban al
+ * compartirse una foto distinta de la que se ve al entrar. Si la página tiene un hero
+ * con foto, og:image y twitter:image son esa foto, la de escritorio. Las que no lo
+ * tienen (el blog y contacto, con el logo) conservan la de su HTML. Las etiquetas de
+ * imagen que siguen escritas a mano en el HTML de las demás se sobrescriben aquí.
+ *
+ * @param {Document} document
+ * @param {string} pagePath - Ruta de la página en dist, para resolver la del hero.
  */
-function sincronizarMetadatosSociales(document) {
+function sincronizarMetadatosSociales(document, pagePath) {
     const title = document.querySelector('title')?.textContent?.trim();
     const description = document.querySelector('meta[name="description"]')?.content?.trim();
+    const imagen = imagenDelHero(document, pagePath);
 
     // Si la etiqueta no existe se crea. Saltársela en silencio era el mismo fallo en
     // pequeño: `nosotros` y `contacto` se publicaban sin bloque de Twitter y la
@@ -410,6 +421,22 @@ function sincronizarMetadatosSociales(document) {
     propagar('twitter:title', title);
     propagar('og:description', description);
     propagar('twitter:description', description);
+    propagar('og:image', imagen);
+    propagar('twitter:image', imagen);
+}
+
+/**
+ * URL absoluta de la foto del hero que pinta `injectHero`, o `undefined` si la página no
+ * tiene hero con foto. Es el `<img fetchpriority="high">` de `#hero-root` (la tesela
+ * principal en el mosaico); su `src` es la de escritorio, la variante móvil va en el
+ * `<source>`. El logo no cuenta como foto.
+ */
+function imagenDelHero(document, pagePath) {
+    const src = document.querySelector('#hero-root img[fetchpriority="high"]')?.getAttribute('src');
+    if (!src || src.includes('images/brand/')) return undefined;
+
+    const ruta = path.posix.normalize(path.posix.join(path.posix.dirname(pagePath), src));
+    return `${SITE_URL}/${ruta}`;
 }
 
 /**
@@ -924,7 +951,7 @@ async function processPage(pageConfig) {
     injectArticles(document, pageConfig.key, prefix);
     injectReviewsMarquee(document);
     injectSEO(document, pageConfig.key, pageConfig.path);
-    sincronizarMetadatosSociales(document);
+    sincronizarMetadatosSociales(document, pageConfig.path);
     permitirImagenGrande(document);
     precargarLogo(document);
     ordenarHead(document);
