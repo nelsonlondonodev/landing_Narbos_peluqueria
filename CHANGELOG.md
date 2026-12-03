@@ -6,6 +6,14 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 🖼️ Imágenes para compartir al día v2.8.89 (3 de diciembre de 2026)
+
+*   **Nosotros**: al compartir la página salía la foto del equipo de cuando se abrió la sede en 2024; ahora sale la recepción con el logo, que es su hero. La foto de 2024 pasa a la línea de tiempo «Nuestra Historia», en el hito de la nueva sede (`f584120`).
+*   **Siete páginas más**: spa facial, balayage y mechas, cortes, peluquería, uñas, manicure y pedicure, y acrílicas comparten ahora la foto de su hero, la misma que se ve al entrar (`11c03c7`).
+*   **Versión**: `v2.8.89`.
+
+---
+
 ## 🎞️ Miniaturas de vídeo más ligeras v2.8.88 (3 de diciembre de 2026)
 
 *   **Rendimiento**: los vídeos apaisados de las páginas de servicio usan la miniatura `sddefault` de YouTube (640x480, ~70 KB) en vez de `maxresdefault` (1280x720, ~200 KB); la tarjeta recorta las franjas negras y los verticales no cambian. Le quita a la página de alisados los ~170 KiB que PageSpeed marcaba en entrega de imágenes y caché (`4300365`).
