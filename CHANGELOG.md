@@ -6,6 +6,13 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 🔗 La imagen para compartir sigue al hero v2.8.90 (3 de diciembre de 2026)
+
+*   **Imágenes para compartir automáticas**: el build escribe `og:image` y `twitter:image` con la foto del hero de cada página, igual que ya hacía con el título y la descripción; si un hero cambia, lo que se ve al compartir el enlace cambia con él. El blog y contacto, con el logo de hero, conservan la suya (`fe20830`).
+*   **Versión**: `v2.8.90`.
+
+---
+
 ## 🖼️ Imágenes para compartir al día v2.8.89 (3 de diciembre de 2026)
 
 *   **Nosotros**: al compartir la página salía la foto del equipo de cuando se abrió la sede en 2024; ahora sale la recepción con el logo, que es su hero. La foto de 2024 pasa a la línea de tiempo «Nuestra Historia», en el hito de la nueva sede (`f584120`).
