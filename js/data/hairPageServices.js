@@ -1,5 +1,5 @@
 import { fotoAlisado } from './fotoAlisado.js';
-import { desde, esDesde, masterPrices } from './masterPrices.js';
+import { desde, esDesde, masterPrices, porUnidad, unidadDe } from './masterPrices.js';
 
 /**
  * @template T
@@ -204,7 +204,7 @@ export const hairPageServices = Object.freeze([
         title: "Extensiones Punto a Punto",
         description: "<strong>Cabello natural, mechón a mechón.</strong> Se colocan por puntos para sumar largo y volumen donde lo necesitas.",
         image: "images/pages/peluqueria/extensiones-cabello-natural-chia-narbos-mobile.webp",
-        price: `${desde(masterPrices.hair.extensiones.porPunto)} por punto`,
+        price: porUnidad(desde(masterPrices.hair.extensiones.porPunto), 'punto'),
         duration: '2 a 4 horas',
         reserva: true
     },
@@ -217,7 +217,7 @@ export const hairPageServices = Object.freeze([
         // apaisada y la foto de la galería, vertical, se quedaría en una franja.
         image: "images/pages/peluqueria/extensiones-adhesivas-cabello-natural-colocacion-chia-tarjeta.webp",
         imageAlt: "Colocación de extensiones adhesivas de cabello natural en Narbo's Salón Spa Chía",
-        price: `${desde(masterPrices.hair.extensiones.adhesivoPar)} el par`,
+        price: porUnidad(desde(masterPrices.hair.extensiones.adhesivoPar), 'par'),
         duration: '2 a 4 horas',
         reserva: true
     },
@@ -237,7 +237,7 @@ export const hairPageServices = Object.freeze([
         title: "Mantenimiento de Extensiones",
         description: "<strong>Reacomodo cada 2 o 3 meses.</strong> De él depende cuánto te duran las extensiones. Si te las pusimos aquí, el retiro no tiene costo.",
         image: "images/pages/peluqueria/extensiones-cabello-natural-chia-narbos-mobile.webp",
-        price: `${desde(masterPrices.hair.extensiones.mantenimientoPunto)} por punto`,
+        price: porUnidad(desde(masterPrices.hair.extensiones.mantenimientoPunto), 'punto'),
         duration: 'Según la cantidad de puntos',
         reserva: true
     },
@@ -419,13 +419,27 @@ export function hairOffersFor(pagina) {
  *
  * «Desde $450.000» es un mínimo, no la tarifa: `price` lo declararía como precio exacto,
  * así que esos van como `priceSpecification` con `minPrice`, que es lo que dice la tarjeta.
+ *
+ * Y «Desde $18.000 por punto» es el precio de una unidad, no del servicio: va como
+ * `UnitPriceSpecification` con la unidad en `referenceQuantity` (ver `porUnidad`).
  * @param {{ title: string, description: string, price?: string }} item
  */
 export function hairOfferSchema(item) {
     const importe = item.price?.replace(/\D/g, '') ?? '';
-    const precio = esDesde(item.price)
-        ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: importe, priceCurrency: 'COP' } }
-        : { price: importe, priceCurrency: 'COP' };
+    const unidad = unidadDe(item.price);
+    const cifra = esDesde(item.price) ? { minPrice: importe } : { price: importe };
+    const precio = unidad
+        ? {
+            priceSpecification: {
+                '@type': 'UnitPriceSpecification',
+                ...cifra,
+                priceCurrency: 'COP',
+                referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitText: unidad }
+            }
+        }
+        : esDesde(item.price)
+            ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: importe, priceCurrency: 'COP' } }
+            : { price: importe, priceCurrency: 'COP' };
     return {
         '@type': 'Offer',
         itemOffered: {

@@ -16,6 +16,33 @@ export const desde = precio => `Desde ${precio}`;
 /** Si el texto de una tarjeta anuncia un mínimo (lo que escribe `desde`). */
 export const esDesde = (texto = '') => /^\s*desde\b/i.test(texto);
 
+/**
+ * Cómo se dice en una tarjeta cada unidad de venta. Las extensiones no se cobran por
+ * servicio sino por punto o por par, y sin la unidad el schema anunciaría «desde
+ * $18.000» como el precio de una puesta completa.
+ */
+const UNIDADES = Object.freeze({ punto: 'por punto', par: 'el par' });
+
+/**
+ * Un precio por unidad: «Desde $18.000 por punto».
+ *
+ * Igual que con `desde`: `hairOfferSchema` lee la unidad con `unidadDe` para publicar un
+ * `UnitPriceSpecification`, así que formato e intérprete van juntos.
+ * @param {string} texto - El precio, normalmente ya con `desde`.
+ * @param {keyof typeof UNIDADES} unidad
+ */
+export const porUnidad = (texto, unidad) => `${texto} ${UNIDADES[unidad]}`;
+
+/**
+ * La unidad que anuncia el texto de una tarjeta (lo que escribe `porUnidad`), o
+ * `undefined` si el precio es por servicio.
+ * @returns {keyof typeof UNIDADES | undefined}
+ */
+export const unidadDe = (texto = '') =>
+    /** @type {keyof typeof UNIDADES | undefined} */ (
+        Object.keys(UNIDADES).find(unidad => texto.endsWith(` ${UNIDADES[unidad]}`))
+    );
+
 export const masterPrices = Object.freeze({
     nails: {
         manicura: {

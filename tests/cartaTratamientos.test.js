@@ -44,6 +44,30 @@ test('un precio «Desde» va como mínimo, no como precio exacto', () => {
     assert.deepEqual(desde.priceSpecification, { '@type': 'PriceSpecification', minPrice: '450000', priceCurrency: 'COP' });
 });
 
+test('un precio por unidad lleva la unidad, no se anuncia como el del servicio', () => {
+    const punto = hairOfferSchema({ title: 'Extensiones Punto a Punto', description: 'Texto', price: 'Desde $18.000 por punto' });
+    const par = hairOfferSchema({ title: 'Extensiones de Adhesivo', description: 'Texto', price: 'Desde $160.000 el par' });
+
+    assert.equal('price' in punto, false);
+    assert.deepEqual(punto.priceSpecification, {
+        '@type': 'UnitPriceSpecification',
+        minPrice: '18000',
+        priceCurrency: 'COP',
+        referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitText: 'punto' }
+    });
+    assert.equal(par.priceSpecification.minPrice, '160000');
+    assert.equal(par.priceSpecification.referenceQuantity.unitText, 'par');
+});
+
+test('las tarjetas de extensiones escriben la unidad que lee el schema', () => {
+    const extensiones = hairOffersFor('extensiones-cabello').filter(s => /\d/.test(s.price ?? ''));
+
+    assert.deepEqual(
+        extensiones.map(s => [s.title, hairOfferSchema(s).priceSpecification?.referenceQuantity?.unitText]),
+        [['Extensiones Punto a Punto', 'punto'], ['Extensiones de Adhesivo', 'par'], ['Mantenimiento de Extensiones', 'punto']]
+    );
+});
+
 test('las páginas sin carta ofrecen lo mismo que sus tarjetas', () => {
     assert.deepEqual(hairOffersFor('cortes-de-pelo'), hairServicesFor('cortes-de-pelo'));
 });

@@ -6,6 +6,13 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 💇‍♀️ Extensiones con precio por unidad en el schema v2.8.91 (3 de diciembre de 2026)
+
+*   **Schema**: las extensiones punto a punto, de adhesivo y su mantenimiento publican su precio como precio por unidad (`UnitPriceSpecification`, por punto o por par), no como el mínimo del servicio completo. Las cifras y el texto de las tarjetas no cambian (`fdeff1d`).
+*   **Versión**: `v2.8.91`.
+
+---
+
 ## 🔗 La imagen para compartir sigue al hero v2.8.90 (3 de diciembre de 2026)
 
 *   **Imágenes para compartir automáticas**: el build escribe `og:image` y `twitter:image` con la foto del hero de cada página, igual que ya hacía con el título y la descripción; si un hero cambia, lo que se ve al compartir el enlace cambia con él. El blog y contacto, con el logo de hero, conservan la suya (`fe20830`).
