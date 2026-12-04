@@ -14,6 +14,7 @@
     "generate:video-schema": "node scripts/generate-video-schema.js",
     "preview": "node scripts/preview.js",
     "index-now": "node scripts/index-now.js",
+    "smoke": "node scripts/smoke-produccion.js",
     "generate:hours": "node scripts/sync-google-hours.js",
     "generate:reviews": "node scripts/sync-google-reviews.js",
     "build": "node scripts/apply-version.js && pnpm generate:hours && pnpm generate:reviews && pnpm generate:video-dates && pnpm generate:video-schema && pnpm generate:blog && pnpm generate:sitemap && node scripts/build.js"
