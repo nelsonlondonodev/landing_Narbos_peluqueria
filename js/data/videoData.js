@@ -236,6 +236,15 @@ export const videoCatalog = [
         // Solo en la galería de la home: tratamientos capilares conserva el del masaje.
         // Miniatura propia (la portada antes/después, «Botox»).
         thumbnailUrl: getYouTubeThumbnail('2e7Ez6TS-lM', 'maxresdefault')
+    },
+    {
+        id: '8lw7XhJX7TU',
+        title: "Balayage Caramelo Pintado a Mano con Spa Capilar en Chía",
+        description: "Balayage pintado mechón a mechón y un spa capilar con vapor para cerrar: ondas en tono caramelo y miel, con la raíz natural fundida hacia unas puntas luminosas. Narbo's Salón Spa, Chía.",
+        uploadDate: "2026-12-05T09:59:26-05:00",
+        // Solo en la galería de la home, como los anteriores de balayage.
+        // Miniatura propia (la portada de una sola foto, «Balayage»).
+        thumbnailUrl: getYouTubeThumbnail('8lw7XhJX7TU', 'maxresdefault')
     }
 ];
 
