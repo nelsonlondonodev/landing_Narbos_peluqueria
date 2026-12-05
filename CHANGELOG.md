@@ -6,6 +6,15 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 🎬 Balayage caramelo en la galería y prueba de humo v2.8.92 (5 de diciembre de 2026)
+
+*   **Galería de vídeos**: el Short del balayage caramelo pintado a mano con spa capilar encabeza la galería de la home y su `ItemList`; el más antiguo de los 12 pasa a «Ver más videos».
+*   **Datos de Google**: la cifra de reseñas sube a 386 en la web y en el schema.
+*   **Prueba de humo**: `pnpm smoke` recorre el sitemap de producción y comprueba estado, H1, canonical, og:image, JSON-LD y recursos de cada página, más redirecciones, 404 y cabeceras de seguridad (`10068b0`).
+*   **Versión**: `v2.8.92`.
+
+---
+
 ## 💇‍♀️ Extensiones con precio por unidad en el schema v2.8.91 (3 de diciembre de 2026)
 
 *   **Schema**: las extensiones punto a punto, de adhesivo y su mantenimiento publican su precio como precio por unidad (`UnitPriceSpecification`, por punto o por par), no como el mínimo del servicio completo. Las cifras y el texto de las tarjetas no cambian (`fdeff1d`).
