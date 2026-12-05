@@ -1,12 +1,12 @@
 /**
  * AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
- * Última sincronización con Google Business Profile: 2026-12-01T11:16:47.356Z
+ * Última sincronización con Google Business Profile: 2026-12-05T15:16:32.734Z
  */
 const googleReviews = {
-    "lastSync": "2026-12-01T11:16:47.356Z",
+    "lastSync": "2026-12-05T15:16:32.734Z",
     "source": "Google Places API (Sincronizado)",
     "rating": 5,
-    "userRatingCount": 384,
+    "userRatingCount": 386,
     "reviews": [
         {
             "author": "Allyhome Manager",
@@ -26,7 +26,7 @@ const googleReviews = {
             "author": "JANETH GRANADOS CAMACHO",
             "rating": 5,
             "text": "Sencillamente espectacular la experiencia, lograron lo imposible con mi cabello, era un tono negro negro y lograron un color espectacular, Cristian es un mago. Adicionalmente tiene una mano tan suavecita q mi sensación fue como si me hicieran un masaje en todo momento. Gracias gracias, la calidad humana, la atención y la sonrisa q cada uno de los colaboradores del salón hacen q se sienta el cliente super cómodo. Muy muy recomendados",
-            "relativeTime": "Hace una semana",
+            "relativeTime": "Hace 2 semanas",
             "verified": true
         },
         {
