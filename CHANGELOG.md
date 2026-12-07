@@ -6,6 +6,14 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 💄 Fotos reales de maquillaje y recogido v2.8.93 (7 de diciembre de 2026)
+
+*   **Galería de maquillaje**: dos fotos reales de maquillaje social con recogido de rizos, de frente y de perfil, en la primera fila del bento (`0ef81e4`). Llevan la etiqueta «Nuevo», que caduca sola el 6 de enero de 2027 (`465fef0`).
+*   **Datos de Google**: sync de reseñas y horarios; la cifra sigue en 386.
+*   **Versión**: `v2.8.93`.
+
+---
+
 ## 🎬 Balayage caramelo en la galería y prueba de humo v2.8.92 (5 de diciembre de 2026)
 
 *   **Galería de vídeos**: el Short del balayage caramelo pintado a mano con spa capilar encabeza la galería de la home y su `ItemList`; el más antiguo de los 12 pasa a «Ver más videos».
