@@ -1,9 +1,9 @@
 /**
  * AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
- * Última sincronización con Google Business Profile: 2026-12-05T15:16:32.734Z
+ * Última sincronización con Google Business Profile: 2026-12-07T15:55:11.488Z
  */
 const googleReviews = {
-    "lastSync": "2026-12-05T15:16:32.734Z",
+    "lastSync": "2026-12-07T15:55:11.488Z",
     "source": "Google Places API (Sincronizado)",
     "rating": 5,
     "userRatingCount": 386,
@@ -40,7 +40,7 @@ const googleReviews = {
             "author": "L A",
             "rating": 5,
             "text": "Excelente trabajo en Narbo’s !! Vine para que me hicieran “alguito” para un evento que tengo hoy y quedé impresionada !  La calidad, el profesionalismo, la asesoría de Martica y Mónica y sobretodo el buen ambiente (y la música)  hacen de este salón toda una experiencia…súper recomendado !!",
-            "relativeTime": "Hace 3 meses",
+            "relativeTime": "Hace 4 meses",
             "verified": true
         }
     ]

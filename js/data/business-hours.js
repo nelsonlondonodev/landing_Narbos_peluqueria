@@ -1,9 +1,9 @@
 /**
  * AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
- * Última sincronización con Google Business Profile: 2026-12-05T15:16:32.389Z
+ * Última sincronización con Google Business Profile: 2026-12-07T15:55:11.143Z
  */
 const businessHours = {
-    "lastSync": "2026-12-05T15:16:32.389Z",
+    "lastSync": "2026-12-07T15:55:11.143Z",
     "source": "Google Places API (Sincronizado)",
     "weekdayText": [
         "lunes: 7:00–20:00",
