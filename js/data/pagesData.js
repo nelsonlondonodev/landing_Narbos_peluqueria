@@ -65,6 +65,22 @@ export const pagesData = Object.freeze({
             {
                 type: 'image',
                 layout: 'vertical',
+                src: 'images/pages/maquillaje/peinado-maquillaje-social-chia-narbos.webp',
+                title: "Maquillaje y peinado",
+                subtitle: "Trabajo real en Narbo's",
+                alt: "Maquillaje social luminoso y recogido con rizos en Narbo's Salón Spa, Chía"
+            },
+            {
+                type: 'image',
+                layout: 'vertical',
+                src: 'images/pages/maquillaje/maquillaje-social-recogido-rizos-chia-narbos.webp',
+                title: "Recogido con rizos",
+                subtitle: "Acabado natural",
+                alt: "Perfil de peinado recogido con rizos definidos y maquillaje profesional en Chía"
+            },
+            {
+                type: 'image',
+                layout: 'vertical',
                 src: 'images/pages/maquillaje/maquillaje-social-gloss-vino-chia-narbos.webp',
                 title: "Gloss vino",
                 subtitle: "Trabajo real en Narbo's",
