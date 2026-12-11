@@ -4,9 +4,17 @@ import path from 'path';
 /**
  * Busca recursivamente archivos HTML excluyendo directorios innecesarios
  */
+/**
+ * Carpetas del repositorio que no forman parte del sitio y no se recorren nunca, ni
+ * para publicar ni para generar sitemap o marcado. `seo_tracking/` está en .gitignore:
+ * en CI no existe, pero en local guarda informes en HTML que se colaban en dist/ y en
+ * el sitemap.
+ */
+export const CARPETAS_FUERA_DEL_SITIO = ['node_modules', 'dist', '.git', '.gemini', 'seo_tracking'];
+
 export function getHtmlFiles(dir, fileList = [], rootDir = dir) {
     const files = fs.readdirSync(dir);
-    const excludedDirs = ['node_modules', 'dist', '.git', '_templates', 'css', 'js', 'images', 'video', 'scripts', 'lang', 'legal'];
+    const excludedDirs = [...CARPETAS_FUERA_DEL_SITIO, '_templates', 'css', 'js', 'images', 'video', 'scripts', 'lang', 'legal'];
 
     files.forEach(file => {
         const filePath = path.join(dir, file);
