@@ -7,6 +7,7 @@ import crypto from 'crypto';
 import esbuild from 'esbuild';
 import { minify } from 'html-minifier-terser';
 import { loadEnv } from './load-env.js';
+import { CARPETAS_FUERA_DEL_SITIO } from './utils.js';
 
 loadEnv();
 
@@ -57,7 +58,7 @@ const getFiles = (dir, ext, fileList = []) => {
         const filePath = path.join(dir, file);
         const stat = fs.statSync(filePath);
         if (stat.isDirectory()) {
-            if (!['node_modules', 'dist', '.git', '.gemini'].includes(file)) {
+            if (!CARPETAS_FUERA_DEL_SITIO.includes(file)) {
                 getFiles(filePath, ext, fileList);
             }
         } else if (path.extname(file) === ext) {

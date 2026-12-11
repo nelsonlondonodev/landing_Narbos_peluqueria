@@ -3,6 +3,7 @@ import { App } from './App.js';
 import { BrandsSection } from './components/BrandsSection.js';
 import { getBentoGridHTML } from './components/BentoGrid.js';
 import { getVideoSectionHTML } from './components/VideoSection.js';
+import { getHistoriasClientaHTML, initHistoriasClienta, resolverRutasHistoria } from './components/HistoriaClienta.js';
 import { removeExpiredBadges } from './utils/newBadge.js';
 import { appendServiceCards } from './utils/serviceCards.js';
 import { renderCartaServicios } from './components/CartaServicios.js';
@@ -83,8 +84,13 @@ function initGallery() {
             </div>
         `;
         const processedGallery = galleryData.map(item => window.narbosApp.resolveDeep(item));
+        // Las historias de clienta van antes que el bento: son el mismo servicio de
+        // principio a fin, y la galería suelta queda debajo.
+        const historias = (pagesData[pageKey]?.historias ?? [])
+            .map(h => resolverRutasHistoria(h, ruta => window.narbosApp.resolvePath(ruta)));
 
-        galleryRoot.innerHTML = titleHTML + getBentoGridHTML(processedGallery);
+        galleryRoot.innerHTML = titleHTML + getHistoriasClientaHTML(historias) + getBentoGridHTML(processedGallery);
+        initHistoriasClienta(galleryRoot);
         initLightbox();
     } else {
         console.warn(`Gallery data not found for page key: ${pageKey}`);

@@ -203,7 +203,9 @@ export const hairPageServices = Object.freeze([
         category: 'extensiones',
         title: "Extensiones Punto a Punto",
         description: "<strong>Cabello natural, mechón a mechón.</strong> Se colocan por puntos para sumar largo y volumen donde lo necesitas.",
-        image: "images/pages/peluqueria/extensiones-cabello-natural-chia-narbos-mobile.webp",
+        // Foto real del resultado (clienta de la historia de extensiones, 2026-12), en 4:3.
+        image: "images/pages/peluqueria/extensiones-punto-a-punto-cabello-natural-ondas-chia-tarjeta.webp",
+        imageAlt: "Resultado de extensiones de cabello natural con ondas rubias en Narbo's Salón Spa Chía",
         price: porUnidad(desde(masterPrices.hair.extensiones.porPunto), 'punto'),
         duration: '2 a 4 horas',
         reserva: true

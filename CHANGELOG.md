@@ -6,6 +6,18 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 💇‍♀️ Extensiones con color y masaje capilar v2.8.94 (11 de diciembre de 2026)
+
+*   **Página de extensiones**: su vídeo pasa a ser el Short de extensiones con color y masaje capilar (`wpW8aBpSB1M`), con la portada antes/después como póster y la etiqueta «Nuevo» durante 28 días.
+*   **Historia de clienta**: componente nuevo (`HistoriaClienta`) que enseña a una misma clienta de principio a fin, encima de la galería: comparador antes/después que se arrastra, cinco pasos numerados (antes, color, masaje capilar, colocación y después) en un carril deslizable con su línea de pasos, y botón al vídeo completo. Se alimenta de `pagesData[clave].historias` y mide en Clarity el comparador, los pasos y el vídeo. Estrena en extensiones; las cuatro fotos que ya tenía siguen debajo, en el bento.
+*   **Tarjeta de punto a punto**: deja la foto genérica repetida por una real del resultado, en 4:3.
+*   **Galería de vídeos de la home**: el Short encabeza la galería y el `ItemList`; el vídeo apaisado de extensiones (`tuJcoHSWLDM`) sigue en ella.
+*   **Build**: las carpetas que no son del sitio (`seo_tracking/` incluida) salen de una sola lista compartida por `build.js` y `utils.js`. Los informes locales en HTML se colaban en `dist/` y en el sitemap, y el build en local se abortaba.
+*   **Datos de Google**: sync de reseñas y horarios; la cifra sube a 388.
+*   **Versión**: `v2.8.94`.
+
+---
+
 ## 💄 Fotos reales de maquillaje y recogido v2.8.93 (7 de diciembre de 2026)
 
 *   **Galería de maquillaje**: dos fotos reales de maquillaje social con recogido de rizos, de frente y de perfil, en la primera fila del bento (`0ef81e4`). Llevan la etiqueta «Nuevo», que caduca sola el 6 de enero de 2027 (`465fef0`).

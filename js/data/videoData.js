@@ -245,6 +245,15 @@ export const videoCatalog = [
         // Solo en la galería de la home, como los anteriores de balayage.
         // Miniatura propia (la portada de una sola foto, «Balayage»).
         thumbnailUrl: getYouTubeThumbnail('8lw7XhJX7TU', 'maxresdefault')
+    },
+    {
+        id: 'wpW8aBpSB1M',
+        title: "Extensiones de Cabello Natural con Color y Masaje Capilar en Chía",
+        description: "De una raíz oscura y unas puntas rubias sin cuerpo a una melena larga con ondas: color mechón a mechón, masaje capilar con vapor en el lavacabezas y extensiones de cabello natural. Narbo's Salón Spa, Chía.",
+        uploadDate: "2026-12-11T04:11:53-05:00",
+        // También es el vídeo de la página de extensiones (sustituye a `tuJcoHSWLDM`,
+        // que sigue en la galería). Miniatura propia (la portada antes/después, «Extensiones»).
+        thumbnailUrl: getYouTubeThumbnail('wpW8aBpSB1M', 'maxresdefault')
     }
 ];
 

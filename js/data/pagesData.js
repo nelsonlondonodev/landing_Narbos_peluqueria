@@ -1,6 +1,11 @@
 import { fotoAlisado } from './fotoAlisado.js';
 import { masterPrices } from './masterPrices.js';
 
+// Extensiones con color y masaje capilar (material del 04-12): el Short `wpW8aBpSB1M` y su
+// historia de clienta entran juntos en la página de extensiones. Es la hora de publicación
+// en YouTube, y de ella cuenta la etiqueta «Nuevo» del vídeo y de la historia.
+const ALTA_EXTENSIONES_COLOR = '2026-12-11T04:11:53-05:00';
+
 /**
  * @typedef {Object} HeroData
  * @property {string} title - Título H1 de la página.
@@ -603,15 +608,43 @@ export const pagesData = Object.freeze({
         metaTitle: "Extensiones de Cabello Natural en Chía | Narbo's Salón Spa",
         metaDescription: `Extensiones de cabello natural en Chía: punto a punto desde ${masterPrices.hair.extensiones.porPunto} por punto, adhesivo desde ${masterPrices.hair.extensiones.adhesivoPar} el par y cortina invisible. Mantenimiento y retiro.`,
         video: {
-            id: 'tuJcoHSWLDM',
+            id: 'wpW8aBpSB1M',
+            // La portada de la edición (antes/después, «Extensiones»), 9:16 nativa.
+            poster: 'images/pages/peluqueria/video-extensiones-color-masaje-capilar-chia.webp',
+            // Etiqueta «Nuevo» 28 días desde que salió en YouTube.
+            addedAt: ALTA_EXTENSIONES_COLOR,
+            badgeDurationDays: 28,
             headingId: 'extensiones-video-title',
             heading: 'Mira una <span class="text-brand-green">transformación real</span>',
-            body: 'De media melena a cabello largo y con volumen. Así se ve un cambio con extensiones de cabello natural en Narbo\'s Salón Spa.',
+            body: 'De una raíz oscura y unas puntas sin cuerpo a una melena larga con ondas: color mechón a mechón, un masaje capilar con vapor y extensiones de cabello natural.',
             ctaLabel: 'Agendar mi valoración',
             ctaMessage: 'Hola, vi el video de extensiones en su web y quiero agendar una valoración.',
-            alt: "Antes y después de unas extensiones de cabello natural en Narbo's Salón Spa Chía",
-            ariaLabel: 'Reproducir video: Transformación Radical con Extensiones en Chía'
+            alt: "Antes y después de unas extensiones de cabello natural con color en Narbo's Salón Spa Chía",
+            ariaLabel: 'Reproducir video: Extensiones de Cabello Natural con Color y Masaje Capilar en Chía'
         },
+        // Una misma clienta de principio a fin (`HistoriaClienta`): comparador antes/después,
+        // pasos numerados y el vídeo completo. Fotogramas del Short y una foto del resultado.
+        historias: [
+            {
+                id: 'extensiones-color-2026-12',
+                eyebrow: 'Historia de una clienta',
+                title: 'Extensiones con color y masaje capilar',
+                subtitle: 'La misma clienta, de principio a fin · diciembre de 2026',
+                addedAt: ALTA_EXTENSIONES_COLOR,
+                videoId: 'wpW8aBpSB1M',
+                comparador: {
+                    antes: { src: 'images/pages/peluqueria/historia-extensiones-color/antes-espaldas.webp', alt: 'Antes: raíz oscura y puntas rubias con poco cuerpo, de espaldas' },
+                    despues: { src: 'images/pages/peluqueria/historia-extensiones-color/despues-espaldas.webp', alt: 'Después: melena larga con ondas y extensiones de cabello natural, de espaldas' }
+                },
+                pasos: [
+                    { etiqueta: 'Antes', texto: 'Raíz oscura y puntas rubias con poco cuerpo.', src: 'images/pages/peluqueria/historia-extensiones-color/antes-frente.webp', alt: 'Clienta antes de las extensiones, con raíz oscura y puntas rubias' },
+                    { etiqueta: 'Color', texto: 'Color mechón a mechón, en papel aluminio.', src: 'images/pages/peluqueria/historia-extensiones-color/color.webp', alt: 'Aplicación de color con papel aluminio en Narbo\'s Salón Spa' },
+                    { etiqueta: 'Masaje capilar', texto: 'Con vapor, en el lavacabezas.', src: 'images/pages/peluqueria/historia-extensiones-color/masaje.webp', alt: 'Masaje capilar con vapor y masajeador en el lavacabezas' },
+                    { etiqueta: 'Colocación', texto: 'Extensiones de cabello natural, por secciones.', src: 'images/pages/peluqueria/historia-extensiones-color/colocacion.webp', alt: 'Estilista colocando extensiones de cabello natural en la nuca de la clienta' },
+                    { etiqueta: 'Después', texto: 'Largo, volumen y ondas que se funden con su cabello.', src: 'images/pages/peluqueria/historia-extensiones-color/despues-perfil.webp', alt: 'La clienta de perfil con extensiones de cabello natural largo y ondas rubias' }
+                ]
+            }
+        ],
         // Cuatro verticales: 4 columnas × 2 filas en escritorio y 2 × 4 en móvil, sin
         // huecos. La del hero entra con su recorte vertical de móvil.
         gallery: [
