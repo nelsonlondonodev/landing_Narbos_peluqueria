@@ -628,7 +628,7 @@ function datosDelNegocio() {
         telephone: siteConfig.contact.phone,
         email: siteConfig.contact.email,
         address: { ...DIRECCION },
-        geo: { '@type': 'GeoCoordinates', latitude: 4.8617, longitude: -74.0539 },
+        geo: { '@type': 'GeoCoordinates', latitude: 4.880794, longitude: -74.0369066 }, // el pin de la ficha de Google
         priceRange: '$$',
         openingHoursSpecification: horarioSchema(),
         logo: { '@type': 'ImageObject', url: 'https://narbossalon.com/images/brand/logo_narbos.webp' },
