@@ -6,6 +6,15 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 📍 Ubicación exacta en el schema v2.8.95 (12 de diciembre de 2026)
+
+*   **Schema del negocio**: el `geo` del JSON-LD ponía el salón en el centro de Chía (4.8617, -74.0539), a unos 2,8 km del local. Ahora usa el pin de la ficha de Google (4.880794, -74.0369066), el mismo que se dio en Bing y Foursquare. Las 29 páginas que llevan `geo` lo publican con la coordenada nueva.
+*   **Ubicación en un solo sitio**: dirección y coordenadas salen de `siteConfig.location`. De ahí se arman el texto del footer y el `PostalAddress` y el `geo` que el SSG escribe en cada `BeautySalon`. Los 14 HTML fuente ya no llevan `geo` escrito a mano y sobra la guarda que comparaba las dos copias de la dirección. Refactor comprobado contra el build anterior: mismas páginas, mismo HTML salvo los hashes de los assets.
+*   **Datos de Google**: sync de reseñas y horarios; la cifra sube a 390.
+*   **Versión**: `v2.8.95`.
+
+---
+
 ## 💇‍♀️ Extensiones con color y masaje capilar v2.8.94 (11 de diciembre de 2026)
 
 *   **Página de extensiones**: su vídeo pasa a ser el Short de extensiones con color y masaje capilar (`wpW8aBpSB1M`), con la portada antes/después como póster y la etiqueta «Nuevo» durante 28 días.
