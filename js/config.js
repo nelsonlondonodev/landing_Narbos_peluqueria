@@ -98,6 +98,35 @@ export const resolveAsset = (path, prefix = '') => {
 export const SITE_URL = 'https://narbossalon.com';
 
 /**
+ * @typedef {Object} BusinessLocation
+ * @property {string} streetAddress - Calle tal como la escribe la ficha de Google.
+ * @property {string} locality - Municipio.
+ * @property {string} region - Departamento.
+ * @property {string} postalCode - Código postal.
+ * @property {string} countryCode - País en ISO 3166-1 (para el schema).
+ * @property {string} countryName - País como se lee en la web.
+ * @property {number} lat - Latitud del pin de la ficha de Google.
+ * @property {number} lng - Longitud del pin de la ficha de Google.
+ */
+
+/**
+ * Única fuente de la ubicación del salón: de aquí salen la dirección visible del footer y
+ * el `PostalAddress` y el `geo` del JSON-LD (scripts/ssg.js). Coordenadas: el pin de la
+ * ficha de Google, no el centro de Chía (estaba a ~2,8 km hasta el 2026-12-12).
+ * @type {Readonly<BusinessLocation>}
+ */
+const BUSINESS_LOCATION = Object.freeze({
+    streetAddress: 'Bajos del hotel Ibis, Km 2 vía Chía - Cajicá Edificio Quantum, local 118',
+    locality: 'Chía',
+    region: 'Cundinamarca',
+    postalCode: '250001',
+    countryCode: 'CO',
+    countryName: 'Colombia',
+    lat: 4.880794,
+    lng: -74.0369066
+});
+
+/**
  * Configuración global del sitio.
  */
 export const siteConfig = Object.freeze({
@@ -131,11 +160,12 @@ export const siteConfig = Object.freeze({
             viewBox: "0 0 576 512"
         }
     ],
+    location: BUSINESS_LOCATION,
     contact: {
         phone: "+573123462618",
         whatsapp: "573123462618",
         email: "contacto@narbossalon.com",
-        address: "Bajos del hotel Ibis, Km 2 vía Chía - Cajicá Edificio Quantum, local 118, Chía, Cundinamarca, Colombia.",
+        address: `${BUSINESS_LOCATION.streetAddress}, ${BUSINESS_LOCATION.locality}, ${BUSINESS_LOCATION.region}, ${BUSINESS_LOCATION.countryName}.`,
         mapsLink: "https://maps.app.goo.gl/h3sVPXeiKamdy9KH9",
         googleAnalyticsId: "G-7XLWJJBSDL",
         googleMapsApiKey: "___GOOGLE_MAPS_API_KEY___"
