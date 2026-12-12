@@ -573,13 +573,15 @@ function injectOfferCatalog(document, pageKey, pagePath) {
  * Lo propio de cada página (imagen, catálogo, valoración, zona) se respeta.
  */
 const ORG_ID = 'https://narbossalon.com/#organization';
+// La ubicación sale de `siteConfig.location`, la misma que pinta el footer.
+const UBICACION = siteConfig.location;
 const DIRECCION = Object.freeze({
     '@type': 'PostalAddress',
-    streetAddress: 'Bajos del hotel Ibis, Km 2 vía Chía - Cajicá Edificio Quantum, local 118',
-    addressLocality: 'Chía',
-    addressRegion: 'Cundinamarca',
-    postalCode: '250001',
-    addressCountry: 'CO'
+    streetAddress: UBICACION.streetAddress,
+    addressLocality: UBICACION.locality,
+    addressRegion: UBICACION.region,
+    postalCode: UBICACION.postalCode,
+    addressCountry: UBICACION.countryCode
 });
 const DIAS_SCHEMA = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -628,7 +630,7 @@ function datosDelNegocio() {
         telephone: siteConfig.contact.phone,
         email: siteConfig.contact.email,
         address: { ...DIRECCION },
-        geo: { '@type': 'GeoCoordinates', latitude: 4.8617, longitude: -74.0539 },
+        geo: { '@type': 'GeoCoordinates', latitude: UBICACION.lat, longitude: UBICACION.lng },
         priceRange: '$$',
         openingHoursSpecification: horarioSchema(),
         logo: { '@type': 'ImageObject', url: 'https://narbossalon.com/images/brand/logo_narbos.webp' },
@@ -1168,11 +1170,6 @@ function checkExternalCdn() {
  */
 function checkNap() {
     const issues = [];
-    const calle = DIRECCION.streetAddress;
-
-    if (!siteConfig.contact.address.startsWith(calle)) {
-        issues.push(`siteConfig.contact.address no empieza por «${calle}»`);
-    }
 
     const VARIANTE_RE = /Km 2 vía Chía - Cajic[^\s<",.;:)]*/g;
     forEachDistPage((relPath, html) => {
