@@ -1,12 +1,12 @@
 /**
  * AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
- * Última sincronización con Google Business Profile: 2026-12-11T09:37:43.955Z
+ * Última sincronización con Google Business Profile: 2026-12-12T11:10:28.520Z
  */
 const googleReviews = {
-    "lastSync": "2026-12-11T09:37:43.955Z",
+    "lastSync": "2026-12-12T11:10:28.520Z",
     "source": "Google Places API (Sincronizado)",
     "rating": 5,
-    "userRatingCount": 388,
+    "userRatingCount": 390,
     "reviews": [
         {
             "author": "Allyhome Manager",
@@ -23,13 +23,6 @@ const googleReviews = {
             "verified": true
         },
         {
-            "author": "Mariana",
-            "rating": 5,
-            "text": "Son super amables!! Ambiente tranquilo.\nMe maquilla una chica súper querida llamada Mónica y quedé espectacular!\nYo soy crespa y la verdad quedé sorprendida cuando aproveche su servicio de definición, increíble! Al igual la persona que me atendió Martha!! Todos son un amor ❤️❤️",
-            "relativeTime": "Hace 2 meses",
-            "verified": true
-        },
-        {
             "author": "L A",
             "rating": 5,
             "text": "Excelente trabajo en Narbo’s !! Vine para que me hicieran “alguito” para un evento que tengo hoy y quedé impresionada !  La calidad, el profesionalismo, la asesoría de Martica y Mónica y sobretodo el buen ambiente (y la música)  hacen de este salón toda una experiencia…súper recomendado !!",
@@ -40,7 +33,14 @@ const googleReviews = {
             "author": "JANETH GRANADOS CAMACHO",
             "rating": 5,
             "text": "Sencillamente espectacular la experiencia, lograron lo imposible con mi cabello, era un tono negro negro y lograron un color espectacular, Cristian es un mago. Adicionalmente tiene una mano tan suavecita q mi sensación fue como si me hicieran un masaje en todo momento. Gracias gracias, la calidad humana, la atención y la sonrisa q cada uno de los colaboradores del salón hacen q se sienta el cliente super cómodo. Muy muy recomendados",
-            "relativeTime": "Hace 2 semanas",
+            "relativeTime": "Hace 3 semanas",
+            "verified": true
+        },
+        {
+            "author": "Juliana Neira",
+            "rating": 5,
+            "text": "¡Excelente servicio!\nMi mamá y yo quedamos muy felices con el resultado. Nos atendieron súper bien, fueron muy amables y profesionales. ¡Nos encantó cómo nos quedó el cabello! Sin duda, un lugar que recomendamos y al que volveríamos.",
+            "relativeTime": "Hace 1 mes",
             "verified": true
         }
     ]
