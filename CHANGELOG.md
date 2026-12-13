@@ -6,6 +6,17 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 🖼️ Visor de fotos en todas las galerías v2.8.96 (13 de diciembre de 2026)
+
+*   **Galerías sin visor**: en las cinco páginas de estética y en el hub de uñas, al pulsar una foto el navegador abría el `.webp` suelto, sin flechas ni botón de cerrar. En estética, el visor (GLightbox) se creaba antes de que el controlador pintara la galería tras un `import()` asíncrono. Al hub de uñas le faltaban el CSS y el JS de GLightbox. Ahora las 13 galerías abren el visor.
+*   **GLightbox fijado**: cejas, depilación y limpieza facial lo cargaban del repo de GitHub, sin versión ni `defer`. Pasan a la 3.3.1 con `defer`, como el resto.
+*   **Un solo camino para las galerías**: `pintarGaleria()` (`js/utils/galeria.js`) pinta el bento y engancha el visor después, también si la galería ya llega pintada. Sustituye las cinco copias del pintado y las siete de la configuración del visor. Fuera el código muerto de alrededor: `GalleryController`, `initBentoGallery` y el `renderGallery` del hub de peluquería.
+*   **Guarda**: `tests/visorGalerias.test.js` falla si una página con galería no carga GLightbox 3.3.1 con `defer` antes de sus módulos, o si otro archivo pinta una galería o crea el visor por su cuenta.
+*   **Datos de Google**: sync de reseñas y horarios; la cifra sube a 391.
+*   **Versión**: `v2.8.96`.
+
+---
+
 ## 📍 Ubicación exacta en el schema v2.8.95 (12 de diciembre de 2026)
 
 *   **Schema del negocio**: el `geo` del JSON-LD ponía el salón en el centro de Chía (4.8617, -74.0539), a unos 2,8 km del local. Ahora usa el pin de la ficha de Google (4.880794, -74.0369066), el mismo que se dio en Bing y Foursquare. Las 29 páginas que llevan `geo` lo publican con la coordenada nueva.
