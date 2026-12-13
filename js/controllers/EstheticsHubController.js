@@ -1,8 +1,7 @@
-import { getBentoGridHTML } from '../components/BentoGrid.js';
 import { estheticsCardsFor, estheticsServices } from '../data/estheticsServices.js';
 import { pagesData } from '../data/pagesData.js';
 import { appendServiceCards } from '../utils/serviceCards.js';
-import { initLightbox } from '../utils/lightbox.js';
+import { pintarGaleria } from '../utils/galeria.js';
 
 /**
  * EstheticsHubController
@@ -37,11 +36,6 @@ export class EstheticsHubController {
      * Renderiza la galería Bento exclusiva de Estética.
      */
     renderGallery() {
-        const container = document.getElementById('bento-gallery-root');
-        if (!container || !this.config || !this.config.gallery) return;
-
-        const processedItems = this.config.gallery.map(item => this.app.resolveDeep(item));
-        container.innerHTML = getBentoGridHTML(processedItems, this.config.galleryOptions || {});
-        initLightbox();
+        pintarGaleria(document.getElementById('bento-gallery-root'), this.config, { app: this.app });
     }
 }

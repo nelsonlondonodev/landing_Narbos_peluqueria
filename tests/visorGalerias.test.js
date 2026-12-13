@@ -45,40 +45,75 @@ for (const ruta of archivos(RAIZ, '.html')) {
     });
 }
 
-test('solo utils/lightbox.js crea el visor', () => {
-    const conLlamada = archivos(join(RAIZ, 'js'), '.js')
+function llaman(patron) {
+    return archivos(join(RAIZ, 'js'), '.js')
         .map(ruta => relative(RAIZ, ruta))
-        .filter(ruta => /\bGLightbox\s*\(/.test(readFileSync(join(RAIZ, ruta), 'utf8')));
-    assert.deepEqual(conLlamada, ['js/utils/lightbox.js']);
+        .filter(ruta => patron.test(readFileSync(join(RAIZ, ruta), 'utf8')));
+}
+
+test('solo utils/lightbox.js crea el visor', () => {
+    assert.deepEqual(llaman(/\bGLightbox\s*\(/), ['js/utils/lightbox.js']);
+});
+
+// Si una página pinta el bento por su cuenta, puede olvidarse del visor o crearlo antes.
+test('solo utils/galeria.js pinta galerías de fotos', () => {
+    assert.deepEqual(llaman(/\bgetBentoGridHTML\s*\(/).filter(r => r !== 'js/components/BentoGrid.js'), ['js/utils/galeria.js']);
 });
 
 function conGLightboxFalso() {
     const creados = [];
-    const dom = new JSDOM('<!DOCTYPE html><head></head><body></body>');
+    const dom = new JSDOM('<!DOCTYPE html><head></head><body><div id="raiz"></div></body>');
     globalThis.document = dom.window.document;
     globalThis.GLightbox = (opciones) => {
-        const visor = { opciones, destruido: false, destroy() { this.destruido = true; } };
+        // Lo que GLightbox podría enganchar en el momento de crearse.
+        const enlaces = document.querySelectorAll(opciones.selector).length;
+        const visor = { opciones, enlaces, destruido: false, destroy() { this.destruido = true; } };
         creados.push(visor);
         return visor;
     };
-    return creados;
+    return { creados, raiz: document.getElementById('raiz') };
 }
 
-test('initLightbox: una sola instancia por página y opciones comunes', async () => {
-    const creados = conGLightboxFalso();
-    const { initLightbox } = await import('../js/utils/lightbox.js');
-
-    initLightbox();
-    let recibido = null;
-    initLightbox({ autoplayVideos: true }, visor => { recibido = visor; });
-
-    assert.equal(creados.length, 2);
-    assert.ok(creados[0].destruido, 'la primera instancia se destruye al crear la segunda');
-    assert.equal(recibido, creados[1]);
-    assert.equal(creados[1].opciones.selector, '.glightbox');
-    assert.equal(creados[1].opciones.autoplayVideos, true);
-    assert.ok(document.getElementById('glightbox-critical-styles'), 'el visor queda por encima de la navbar');
-
+function limpiar() {
     delete globalThis.GLightbox;
     delete globalThis.document;
+}
+
+const app = { resolveDeep: item => ({ ...item, src: `/${item.src}` }) };
+const config = { gallery: [{ src: 'images/a.webp', alt: 'A', type: 'image' }, { src: 'images/b.webp', alt: 'B', type: 'image' }] };
+
+test('pintarGaleria: pinta y DESPUÉS engancha el visor, con una sola instancia', async () => {
+    const { creados, raiz } = conGLightboxFalso();
+    const { pintarGaleria } = await import('../js/utils/galeria.js');
+
+    assert.equal(pintarGaleria(raiz, config, { app, subtitulo: 'Sub', antes: '<p id="antes"></p>' }), true);
+    assert.equal(creados.length, 1);
+    assert.ok(creados[0].enlaces > 0, 'el visor se crea cuando los enlaces ya están pintados');
+    assert.equal(creados[0].opciones.selector, '.glightbox');
+    assert.ok(document.getElementById('glightbox-critical-styles'), 'el visor queda por encima de la navbar');
+
+    const html = raiz.innerHTML;
+    assert.ok(html.indexOf('Nuestros Trabajos') < html.indexOf('id="antes"'), 'la cabecera va primero');
+    assert.ok(html.indexOf('id="antes"') < html.indexOf('glightbox'), 'las historias van antes que el bento');
+    assert.ok(html.includes('href="/images/a.webp"'), 'las rutas se resuelven con la app');
+
+    // Otra llamada (otra galería, o la misma ya pintada) no repinta y no deja dos visores.
+    const pintado = raiz.innerHTML;
+    pintarGaleria(raiz, config, { app });
+    assert.equal(raiz.innerHTML, pintado);
+    assert.equal(creados.length, 2);
+    assert.ok(creados[0].destruido, 'la primera instancia se destruye al crear la segunda');
+    limpiar();
+});
+
+test('pintarGaleria: sin contenedor o sin fotos no hace nada', async () => {
+    const { creados, raiz } = conGLightboxFalso();
+    const { pintarGaleria } = await import('../js/utils/galeria.js');
+
+    assert.equal(pintarGaleria(null, config, { app }), false);
+    assert.equal(pintarGaleria(raiz, {}, { app }), false);
+    assert.equal(pintarGaleria(raiz, undefined, { app }), false);
+    assert.equal(raiz.innerHTML, '');
+    assert.equal(creados.length, 0);
+    limpiar();
 });

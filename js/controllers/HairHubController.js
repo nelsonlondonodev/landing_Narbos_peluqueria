@@ -1,8 +1,5 @@
 import { ServiceCard } from '../components/ServiceCard.js';
-import { getBentoGridHTML } from '../components/BentoGrid.js';
-import { pagesData } from '../data/pagesData.js';
 import { hairSalonServices } from '../data/hairSalonServices.js';
-import { initLightbox } from '../utils/lightbox.js';
 
 /**
  * HairHubController
@@ -13,7 +10,6 @@ export class HairHubController {
     constructor(app, pageKey) {
         this.app = app;
         this.pageKey = pageKey;
-        this.config = pagesData[this.pageKey];
     }
 
     /**
@@ -21,7 +17,6 @@ export class HairHubController {
      */
     init() {
         this.renderServicesGrid();
-        this.renderGallery();
     }
 
     /**
@@ -44,25 +39,5 @@ export class HairHubController {
         });
 
         grid.appendChild(fragment);
-    }
-
-    /**
-     * Renderiza el componente Bento Grid específico de la página de peluquería si existe.
-     */
-    renderGallery() {
-        const container = document.getElementById('bento-gallery-root');
-        if (!container || !this.config || !this.config.gallery) return;
-
-        const processedItems = this.processGalleryItems(this.config.gallery);
-        container.innerHTML = getBentoGridHTML(processedItems, this.config.galleryOptions || {});
-        initLightbox();
-    }
-
-    /**
-     * Procesa las rutas relativas de la galería antes de darlas al componente.
-     * @private
-     */
-    processGalleryItems(items) {
-        return items.map(item => this.app.resolveDeep(item));
     }
 }

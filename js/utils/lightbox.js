@@ -10,7 +10,7 @@
  * destruye para que el clic no abra dos visores.
  */
 
-const OPCIONES_BASE = {
+const OPCIONES = {
     selector: '.glightbox',
     touchNavigation: true,
     loop: true,
@@ -28,21 +28,19 @@ let instancia = null;
 
 /**
  * Crea el visor sobre los enlaces `.glightbox` que hay ahora en la página.
- * @param {object} [opciones] Opciones de GLightbox que se suman a las comunes.
- * @param {(visor: object) => void} [alCrear] Recibe la instancia cuando existe.
+ * Las galerías no lo llaman directamente: pasan por `pintarGaleria` (utils/galeria.js).
  */
-export function initLightbox(opciones = {}, alCrear, intentos = REINTENTOS) {
+export function initLightbox(intentos = REINTENTOS) {
     if (typeof GLightbox === 'undefined') {
-        if (intentos > 0) setTimeout(() => initLightbox(opciones, alCrear, intentos - 1), ESPERA_MS);
+        if (intentos > 0) setTimeout(() => initLightbox(intentos - 1), ESPERA_MS);
         return;
     }
 
     if (instancia) {
         try { instancia.destroy(); } catch { /* ya estaba cerrada */ }
     }
-    instancia = GLightbox({ ...OPCIONES_BASE, ...opciones });
+    instancia = GLightbox(OPCIONES);
     asegurarCapaSuperior();
-    alCrear?.(instancia);
 }
 
 /** El visor tiene que quedar por encima de la navbar y del botón flotante de WhatsApp. */

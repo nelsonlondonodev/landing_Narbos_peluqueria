@@ -1,9 +1,6 @@
 import { App } from './App.js';
-import { getBentoGridHTML } from './components/BentoGrid.js';
-import { initLightbox } from './utils/lightbox.js';
 import { getHeroHTML } from './components/HeroSection.js';
 
-import { pagesData } from './data/pagesData.js';
 
 
 import { BrandsSection } from './components/BrandsSection.js'; 
@@ -83,8 +80,6 @@ class ServicePageManager {
             return;
         }
 
-        // --- Legado (Pendiente de refactorizar) ---
-        this.initBentoGallery();
     }
 
     initApp() {
@@ -121,23 +116,6 @@ class ServicePageManager {
         return null;
     }
 
-    initBentoGallery() {
-        const galleryContainer = document.getElementById('bento-gallery-root');
-        if (!galleryContainer || !this.pageKey) return;
-
-        // INTELLIGENT HYDRATION: Si ya tiene contenido del SSG, no tocar.
-        if (galleryContainer.children.length > 0) return;
-
-        const config = pagesData[this.pageKey];
-        if (!config || !config.gallery) return;
-
-        const galleryItems = config.gallery.map(item => this.app.resolveDeep(item));
-
-        const galleryOptions = config.galleryOptions || {};
-        galleryContainer.innerHTML = getBentoGridHTML(galleryItems, galleryOptions);
-        initLightbox();
-    }
-    
     initBrands() {
         if (this.pageKey && (this.pageKey === 'peluqueria' || this.pageKey.includes('cortes') || this.pageKey.includes('balayage'))) {
              if(document.getElementById('hair-brands-root')) {
