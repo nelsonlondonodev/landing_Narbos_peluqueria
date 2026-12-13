@@ -1,11 +1,11 @@
 import { App } from './App.js';
 
 import { BrandsSection } from './components/BrandsSection.js';
-import { getBentoGridHTML } from './components/BentoGrid.js';
 import { getVideoSectionHTML } from './components/VideoSection.js';
 import { getHistoriasClientaHTML, initHistoriasClienta, resolverRutasHistoria } from './components/HistoriaClienta.js';
 import { removeExpiredBadges } from './utils/newBadge.js';
 import { appendServiceCards } from './utils/serviceCards.js';
+import { pintarGaleria } from './utils/galeria.js';
 import { renderCartaServicios } from './components/CartaServicios.js';
 import { hairBrands, smoothingBrands } from './data/brandsData.js';
 import { pagesData } from './data/pagesData.js';
@@ -70,48 +70,22 @@ function initVideoSection() {
 }
 
 function initGallery() {
-    const galleryRoot = document.getElementById('hair-gallery-root'); // Updated ID
+    const galleryRoot = document.getElementById('hair-gallery-root');
     if (!galleryRoot) return;
 
     const pageKey = getPageKey();
-    const galleryData = pagesData[pageKey]?.gallery;
+    // Las historias de clienta van antes que el bento: son el mismo servicio de
+    // principio a fin, y la galería suelta queda debajo.
+    const historias = (pagesData[pageKey]?.historias ?? [])
+        .map(h => resolverRutasHistoria(h, ruta => window.narbosApp.resolvePath(ruta)));
 
-    if (galleryData) {
-        const titleHTML = `
-            <div class="text-center mb-12" data-animation="fadeInUp">
-                <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-4">Nuestros Trabajos</h2>
-                <p class="text-lg text-gray-700 max-w-2xl mx-auto">Resultados reales en cabellos reales.</p>
-            </div>
-        `;
-        const processedGallery = galleryData.map(item => window.narbosApp.resolveDeep(item));
-        // Las historias de clienta van antes que el bento: son el mismo servicio de
-        // principio a fin, y la galería suelta queda debajo.
-        const historias = (pagesData[pageKey]?.historias ?? [])
-            .map(h => resolverRutasHistoria(h, ruta => window.narbosApp.resolvePath(ruta)));
-
-        galleryRoot.innerHTML = titleHTML + getHistoriasClientaHTML(historias) + getBentoGridHTML(processedGallery);
-        initHistoriasClienta(galleryRoot);
-        initLightbox();
-    } else {
-        console.warn(`Gallery data not found for page key: ${pageKey}`);
-    }
+    const hayGaleria = pintarGaleria(galleryRoot, pagesData[pageKey], {
+        app: window.narbosApp,
+        subtitulo: 'Resultados reales en cabellos reales.',
+        antes: getHistoriasClientaHTML(historias)
+    });
+    if (hayGaleria) initHistoriasClienta(galleryRoot);
 }
-
-function initLightbox() {
-    if (typeof GLightbox !== 'undefined') {
-        GLightbox({
-            selector: '.glightbox',
-            touchNavigation: true,
-            loop: true,
-            zoomable: true,
-            openEffect: 'zoom',
-            closeEffect: 'zoom'
-        });
-    } else {
-        setTimeout(initLightbox, 100);
-    }
-}
-
 
 function initBrandsCarousel() {
     const brandsId = 'hair-brands-root';

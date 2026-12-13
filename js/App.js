@@ -186,12 +186,6 @@ class App {
             new ContactFormController();
         });
 
-        // Galería
-        this.observeAndInit('#gallery-root', async () => {
-            const { GalleryController } = await import('./controllers/GalleryController.js');
-            new GalleryController();
-        });
-
         // Calculadora
         this.observeAndInit('#calculadora', async () => {
             const { default: OxidationCalculator } = await import('./controllers/OxidationCalculator.js');

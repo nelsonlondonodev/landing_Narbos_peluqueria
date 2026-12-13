@@ -1,5 +1,8 @@
 import { desde, masterPrices } from './masterPrices.js';
 
+/** Subtítulo de la galería de uñas: el hub y las subpáginas la pintan igual. */
+export const SUBTITULO_GALERIA_UNAS = 'Descubre la perfección en cada detalle.';
+
 export const nailsServices = [
     {
         id: 1,

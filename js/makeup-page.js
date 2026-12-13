@@ -1,6 +1,6 @@
 import { App } from './App.js';
 import { appendServiceCards } from './utils/serviceCards.js';
-import { getBentoGridHTML } from './components/BentoGrid.js';
+import { pintarGaleria } from './utils/galeria.js';
 import { pagesData } from './data/pagesData.js';
 import { makeupServices } from './data/makeupServices.js';
 
@@ -43,23 +43,8 @@ function initMakeupServicesGrid() {
 }
 
 /**
- * Inicializa la galería Bento inyectando el HTML generado
+ * Pinta la galería de maquillaje y le engancha el visor.
  */
 function initGallery() {
-    const galleryRoot = document.getElementById('makeup-gallery-root');
-    if (!galleryRoot) return;
-
-    const galleryData = pagesData['maquillaje']?.gallery;
-    if (galleryData) {
-        // Hydration check for gallery
-        if (galleryRoot.children.length > 0) return;
-
-        const processedGallery = galleryData.map(item => window.narbosApp.resolveDeep(item));
-
-        galleryRoot.innerHTML = getBentoGridHTML(processedGallery);
-        
-        if (typeof GLightbox !== 'undefined') {
-            GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true });
-        }
-    }
+    pintarGaleria(document.getElementById('makeup-gallery-root'), pagesData['maquillaje'], { app: window.narbosApp });
 }
