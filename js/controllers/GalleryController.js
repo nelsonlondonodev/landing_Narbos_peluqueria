@@ -1,3 +1,5 @@
+import { initLightbox } from '../utils/lightbox.js';
+
 /**
  * Controlador de Galería.
  * Maneja el filtrado de imágenes y la integración con GLightbox.
@@ -57,16 +59,10 @@ export class GalleryController {
      * Inicializa GLightbox si la librería está disponible.
      */
     setupLightbox() {
-        if (typeof GLightbox === "undefined") return;
-
-        this.lightbox = GLightbox({ 
-            selector: ".glightbox",
-            touchNavigation: true,
-            loop: true,
-            autoplayVideos: true
+        initLightbox({ autoplayVideos: true }, (visor) => {
+            this.lightbox = visor;
+            this.setupAccessibilityEvents();
         });
-
-        this.setupAccessibilityEvents();
     }
 
     reloadLightbox() {

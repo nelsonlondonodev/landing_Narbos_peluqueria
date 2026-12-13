@@ -1,5 +1,6 @@
 import { App } from './App.js';
 import { getBentoGridHTML } from './components/BentoGrid.js';
+import { initLightbox } from './utils/lightbox.js';
 import { getHeroHTML } from './components/HeroSection.js';
 
 import { pagesData } from './data/pagesData.js';
@@ -35,7 +36,6 @@ class ServicePageManager {
   
         this.initBrands(); 
         this.initLazyVideos();
-        this.initLightboxInstance(); 
     }
 
     /**
@@ -135,6 +135,7 @@ class ServicePageManager {
 
         const galleryOptions = config.galleryOptions || {};
         galleryContainer.innerHTML = getBentoGridHTML(galleryItems, galleryOptions);
+        initLightbox();
     }
     
     initBrands() {
@@ -147,28 +148,6 @@ class ServicePageManager {
                     .catch(error => console.error("Error loading hairBrands data:", error));
              }
         }
-    }
-
-    initLightboxInstance() {
-        // Limpiamos reintentos infinitos. Si GLightbox no está, se reintenta una vez tras 500ms o se ignora.
-        if (!this.pageKey || typeof GLightbox === 'undefined') {
-            if (!this._glightboxRetry) {
-                this._glightboxRetry = true;
-                setTimeout(() => this.initLightboxInstance(), 500);
-            }
-            return;
-        }
-        if (this.lightbox) try { this.lightbox.destroy(); } catch(e) {}
-        this.lightbox = GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true });
-        this.injectLightboxStyles();
-    }
-
-    injectLightboxStyles() {
-        if (document.getElementById('glightbox-critical-styles')) return;
-        const style = document.createElement('style');
-        style.id = 'glightbox-critical-styles';
-        style.innerHTML = `.glightbox-container { z-index: 99999 !important; }`;
-        document.head.appendChild(style);
     }
 
     initLazyVideos() {

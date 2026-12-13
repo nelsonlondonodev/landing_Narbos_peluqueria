@@ -2,6 +2,7 @@ import { getBentoGridHTML } from '../components/BentoGrid.js';
 import { estheticsCardsFor, estheticsServices } from '../data/estheticsServices.js';
 import { pagesData } from '../data/pagesData.js';
 import { appendServiceCards } from '../utils/serviceCards.js';
+import { initLightbox } from '../utils/lightbox.js';
 
 /**
  * EstheticsHubController
@@ -41,5 +42,6 @@ export class EstheticsHubController {
 
         const processedItems = this.config.gallery.map(item => this.app.resolveDeep(item));
         container.innerHTML = getBentoGridHTML(processedItems, this.config.galleryOptions || {});
+        initLightbox();
     }
 }

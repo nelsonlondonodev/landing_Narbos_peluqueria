@@ -2,6 +2,7 @@ import { ServiceCard } from '../components/ServiceCard.js';
 import { getBentoGridHTML } from '../components/BentoGrid.js';
 import { pagesData } from '../data/pagesData.js';
 import { hairSalonServices } from '../data/hairSalonServices.js';
+import { initLightbox } from '../utils/lightbox.js';
 
 /**
  * HairHubController
@@ -54,6 +55,7 @@ export class HairHubController {
 
         const processedItems = this.processGalleryItems(this.config.gallery);
         container.innerHTML = getBentoGridHTML(processedItems, this.config.galleryOptions || {});
+        initLightbox();
     }
 
     /**

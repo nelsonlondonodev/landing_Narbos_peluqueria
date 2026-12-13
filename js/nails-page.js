@@ -2,6 +2,7 @@ import { App } from './App.js';
 
 import { BrandsSection } from './components/BrandsSection.js';
 import { getBentoGridHTML } from './components/BentoGrid.js';
+import { initLightbox } from './utils/lightbox.js';
 import { nailBrands } from './data/brandsData.js';
 import { pagesData } from './data/pagesData.js';
 import { nailsCardsFor } from './data/nailsServices.js';
@@ -70,22 +71,6 @@ function renderGallery(root, data) {
         </div>
     `;
     root.innerHTML = titleHTML + getBentoGridHTML(data);
-}
-
-function initLightbox() {
-    if (typeof GLightbox !== 'undefined') {
-        GLightbox({
-            selector: '.glightbox',
-            touchNavigation: true,
-            loop: true,
-            zoomable: true,
-            openEffect: 'zoom',
-            closeEffect: 'zoom'
-        });
-    } else {
-        // Retry logic for deferred scripts
-        setTimeout(initLightbox, 100);
-    }
 }
 
 function initBrandsCarousel() {

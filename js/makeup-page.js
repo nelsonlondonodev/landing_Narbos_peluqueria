@@ -1,6 +1,7 @@
 import { App } from './App.js';
 import { appendServiceCards } from './utils/serviceCards.js';
 import { getBentoGridHTML } from './components/BentoGrid.js';
+import { initLightbox } from './utils/lightbox.js';
 import { pagesData } from './data/pagesData.js';
 import { makeupServices } from './data/makeupServices.js';
 
@@ -51,15 +52,11 @@ function initGallery() {
 
     const galleryData = pagesData['maquillaje']?.gallery;
     if (galleryData) {
-        // Hydration check for gallery
-        if (galleryRoot.children.length > 0) return;
-
-        const processedGallery = galleryData.map(item => window.narbosApp.resolveDeep(item));
-
-        galleryRoot.innerHTML = getBentoGridHTML(processedGallery);
-        
-        if (typeof GLightbox !== 'undefined') {
-            GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true });
+        // Si ya llega pintada no se repinta, pero el visor se engancha igual.
+        if (galleryRoot.children.length === 0) {
+            const processedGallery = galleryData.map(item => window.narbosApp.resolveDeep(item));
+            galleryRoot.innerHTML = getBentoGridHTML(processedGallery);
         }
+        initLightbox();
     }
 }

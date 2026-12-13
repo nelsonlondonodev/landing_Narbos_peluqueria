@@ -1,4 +1,5 @@
 import { getBentoGridHTML } from '../components/BentoGrid.js';
+import { initLightbox } from '../utils/lightbox.js';
 import { pagesData } from '../data/pagesData.js';
 import { nailsCardsFor } from '../data/nailsServices.js';
 import { appendServiceCards } from '../utils/serviceCards.js';
@@ -45,19 +46,6 @@ export class NailsHubController {
             </div>
         `;
         galleryRoot.innerHTML = titleHTML + getBentoGridHTML(processedItems, this.config.galleryOptions || {});
-        this.initLightbox();
-    }
-
-    initLightbox() {
-        if (typeof GLightbox !== 'undefined') {
-            GLightbox({
-                selector: '.glightbox',
-                touchNavigation: true,
-                loop: true,
-                zoomable: true,
-                openEffect: 'zoom',
-                closeEffect: 'zoom'
-            });
-        }
+        initLightbox();
     }
 }

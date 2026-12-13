@@ -2,6 +2,7 @@ import { App } from './App.js';
 
 import { BrandsSection } from './components/BrandsSection.js';
 import { getBentoGridHTML } from './components/BentoGrid.js';
+import { initLightbox } from './utils/lightbox.js';
 import { getVideoSectionHTML } from './components/VideoSection.js';
 import { getHistoriasClientaHTML, initHistoriasClienta, resolverRutasHistoria } from './components/HistoriaClienta.js';
 import { removeExpiredBadges } from './utils/newBadge.js';
@@ -96,22 +97,6 @@ function initGallery() {
         console.warn(`Gallery data not found for page key: ${pageKey}`);
     }
 }
-
-function initLightbox() {
-    if (typeof GLightbox !== 'undefined') {
-        GLightbox({
-            selector: '.glightbox',
-            touchNavigation: true,
-            loop: true,
-            zoomable: true,
-            openEffect: 'zoom',
-            closeEffect: 'zoom'
-        });
-    } else {
-        setTimeout(initLightbox, 100);
-    }
-}
-
 
 function initBrandsCarousel() {
     const brandsId = 'hair-brands-root';
