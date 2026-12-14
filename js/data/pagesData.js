@@ -1200,7 +1200,7 @@ export const pagesData = Object.freeze({
                 alt: "Uñas acrílicas y diseños artísticos personalizados"
             },
             // Trabajo real del 2026-11-21, el mismo del post de la ficha. Dos verticales tras
-            // el destacado: la rejilla queda 4×4 en escritorio y 2×7 en móvil, sin huecos.
+            // el destacado (la rejilla se cuadra con las dos navideñas de abajo).
             {
                 type: 'image',
                 layout: 'vertical',
@@ -1218,6 +1218,27 @@ export const pagesData = Object.freeze({
                 title: "Nail Art a Mano Alzada",
                 subtitle: "Cada uña distinta",
                 alt: "Manos cruzadas con uñas decoradas: espirales color vino, puntos negros sobre nude y caritas sobre blanco"
+            },
+            // Uñas navideñas reales (fotos del 2026-12-05): la francesa va con el post de la ficha
+            // del 2026-12-14 y el nail art con el del 16. Entran las dos juntas para que la rejilla
+            // pase a 4×5 en escritorio sin huecos.
+            {
+                type: 'image',
+                layout: 'vertical',
+                src: 'images/pages/unas/manicure-francesa-navidena-copos-nieve-chia-narbos.webp',
+                title: "Francesa Navideña",
+                subtitle: "Azul hielo y copos de nieve",
+                addedAt: '2026-12-14T08:00:00-05:00',
+                badgeDurationDays: 28,
+                alt: "Manicure francesa almendra con base nude, punta azul hielo y copos de nieve blancos en Narbo's Salón Spa, Chía"
+            },
+            {
+                type: 'image',
+                layout: 'vertical',
+                src: 'images/pages/unas/unas-navidenas-nail-art-chia-narbos.webp',
+                title: "Nail Art Navideño",
+                subtitle: "Un diseño en cada uña",
+                alt: "Uñas cortas con nail art navideño a mano alzada en vino, amarillo y naranja, con espiral y detalles de temporada"
             },
             {
                 type: 'image',
