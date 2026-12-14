@@ -6,6 +6,15 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 🏷️ Etiquetas «Nuevo» que caducan siempre v2.8.98 (14 de diciembre de 2026)
+
+*   **Nail art navideño con «Nuevo»**: entró en la v2.8.97 sin fecha de alta y no mostraba la etiqueta. Ahora la lleva como la francesa, y las dos la pierden el 11 de enero.
+*   **Fuera las etiquetas perpetuas**: tres fotos de uñas acrílicas del 1 de agosto (Cat-Eye Borgoña, Ruso Blanco Milk y Vino & Flores) llevaban `isNew: true` y seguían diciendo «Nuevo» cuatro meses y medio después. Se quita la marca y la opción de `newBadge.js`: toda etiqueta lleva `addedAt` y caduca sola en el navegador.
+*   **Guarda**: `tests/newBadge.test.js` comprueba la caducidad y falla si algún dato usa `isNew` o una fecha de alta que no se lee.
+*   **Versión**: `v2.8.98`.
+
+---
+
 ## 💅 Uñas navideñas en la galería v2.8.97 (14 de diciembre de 2026)
 
 *   **Trabajo real de temporada**: dos fotos nuevas en la galería de `/servicios/unas-spa/`, en vertical detrás de las de espirales: una manicure francesa almendra con punta azul hielo y copos de nieve (la del post de la ficha del 14), con «Nuevo» 28 días, y un nail art navideño con un diseño distinto en cada uña (su post va el 16). Entran juntas para que la rejilla pase a 4×5 en escritorio sin huecos.

@@ -130,7 +130,7 @@ const BUSINESS_LOCATION = Object.freeze({
  * Configuración global del sitio.
  */
 export const siteConfig = Object.freeze({
-    version: "2.8.97", // Versión actualizada
+    version: "2.8.98", // Versión actualizada
     basePath: BASE_PATH,
     socialLinks: [
         {

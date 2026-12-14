@@ -3,14 +3,14 @@ const MS_PER_DAY = 86400000;
 
 /**
  * @typedef {Object} BadgeFields
- * @property {boolean} [isNew] - Fuerza la etiqueta sin caducidad.
  * @property {string} [addedAt] - Fecha de publicación (ISO). Con hora y offset si se
  *   quiere que caduque a una hora concreta: una fecha sola se lee como medianoche UTC.
  * @property {number} [badgeDurationDays=30] - Días que dura la etiqueta desde `addedAt`.
  */
 
 /**
- * Instante en que caduca la etiqueta, o null si no caduca o no hay fecha válida.
+ * Instante en que caduca la etiqueta, o null si no hay fecha válida.
+ * No hay etiqueta sin caducidad: toda «Nuevo» lleva `addedAt` y desaparece sola.
  * @param {BadgeFields} item
  * @returns {Date|null}
  */
@@ -31,9 +31,6 @@ function getBadgeExpiry(item) {
  * @returns {boolean}
  */
 export function isBadgeActive(item, now = new Date()) {
-    if (!item) return false;
-    if (item.isNew) return true;
-
     const expiry = getBadgeExpiry(item);
     return expiry !== null && now <= expiry;
 }
@@ -50,10 +47,8 @@ export function isBadgeActive(item, now = new Date()) {
 export function getNewBadgeHTML(item) {
     if (!isBadgeActive(item)) return '';
 
-    const expiry = item.isNew ? null : getBadgeExpiry(item);
-    const untilAttr = expiry ? ` data-new-until="${expiry.toISOString()}"` : '';
-
-    return `<div class="badge-latest pointer-events-none"${untilAttr}>Nuevo</div>`;
+    const expiry = getBadgeExpiry(item);
+    return `<div class="badge-latest pointer-events-none" data-new-until="${expiry.toISOString()}">Nuevo</div>`;
 }
 
 /**

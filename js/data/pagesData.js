@@ -1238,6 +1238,8 @@ export const pagesData = Object.freeze({
                 src: 'images/pages/unas/unas-navidenas-nail-art-chia-narbos.webp',
                 title: "Nail Art Navideño",
                 subtitle: "Un diseño en cada uña",
+                addedAt: '2026-12-14T08:00:00-05:00',
+                badgeDurationDays: 28,
                 alt: "Uñas cortas con nail art navideño a mano alzada en vino, amarillo y naranja, con espiral y detalles de temporada"
             },
             {
@@ -1301,7 +1303,6 @@ export const pagesData = Object.freeze({
                 title: "Efecto Cat-Eye Borgoña",
                 subtitle: "Uñas Esculpidas & Brillo Magnético",
                 alt: "Manicure profesional con efecto cat eye borgoña brillante en Narbo's Chía",
-                isNew: true,
                 addedAt: '2026-08-01'
             },
             {
@@ -1312,7 +1313,6 @@ export const pagesData = Object.freeze({
                 title: "Manicure Ruso Blanco Milk",
                 subtitle: "Elegancia & Acabado Impecable",
                 alt: "Manicure blanco lechoso de alta precisión en Narbo's Salón Spa Chía",
-                isNew: true,
                 addedAt: '2026-08-01'
             },
             {
@@ -1323,7 +1323,6 @@ export const pagesData = Object.freeze({
                 title: "Diseño Vino & Flores",
                 subtitle: "Nail Art Elegante & Delicado",
                 alt: "Manicure con diseño floral en tono vino tinto realizado en Narbo's Chía",
-                isNew: true,
                 addedAt: '2026-08-01'
             },
             // Trabajo real del 2026-11-25, el mismo del post de la ficha. Horizontal (2×1):
