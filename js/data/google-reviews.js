@@ -1,12 +1,12 @@
 /**
  * AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
- * Última sincronización con Google Business Profile: 2026-12-13T09:50:42.641Z
+ * Última sincronización con Google Business Profile: 2026-12-14T06:36:17.781Z
  */
 const googleReviews = {
-    "lastSync": "2026-12-13T09:50:42.641Z",
+    "lastSync": "2026-12-14T06:36:17.781Z",
     "source": "Google Places API (Sincronizado)",
     "rating": 5,
-    "userRatingCount": 391,
+    "userRatingCount": 392,
     "reviews": [
         {
             "author": "Allyhome Manager",
