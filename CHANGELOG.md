@@ -6,6 +6,14 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 💅 Uñas navideñas en la galería v2.8.97 (14 de diciembre de 2026)
+
+*   **Trabajo real de temporada**: dos fotos nuevas en la galería de `/servicios/unas-spa/`, en vertical detrás de las de espirales: una manicure francesa almendra con punta azul hielo y copos de nieve (la del post de la ficha del 14), con «Nuevo» 28 días, y un nail art navideño con un diseño distinto en cada uña (su post va el 16). Entran juntas para que la rejilla pase a 4×5 en escritorio sin huecos.
+*   **Datos de Google**: sync de reseñas y horarios; la cifra sube a 392.
+*   **Versión**: `v2.8.97`.
+
+---
+
 ## 🖼️ Visor de fotos en todas las galerías v2.8.96 (13 de diciembre de 2026)
 
 *   **Galerías sin visor**: en las cinco páginas de estética y en el hub de uñas, al pulsar una foto el navegador abría el `.webp` suelto, sin flechas ni botón de cerrar. En estética, el visor (GLightbox) se creaba antes de que el controlador pintara la galería tras un `import()` asíncrono. Al hub de uñas le faltaban el CSS y el JS de GLightbox. Ahora las 13 galerías abren el visor.
