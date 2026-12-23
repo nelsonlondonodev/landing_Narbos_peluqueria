@@ -6,6 +6,14 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 🎅 Uñas de Navidad con Papá Noel v2.8.99 (23 de diciembre de 2026)
+
+*   **Foto real en la galería de uñas**: Papá Noel, reno, copos de nieve y lazos, el mismo trabajo del post de la ficha del 23 de diciembre. Va en grande en `/servicios/unas-spa/`, con recorte propio para móvil, y la rejilla sigue sin huecos (4×6 en escritorio, 2×10 en móvil).
+*   **Etiqueta «Nuevo»** hasta el 11 de enero, como las otras dos navideñas.
+*   **Versión**: `v2.8.99`.
+
+---
+
 ## 🏷️ Etiquetas «Nuevo» que caducan siempre v2.8.98 (14 de diciembre de 2026)
 
 *   **Nail art navideño con «Nuevo»**: entró en la v2.8.97 sin fecha de alta y no mostraba la etiqueta. Ahora la lleva como la francesa, y las dos la pierden el 11 de enero.
