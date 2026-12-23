@@ -1242,6 +1242,19 @@ export const pagesData = Object.freeze({
                 badgeDurationDays: 28,
                 alt: "Uñas cortas con nail art navideño a mano alzada en vino, amarillo y naranja, con espiral y detalles de temporada"
             },
+            // Trabajo real del 2026-12-11, el mismo del post de la ficha del 2026-12-23. Va en grande
+            // (2×2 en escritorio, 1×2 en móvil): la rejilla queda 4×6 y 2×10, sin huecos.
+            {
+                type: 'image',
+                layout: 'featured-video',
+                src: 'images/pages/unas/unas-navidenas-papa-noel-reno-chia-narbos.webp',
+                srcMobile: 'images/pages/unas/unas-navidenas-papa-noel-reno-chia-narbos-mobile.webp',
+                title: "Uñas de Navidad",
+                subtitle: "Papá Noel, reno y copos de nieve",
+                addedAt: '2026-12-23T08:00:00-05:00',
+                badgeDurationDays: 19,
+                alt: "Uñas almendra decoradas para Navidad con Papá Noel, reno de cuernos dorados, copos de nieve y lazos en Narbo's Salón Spa, Chía"
+            },
             {
                 type: 'image',
                 layout: 'square',
