@@ -58,6 +58,21 @@ export const pagesData = Object.freeze({
             eyebrow: "Maquillaje · Chía",
             ctaMessage: "Hola, vengo de la página de maquillaje de la web de Narbo's y quiero agendar una cita"
         },
+        video: {
+            id: 'JZks6eFBy9Y',
+            // La portada de la edición (antes | después, «Maquillaje»), 9:16 nativa.
+            poster: 'images/pages/maquillaje/video-maquillaje-pestanas-postizas-antes-despues.webp',
+            // Etiqueta «Nuevo» 28 días desde que salió en YouTube.
+            addedAt: '2026-12-25T05:49:55-05:00',
+            badgeDurationDays: 28,
+            headingId: 'maquillaje-video-title',
+            heading: 'Maquillaje profesional con pestañas postizas: <span class="text-brand-green">antes y después</span>',
+            body: 'Peinamos las cejas, colocamos las pestañas postizas con pinza y terminamos con ojos en tonos tierra y labios terracota. Un maquillaje que se nota y sigue pareciéndose a ti.',
+            ctaLabel: 'Agendar mi maquillaje',
+            ctaMessage: 'Hola, vi el video del maquillaje con pestañas en su web y quiero agendar una cita.',
+            alt: "Antes y después de un maquillaje profesional con pestañas postizas en Narbo's Salón Spa Chía",
+            ariaLabel: 'Reproducir video: Maquillaje Profesional con Pestañas Postizas en Chía'
+        },
         gallery: [
             {
                 type: 'image',
