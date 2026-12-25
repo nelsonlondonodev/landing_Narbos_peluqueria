@@ -6,6 +6,15 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 🕒 El horario empieza por hoy v2.8.101 (25 de diciembre de 2026)
+
+*   **Sin mezcla de semanas**: el badge de la home y el footer ordenan los horarios en vivo de Google por fecha, empezando por «Hoy» según la hora de Chía. Antes iban de lunes a domingo, y el jueves 31 salía encima del viernes 25.
+*   **Móvil**: los dos puntos del footer ya no caen solos a otra línea y la hora del badge no se parte en dos.
+*   **Pruebas**: `tests/hoursRows.test.js`, con el cambio de año y la zona horaria.
+*   **Versión**: `v2.8.101`.
+
+---
+
 ## 💄 Vídeo de maquillaje con pestañas postizas v2.8.100 (25 de diciembre de 2026)
 
 *   **Vídeo en `/servicios/maquillaje/`**: el antes y después del Short del 25 de diciembre, entre los servicios y la galería, con su `VideoObject` y un WhatsApp propio. También encabeza la galería de la home.
