@@ -76,7 +76,7 @@ export class HoursController {
      * @private
      */
     _buildHoursHTML(weekdayText, specialDates = []) {
-        const listHtml = hoursListHTML(buildHoursRows(weekdayText, specialDates));
+        const listHtml = hoursListHTML(buildHoursRows(weekdayText, { desdeHoy: true, specialDates }));
 
         return `
             <div class="flex items-center gap-2 mb-1">

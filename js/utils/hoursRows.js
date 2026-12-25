@@ -7,6 +7,15 @@ const DAY_INDEX = {
 const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
 /**
+ * @typedef {Object} HoursRow
+ * @property {string} label - Día listo para pintar: «sábado», «Hoy, viernes 25 dic».
+ * @property {string} time
+ * @property {boolean} closed
+ * @property {boolean} isSunday
+ * @property {boolean} special
+ */
+
+/**
  * Convierte el `weekdayText` de Google en filas listas para pintar.
  *
  * Los días con horario especial se marcan solo cuando Google los declara en
@@ -15,36 +24,46 @@ const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', '
  * diciembre), así que «Horario especial» es lo único que siempre es cierto.
  *
  * `currentOpeningHours` cubre los siete días que empiezan hoy, de modo que cada
- * día de la semana corresponde a su próxima fecha, contando hoy, en Bogotá.
+ * día de la semana corresponde a su próxima fecha, contando hoy, en Bogotá. Por eso
+ * los datos en vivo se piden con `desdeHoy`: de lunes a domingo mezclaban dos semanas,
+ * y el 31 de diciembre salía encima del 25. El horario del build es el habitual, sin
+ * fechas, y se queda de lunes a domingo.
  *
  * @param {string[]} weekdayText - p. ej. «lunes: 9:00–18:00»
- * @param {string[]} [specialDates] - Fechas `YYYY-MM-DD` con horario especial
- * @param {Date} [now]
- * @returns {{day: string, time: string, closed: boolean, isSunday: boolean, special: boolean, dateLabel: string|null}[]}
+ * @param {Object} [opciones]
+ * @param {boolean} [opciones.desdeHoy=false] - Ordena por fecha y marca el día de hoy.
+ * @param {string[]} [opciones.specialDates] - Fechas `YYYY-MM-DD` con horario especial.
+ * @param {Date} [opciones.now]
+ * @returns {HoursRow[]}
  */
-export function buildHoursRows(weekdayText, specialDates = [], now = new Date()) {
+export function buildHoursRows(weekdayText, { desdeHoy = false, specialDates = [], now = new Date() } = {}) {
     const today = momentoEnZona(TIME_ZONE, now);
     const todayDow = diaDeLaSemana(today);
 
-    return weekdayText.map(text => {
+    const rows = weekdayText.map(text => {
         const separator = text.indexOf(':');
         const day = text.slice(0, separator).trim();
         const time = text.slice(separator + 1).trim();
         const dow = DAY_INDEX[day.toLowerCase()];
 
+        const daysAhead = dow === undefined ? null : (dow - todayDow + 7) % 7;
+
         let special = false;
-        let dateLabel = null;
-        if (dow !== undefined && specialDates.length) {
-            const date = sumarDias(today, (dow - todayDow + 7) % 7);
+        let label = desdeHoy && daysAhead === 0 ? `Hoy, ${day}` : day;
+        if (daysAhead !== null && specialDates.length) {
+            const date = sumarDias(today, daysAhead);
             const iso = `${date.year}-${String(date.month).padStart(2, '0')}-${String(date.day).padStart(2, '0')}`;
             if (specialDates.includes(iso)) {
                 special = true;
-                dateLabel = `${date.day} ${MONTHS[date.month - 1]}`;
+                label += ` ${date.day} ${MONTHS[date.month - 1]}`;
             }
         }
 
-        return { day, time, closed: /cerrado/i.test(time), isSunday: dow === 0, special, dateLabel };
+        return { label, time, closed: /cerrado/i.test(time), isSunday: dow === 0, special, daysAhead };
     });
+
+    if (desdeHoy) rows.sort((a, b) => (a.daysAhead ?? 7) - (b.daysAhead ?? 7));
+    return rows.map(({ daysAhead, ...row }) => row);
 }
 
 /** Etiqueta en el tono dorado de la marca (brand-medium) para los días con horario especial. */
@@ -59,7 +78,7 @@ export const SPECIAL_BADGE_HTML =
  * Va en rejilla de dos columnas (día a la derecha, hora a la izquierda) para que
  * los «:» queden alineados: centrar cada línea por separado dejaba un zigzag,
  * porque «lunes 12 oct» con su etiqueta mide el doble que «domingo».
- * @param {ReturnType<typeof buildHoursRows>} rows
+ * @param {HoursRow[]} rows
  * @returns {string}
  */
 export function hoursListHTML(rows) {
@@ -67,9 +86,9 @@ export function hoursListHTML(rows) {
         const colorClass = row.special
             ? 'text-brand-medium'
             : (row.closed ? (row.isSunday ? 'opacity-60' : 'text-red-400') : '');
-        const day = row.dateLabel ? `${row.day} ${row.dateLabel}` : row.day;
-        const badge = row.special ? SPECIAL_BADGE_HTML : '';
-        return `<span class="text-right">${day}${badge}:</span><span class="font-bold text-left ${colorClass}">${row.time}</span>`;
+        // Sin corte entre la etiqueta y los «:»: en móvil caían solos a otra línea.
+        const badge = row.special ? ` <span class="whitespace-nowrap">${SPECIAL_BADGE_HTML}:</span>` : ':';
+        return `<span class="text-right">${row.label}${badge}</span><span class="font-bold text-left ${colorClass}">${row.time}</span>`;
     }).join('');
     return `<div class="grid grid-cols-[auto_auto] gap-x-1.5 gap-y-1">${cells}</div>`;
 }
