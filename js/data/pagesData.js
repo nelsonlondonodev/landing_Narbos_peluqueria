@@ -82,6 +82,27 @@ export const pagesData = Object.freeze({
                 subtitle: "Tonos tierra",
                 alt: "Maquillaje social profesional con sombras cálidas"
             },
+            // Las dos fotos son del trabajo del vídeo de esta página.
+            {
+                type: 'image',
+                layout: 'vertical',
+                src: 'images/pages/maquillaje/maquillaje-pestanas-postizas-labios-terracota-chia-narbos.webp',
+                addedAt: '2026-12-25T05:49:55-05:00',
+                badgeDurationDays: 28,
+                title: "Labios terracota",
+                subtitle: "Pestañas postizas y tonos tierra",
+                alt: "Maquillaje profesional con pestañas postizas, ojos en tonos tierra y labios terracota en Narbo's Salón Spa, Chía"
+            },
+            {
+                type: 'image',
+                layout: 'vertical',
+                src: 'images/pages/maquillaje/colocacion-pestanas-postizas-maquillaje-chia-narbos.webp',
+                addedAt: '2026-12-25T05:49:55-05:00',
+                badgeDurationDays: 28,
+                title: "Pestañas postizas",
+                subtitle: "Colocadas con pinza",
+                alt: "Colocación de pestañas postizas con pinza durante un maquillaje en Narbo's Salón Spa, Chía"
+            },
             {
                 type: 'image',
                 layout: 'vertical',
