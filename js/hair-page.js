@@ -2,10 +2,9 @@ import { App } from './App.js';
 
 import { BrandsSection } from './components/BrandsSection.js';
 import { getHistoriasClientaHTML, initHistoriasClienta, resolverRutasHistoria } from './components/HistoriaClienta.js';
-import { removeExpiredBadges } from './utils/newBadge.js';
 import { appendServiceCards } from './utils/serviceCards.js';
 import { pintarGaleria } from './utils/galeria.js';
-import { pintarSeccionVideo } from './utils/seccionVideo.js';
+import { initSeccionVideo } from './utils/seccionVideo.js';
 import { renderCartaServicios } from './components/CartaServicios.js';
 import { hairBrands, smoothingBrands } from './data/brandsData.js';
 import { pagesData } from './data/pagesData.js';
@@ -33,8 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function initPageComponents() {
 
     initBrandsCarousel();
-    pintarSeccionVideo(pagesData[getPageKey()], window.narbosApp);
-    removeExpiredBadges();
+    initSeccionVideo(pagesData[getPageKey()], window.narbosApp);
     initGallery();
     initHairServicesGrid();
     initHairCarta();
