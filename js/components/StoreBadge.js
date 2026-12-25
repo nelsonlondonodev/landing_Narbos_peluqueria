@@ -102,16 +102,16 @@ export class StoreBadge {
             `;
         }
 
-        const specialDates = this.isLive ? (this.liveData?.specialDates || []) : [];
-
-        return buildHoursRows(this.weekdayText, specialDates).map(row => {
+        return buildHoursRows(this.weekdayText, {
+            desdeHoy: this.isLive,
+            specialDates: this.liveData?.specialDates
+        }).map(row => {
             const colorClass = row.special ? 'text-brand-medium' : (row.closed ? 'text-red-400' : 'text-white');
-            const day = row.dateLabel ? `${row.day} ${row.dateLabel}` : row.day;
 
             return `
                 <li class="flex justify-between items-center gap-3">
-                    <span class="opacity-80 capitalize">${day}:${row.special ? SPECIAL_BADGE_HTML : ''}</span>
-                    <span class="font-bold text-right ${colorClass}">${row.time}</span>
+                    <span class="opacity-80 capitalize">${row.label}:${row.special ? SPECIAL_BADGE_HTML : ''}</span>
+                    <span class="font-bold text-right whitespace-nowrap ${colorClass}">${row.time}</span>
                 </li>
             `;
         }).join('');
