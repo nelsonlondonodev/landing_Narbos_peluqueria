@@ -1,6 +1,7 @@
 import { App } from './App.js';
 import { appendServiceCards } from './utils/serviceCards.js';
 import { pintarGaleria } from './utils/galeria.js';
+import { initSeccionVideo } from './utils/seccionVideo.js';
 import { pagesData } from './data/pagesData.js';
 import { makeupServices } from './data/makeupServices.js';
 
@@ -25,6 +26,7 @@ function initCoreApp() {
  */
 function initPageComponents() {
     initMakeupServicesGrid();
+    initSeccionVideo(pagesData['maquillaje'], window.narbosApp);
     initGallery();
 }
 

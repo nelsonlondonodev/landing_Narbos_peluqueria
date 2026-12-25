@@ -254,6 +254,15 @@ export const videoCatalog = [
         // También es el vídeo de la página de extensiones (sustituye a `tuJcoHSWLDM`,
         // que sigue en la galería). Miniatura propia (la portada antes/después, «Extensiones»).
         thumbnailUrl: getYouTubeThumbnail('wpW8aBpSB1M', 'maxresdefault')
+    },
+    {
+        id: 'JZks6eFBy9Y',
+        title: "Maquillaje Profesional con Pestañas Postizas en Chía: Antes y Después",
+        description: "Del rostro al natural a una mirada definida: cejas peinadas, pestañas postizas colocadas con pinza, ojos en tonos tierra y labios terracota. Maquillaje profesional en Narbo's Salón Spa, Chía.",
+        uploadDate: "2026-12-25T05:49:55-05:00",
+        // También es el vídeo de la página de maquillaje.
+        // Miniatura propia (la portada antes/después, «Maquillaje»).
+        thumbnailUrl: getYouTubeThumbnail('JZks6eFBy9Y', 'maxresdefault')
     }
 ];
 

@@ -1,11 +1,10 @@
 import { App } from './App.js';
 
 import { BrandsSection } from './components/BrandsSection.js';
-import { getVideoSectionHTML } from './components/VideoSection.js';
 import { getHistoriasClientaHTML, initHistoriasClienta, resolverRutasHistoria } from './components/HistoriaClienta.js';
-import { removeExpiredBadges } from './utils/newBadge.js';
 import { appendServiceCards } from './utils/serviceCards.js';
 import { pintarGaleria } from './utils/galeria.js';
+import { initSeccionVideo } from './utils/seccionVideo.js';
 import { renderCartaServicios } from './components/CartaServicios.js';
 import { hairBrands, smoothingBrands } from './data/brandsData.js';
 import { pagesData } from './data/pagesData.js';
@@ -33,8 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function initPageComponents() {
 
     initBrandsCarousel();
-    initVideoSection();
-    removeExpiredBadges();
+    initSeccionVideo(pagesData[getPageKey()], window.narbosApp);
     initGallery();
     initHairServicesGrid();
     initHairCarta();
@@ -49,24 +47,6 @@ function initPageComponents() {
  */
 function getPageKey() {
     return hairSubpageFor(window.location.pathname) ?? 'peluqueria';
-}
-
-/**
- * Pinta la sección de video en desarrollo.
- *
- * En producción la inyecta el SSG, porque el rastreador tiene que ver el marcado que
- * respalda el `VideoObject`. Aquí solo se cubre el caso de trabajar contra el código
- * fuente sin pasar por el build, y por eso se comprueba que el contenedor esté vacío:
- * sobre `dist` no debe volver a pintar nada.
- */
-function initVideoSection() {
-    const root = document.getElementById('video-section-root');
-    if (!root || root.children.length > 0) return;
-
-    const videoData = pagesData[getPageKey()]?.video;
-    if (!videoData) return;
-
-    root.innerHTML = getVideoSectionHTML(window.narbosApp.resolveDeep(videoData));
 }
 
 function initGallery() {

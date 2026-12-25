@@ -6,6 +6,17 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 💄 Vídeo de maquillaje con pestañas postizas v2.8.100 (25 de diciembre de 2026)
+
+*   **Vídeo en `/servicios/maquillaje/`**: el antes y después del Short del 25 de diciembre, entre los servicios y la galería, con su `VideoObject` y un WhatsApp propio. También encabeza la galería de la home.
+*   **Dos fotos del mismo trabajo** en la galería de maquillaje: el resultado y la colocación de las pestañas. La rejilla sigue sin huecos (4×7 en escritorio, 2×13 en móvil).
+*   **Enlace desde cejas y pestañas**: quien busca pestañas solo para un evento llega a maquillaje, donde las postizas van incluidas.
+*   **Interno**: `initSeccionVideo` pinta la sección de vídeo y retira su etiqueta «Nuevo» caducada en todas las páginas que la usan.
+*   **Reseñas**: 400 en la ficha de Google.
+*   **Versión**: `v2.8.100`.
+
+---
+
 ## 🎅 Uñas de Navidad con Papá Noel v2.8.99 (23 de diciembre de 2026)
 
 *   **Foto real en la galería de uñas**: Papá Noel, reno, copos de nieve y lazos, el mismo trabajo del post de la ficha del 23 de diciembre. Va en grande en `/servicios/unas-spa/`, con recorte propio para móvil, y la rejilla sigue sin huecos (4×6 en escritorio, 2×10 en móvil).
