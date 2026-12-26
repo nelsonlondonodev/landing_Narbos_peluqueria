@@ -17,6 +17,7 @@ import { CookieConsentService } from './services/CookieConsentService.js';
 import { HoursController } from './controllers/HoursController.js';
 import { SearchController } from './controllers/SearchController.js';
 import { trackClarityEvent } from './utils/clarity.js';
+import { enlazarWhatsApp } from './utils/enlacesWhatsApp.js';
 import { migasDePagina } from './utils/migas.js';
 
 class App {
@@ -51,6 +52,7 @@ class App {
     }
 
     init() {
+        enlazarWhatsApp(document);
         this.mountLayout();
         this.mountHero();
         if (this.isHomePage) {

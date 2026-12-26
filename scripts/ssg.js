@@ -30,6 +30,7 @@ import { masterPrices } from '../js/data/masterPrices.js';
 import { ArticleCard } from '../js/components/ArticleCard.js';
 import { reviewCardHTML } from '../js/components/ReviewsMarquee.js';
 import { revisarHorarios } from './horarioTexto.js';
+import { enlazarWhatsApp } from '../js/utils/enlacesWhatsApp.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -930,7 +931,12 @@ async function processPage(pageConfig) {
     global.HTMLElement = dom.window.HTMLElement;
 
     const prefix = getRelativePrefix(pageConfig.path);
-    
+
+    // Antes del layout: aquí solo están los enlaces que trae escritos la página.
+    const whatsappIssues = [...document.querySelectorAll('a[href*="wa.me"], a[href*="api.whatsapp.com"]')]
+        .map(enlace => `${pageConfig.path}: «${enlace.textContent.trim()}» lleva el enlace a mano; usa data-whatsapp="mensaje"`);
+    enlazarWhatsApp(document);
+
     // Inyección de Layout Base
     const navbar = document.getElementById('navbar-root');
     const footer = document.getElementById('footer-root');
@@ -961,7 +967,7 @@ async function processPage(pageConfig) {
 
     fs.writeFileSync(fullPath, dom.serialize(), 'utf8');
 
-    return { videoIssue, catalogIssue, faqIssues, precioIssues, breadcrumbIssues: checkBreadcrumbs(document, pageConfig.path) };
+    return { videoIssue, catalogIssue, faqIssues, precioIssues, whatsappIssues, breadcrumbIssues: checkBreadcrumbs(document, pageConfig.path) };
 }
 
 
@@ -1539,6 +1545,28 @@ function checkHorariosEnTexto() {
 }
 
 /**
+ * Aborta si un enlace de WhatsApp se publica sin destino, con otro número o sin mensaje.
+ *
+ * El mensaje es lo único que dice de qué página viene cada clienta. Dos enlaces estuvieron
+ * sin él hasta el 2026-12-26.
+ */
+function checkEnlacesWhatsApp() {
+    const issues = [];
+    const DESTINO = `https://wa.me/${siteConfig.contact.whatsapp}?text=`;
+
+    forEachDistPage((relPath, html) => {
+        for (const [etiqueta] of html.matchAll(/<a\s[^>]*(?:data-whatsapp=|wa\.me)[^>]*>/g)) {
+            const href = etiqueta.match(/\shref="([^"]*)"/)?.[1] ?? '';
+            if (!href.startsWith(DESTINO) || href.length === DESTINO.length) {
+                issues.push(`${relPath} — ${href || 'enlace sin destino'}`);
+            }
+        }
+    });
+
+    return issues;
+}
+
+/**
  * Aborta si una página se publica sin `<title>`, o si dos comparten el mismo.
  *
  * `injectSEO` compone el title como `metaTitle || hero.title`, así que una entrada de
@@ -1825,12 +1853,14 @@ async function runSSG() {
     const faqIssues = [];
     const breadcrumbIssues = [];
     const precioIssues = [];
+    const whatsappIssues = [];
 
     for (const page of pages) {
         try {
-            const { videoIssue, catalogIssue, faqIssues: faqs, precioIssues: precios, breadcrumbIssues: crumbs } = await processPage(page);
+            const { videoIssue, catalogIssue, faqIssues: faqs, precioIssues: precios, whatsappIssues: enlaces, breadcrumbIssues: crumbs } = await processPage(page);
             faqIssues.push(...faqs);
             precioIssues.push(...precios);
+            whatsappIssues.push(...enlaces);
             if (videoIssue) videoIssues.push(videoIssue);
             if (catalogIssue) catalogIssues.push(catalogIssue);
             breadcrumbIssues.push(...crumbs);
@@ -1965,6 +1995,11 @@ async function runSSG() {
             titulo: 'Precios escritos en el texto que ya no están en masterPrices',
             issues: checkPreciosEnTexto(),
             motivo: 'la meta description o la FAQ siguen anunciando una tarifa vieja, y es lo primero que se lee en Google antes de reservar.'
+        },
+        {
+            titulo: 'Enlaces de WhatsApp escritos a mano, sin destino o sin mensaje',
+            issues: [...whatsappIssues, ...checkEnlacesWhatsApp()],
+            motivo: 'el número sale de siteConfig, y el mensaje es lo que dice de qué página viene la clienta.'
         },
         {
             titulo: 'Horarios escritos en el texto que no son los de la ficha de Google',
