@@ -141,7 +141,7 @@
                             </div>
 
                             <!-- Botón CTA Maps -->
-                            <a href="https://maps.app.goo.gl/h3sVPXeiKamdy9KH9" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center bg-brand-green text-white font-bold py-3 px-8 rounded-full shadow-md hover:bg-brand-gray-dark hover:shadow-lg hover:-translate-y-1 transition-all duration-300 mb-10 group">
+                            <a href="{{maps_enlace}}" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center bg-brand-green text-white font-bold py-3 px-8 rounded-full shadow-md hover:bg-brand-gray-dark hover:shadow-lg hover:-translate-y-1 transition-all duration-300 mb-10 group">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2 group-hover:animate-bounce" viewBox="0 0 24 24" fill="currentColor">
                                    <path d="M12 2C7.589 2 4 5.589 4 10c0 4.411 8 12 8 12s8-7.589 8-12c0-4.411-3.589-8-8-8zm0 11.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/>
                                 </svg>
@@ -202,7 +202,7 @@
                                     const placeholder = document.getElementById('map-placeholder');
                                     const iframe = document.createElement('iframe');
                                     
-                                    iframe.src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3975.3509389748656!2d-74.039479227166!3d4.880758995095013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4079007a3b0ab7%3A0xb81b9628c4e7ebba!2zUGVsdXF1ZXLDrWEgfCBOYXJib-KAmXMgc2Fsw7NuIHNwYSB8IENoaWE!5e0!3m2!1ses-419!2ses!4v1773042307626!5m2!1ses-419!2ses";
+                                    iframe.src = "{{maps_mapa}}";
                                     iframe.title = "Ubicación de Narbo's Salón Spa en Google Maps";
                                     iframe.className = "absolute inset-0 w-full h-full border-0 animate__animated animate__fadeIn";
                                     iframe.allowFullscreen = "";

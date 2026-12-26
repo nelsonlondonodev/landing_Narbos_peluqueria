@@ -32,6 +32,7 @@ import { reviewCardHTML } from '../js/components/ReviewsMarquee.js';
 import { revisarHorarios } from './horarioTexto.js';
 import { aniosEquivocados, resolverAnios } from './aniosExperiencia.js';
 import { camposAMano, esPublisherDelSalon, TIPOS_NEGOCIO } from './negocioEnSchema.js';
+import { resolverMaps } from './mapsEnlaces.js';
 import { enlazarWhatsApp } from '../js/utils/enlacesWhatsApp.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -924,8 +925,10 @@ async function processPage(pageConfig) {
     const { html: conPrecios, issues: precioIssues } = resolverPreciosOffer(
         fs.readFileSync(fullPath, 'utf8'), pageConfig.path
     );
-    const { html, aMano } = resolverAnios(conPrecios);
+    const { html: conAnios, aMano } = resolverAnios(conPrecios);
     const aniosIssues = aMano.map(frase => `${pageConfig.path}: «${frase}» escrito a mano; usa {{anios_experiencia}}`);
+    const { html, aMano: mapsAMano } = resolverMaps(conAnios);
+    const mapsIssues = mapsAMano.map(url => `${pageConfig.path}: ${url.slice(0, 60)}… escrito a mano; usa {{maps_enlace}} o {{maps_mapa}}`);
     const dom = new JSDOM(html);
     const { document } = dom.window;
 
@@ -980,7 +983,7 @@ async function processPage(pageConfig) {
 
     fs.writeFileSync(fullPath, dom.serialize(), 'utf8');
 
-    return { videoIssue, catalogIssue, faqIssues, precioIssues, whatsappIssues, aniosIssues, negocioIssues, breadcrumbIssues: checkBreadcrumbs(document, pageConfig.path) };
+    return { videoIssue, catalogIssue, faqIssues, precioIssues, whatsappIssues, aniosIssues, negocioIssues, mapsIssues, breadcrumbIssues: checkBreadcrumbs(document, pageConfig.path) };
 }
 
 
@@ -1884,15 +1887,17 @@ async function runSSG() {
     const whatsappIssues = [];
     const aniosIssues = [];
     const negocioIssues = [];
+    const mapsIssues = [];
 
     for (const page of pages) {
         try {
-            const { videoIssue, catalogIssue, faqIssues: faqs, precioIssues: precios, whatsappIssues: enlaces, aniosIssues: anios, negocioIssues: negocio, breadcrumbIssues: crumbs } = await processPage(page);
+            const { videoIssue, catalogIssue, faqIssues: faqs, precioIssues: precios, whatsappIssues: enlaces, aniosIssues: anios, negocioIssues: negocio, mapsIssues: maps, breadcrumbIssues: crumbs } = await processPage(page);
             faqIssues.push(...faqs);
             precioIssues.push(...precios);
             whatsappIssues.push(...enlaces);
             aniosIssues.push(...anios);
             negocioIssues.push(...negocio);
+            mapsIssues.push(...maps);
             if (videoIssue) videoIssues.push(videoIssue);
             if (catalogIssue) catalogIssues.push(catalogIssue);
             breadcrumbIssues.push(...crumbs);
@@ -2037,6 +2042,11 @@ async function runSSG() {
             titulo: 'Datos del salón copiados en el JSON-LD de una página',
             issues: negocioIssues,
             motivo: 'dirección, horario, teléfono y redes los escribe el build desde js/config.js y la ficha de Google.'
+        },
+        {
+            titulo: 'Direcciones de Google Maps escritas a mano',
+            issues: mapsIssues,
+            motivo: 'el enlace y el mapa del salón están solo en js/config.js.'
         },
         {
             titulo: 'Años de experiencia a mano o desfasados, o marcadores sin rellenar',

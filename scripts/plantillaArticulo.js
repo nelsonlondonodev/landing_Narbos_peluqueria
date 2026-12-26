@@ -1,4 +1,5 @@
 import { SITE_URL } from '../js/config.js';
+import { MARCADORES_MAPS } from './mapsEnlaces.js';
 import { escapeHTML } from '../js/utils/escapeHTML.js';
 
 /**
@@ -102,7 +103,7 @@ export function crearArticuloHTML(plantilla, articulo) {
     );
 
     const desconocidos = [...html.matchAll(/\{\{(\w+)\}\}/g)].map(([, nombre]) => nombre)
-        .filter(nombre => !MARCADORES_DE_CONTENIDO.includes(nombre));
+        .filter(nombre => !MARCADORES_DE_CONTENIDO.includes(nombre) && !MARCADORES_MAPS.includes(nombre)); // Los de Maps, el build.
     if (desconocidos.length) throw new Error(`La plantilla tiene marcadores que el generador no conoce: ${[...new Set(desconocidos)].join(', ')}`);
 
     return html.replace(HUECO_SCHEMA, () => schemaHTML(articulo));

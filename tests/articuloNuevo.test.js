@@ -51,7 +51,7 @@ test('pinta todas las preguntas, y sin ninguna quita la sección', () => {
 
 test('solo quedan por rellenar los marcadores del contenido', () => {
     const quedan = [...abrir(ARTICULO).html.matchAll(/\{\{(\w+)\}\}/g)].map(m => m[1]);
-    assert.deepEqual([...new Set(quedan)].sort(), [...MARCADORES_DE_CONTENIDO].sort());
+    assert.deepEqual([...new Set(quedan)].sort(), [...MARCADORES_DE_CONTENIDO, 'maps_mapa'].sort());
     assert.throws(() => crearArticuloHTML(PLANTILLA.replace('{{slug_articulo}}', '{{otro}}'), ARTICULO), /otro/);
 });
 
