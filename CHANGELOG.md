@@ -6,6 +6,19 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 🛡️ Privacidad y datos en un solo sitio v2.8.102 (26 de diciembre de 2026)
+
+*   **Consentimiento**: Clarity ya no se carga por su cuenta en cada página. En Europa espera al «Aceptar»; en Colombia sigue activo salvo que se rechace. El footer permite cambiar la elección, y el banner de cookies se lee mejor.
+*   **Política de privacidad**: teléfono corregido y mención de Formspree.
+*   **«Más de 12 años»**: la cifra se calcula con el año de apertura (2013) y sube sola cada enero, con el primer despliegue. Decía 11 desde 2025.
+*   **Un solo origen**: horario, WhatsApp, Google Maps y los datos del salón en el JSON-LD salen de `js/config.js` y de la ficha de Google. El build aborta si alguien los escribe a mano o no cuadran.
+*   **Mapas**: corregido el nombre del salón en los de limpieza facial y manchas en las uñas.
+*   **Visor de galerías**: GLightbox se sirve desde la propia web.
+*   **Interno**: el despliegue pasa las pruebas antes de compilar, `pnpm new-post` vuelve a crear artículos completos y parse5 sube a 8.1.1.
+*   **Versión**: `v2.8.102`.
+
+---
+
 ## 🕒 El horario empieza por hoy v2.8.101 (25 de diciembre de 2026)
 
 *   **Sin mezcla de semanas**: el badge de la home y el footer ordenan los horarios en vivo de Google por fecha, empezando por «Hoy» según la hora de Chía. Antes iban de lunes a domingo, y el jueves 31 salía encima del viernes 25.
