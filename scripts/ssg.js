@@ -1104,6 +1104,23 @@ function checkGeoIpLookup() {
 }
 
 /**
+ * Aborta si un HTML vuelve a cargar por su cuenta Clarity o Google Analytics.
+ *
+ * Clarity iba incrustado en el `<head>` de 49 archivos y grababa a los visitantes europeos
+ * antes de que eligieran, y también si rechazaban. Solo `AnalyticsService` los carga, y
+ * solo cuando `CookieConsentService` lo permite.
+ */
+function checkAnaliticaIncrustada() {
+    const issues = [];
+
+    forEachDistPage((relPath, html) => {
+        if (/clarity\.ms|googletagmanager\.com/.test(html)) issues.push(relPath);
+    });
+
+    return issues;
+}
+
+/**
  * Aborta si el banner de cookies vuelve a depender de un CDN, o si el fichero que
  * el bundle pide no está publicado.
  *
@@ -1836,6 +1853,11 @@ async function runSSG() {
             titulo: 'Calificaciones que no cuadran con el sync de Google',
             issues: checkRatingConsistency(),
             motivo: 'un número visible que contradice al JSON-LD es lo que Google trata como marcado engañoso.'
+        },
+        {
+            titulo: 'Analítica cargada desde el HTML, sin pasar por el consentimiento',
+            issues: checkAnaliticaIncrustada(),
+            motivo: 'mide a quien no ha aceptado las cookies: tiene que cargarla AnalyticsService.'
         },
         {
             titulo: 'Banner de cookies sin autohospedar',

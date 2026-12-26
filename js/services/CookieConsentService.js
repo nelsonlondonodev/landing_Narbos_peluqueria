@@ -28,6 +28,9 @@ const REGULATED_TIMEZONES = new Set([
     'Indian/Reunion', 'Indian/Mayotte'
 ]);
 
+/** Cookies de Google Analytics (`_ga…`, `_gid`) y de Clarity (`_clck`, `_clsk`). */
+const COOKIES_ANALITICAS = /^(_ga|_gid|_clck|_clsk)/;
+
 /**
  * CookieConsentService - Gestiona el banner de cookies y el cumplimiento legal (GDPR).
  */
@@ -36,6 +39,8 @@ class CookieConsentService {
         this.analyticsService = analyticsService;
         this.appRoot = appRoot;
         this.isInitialized = false;
+        /** @type {Promise<void>|null} */
+        this.arranque = null;
         this.logoUrl = resolveAsset('images/brand/logo_narbos.webp', appRoot);
     }
 
@@ -46,10 +51,13 @@ class CookieConsentService {
         if (this.isInitialized) return;
 
         this.isInitialized = true;
+        this._escucharPreferencias();
 
         // Con decisión guardada no hace falta mirar la zona: basta con levantar la
-        // librería para que respete lo que el visitante ya eligió.
-        if (localStorage.getItem('cc_cookie')) {
+        // librería para que respete lo que el visitante ya eligió. La guarda en una
+        // cookie, no en `localStorage`.
+        if (/(^|;\s*)cc_cookie=/.test(document.cookie)) {
+            this.analyticsService.setConsentRequired(true);
             await this._bootSeguro();
             return;
         }
@@ -79,6 +87,21 @@ class CookieConsentService {
     }
 
     /**
+     * Enlaza los botones «Preferencias de Cookies» (`data-cookie-preferences`).
+     *
+     * Fuera de las zonas reguladas la librería no se carga al entrar, así que se levanta
+     * al pulsar: antes el botón del footer daba error en Colombia.
+     */
+    _escucharPreferencias() {
+        document.addEventListener('click', async (e) => {
+            const destino = /** @type {Element} */ (e.target);
+            if (!destino.closest?.('[data-cookie-preferences]')) return;
+            await this._bootSeguro();
+            window.CookieConsent?.showPreferences();
+        });
+    }
+
+    /**
      * Espera a que la página termine de cargar antes de pedir la librería.
      *
      * Una hoja de estilos insertada por script antes del primer pintado lo bloquea:
@@ -94,12 +117,19 @@ class CookieConsentService {
     }
 
     /**
-     * Carga recursos y configura la librería.
+     * Carga recursos y configura la librería, una sola vez por página. Si falla, se puede
+     * volver a intentar.
      */
-    async _boot() {
-        await this._loadResources();
-        this._applyCustomStyles();
-        this._run();
+    _boot() {
+        this.arranque ??= (async () => {
+            await this._loadResources();
+            this._applyCustomStyles();
+            await this._run();
+        })().catch(error => {
+            this.arranque = null;
+            throw error;
+        });
+        return this.arranque;
     }
 
     /**
@@ -156,20 +186,32 @@ class CookieConsentService {
      */
     _run() {
         const cc = window.CookieConsent;
-        const handleConsent = () => {
+        const regulada = this._isRegulatedZone();
+
+        // `onConsent` salta en cada carga con decisión guardada y al decidir por primera
+        // vez; `onChange`, al cambiarla.
+        const aplicarDecision = () => {
             if (cc.acceptedCategory('analytics')) {
                 this.analyticsService.enable();
+                return;
             }
+            cc.eraseCookies(COOKIES_ANALITICAS);
+            // Un script ya cargado no se puede descargar: solo recargar lo detiene.
+            if (this.analyticsService.activo) window.location.reload();
         };
 
-        cc.run({
+        return cc.run({
+            // Fuera de las zonas reguladas ya se mide al entrar: el panel tiene que
+            // enseñar la analítica encendida y no saltar solo.
+            mode: regulada ? 'opt-in' : 'opt-out',
+            autoShow: regulada,
             guiOptions: {
                 consentModal: { layout: 'box', position: 'bottom right', equalWeightButtons: true, flipButtons: false },
                 preferencesModal: { layout: 'box', equalWeightButtons: true }
             },
             categories: {
                 necessary: { readOnly: true },
-                analytics: {}
+                analytics: { enabled: !regulada }
             },
             language: {
                 default: 'es',
@@ -177,9 +219,8 @@ class CookieConsentService {
                     es: this._getTranslations()
                 }
             },
-            onFirstConsent: handleConsent,
-            onChange: handleConsent,
-            onConsent: handleConsent
+            onConsent: aplicarDecision,
+            onChange: aplicarDecision
         });
     }
 
@@ -204,28 +245,18 @@ class CookieConsentService {
                 sections: [
                     { title: 'Uso de Cookies', description: 'Garantizamos el funcionamiento básico y medimos el uso de la web.' },
                     { title: 'Cookies Necesarias', description: 'Esenciales para el sitio.', linkedCategory: 'necessary' },
-                    { title: 'Análisis', description: 'Nos ayudan a mejorar.', linkedCategory: 'analytics' }
+                    { title: 'Análisis', description: 'Google Analytics y Microsoft Clarity: nos ayudan a mejorar la web.', linkedCategory: 'analytics' }
                 ]
             }
         };
     }
 
     /**
-     * Genera el bloque de HTML para los controles del banner inicial.
+     * Genera el texto del banner inicial. Se elige con los botones de la librería.
      */
     _getConsentModalHTML() {
         return `
-            <p class="cc__text">Narbos Salón utiliza cookies para mejorar tu experiencia. Elige qué cookies permites:</p>
-            <div class="cc__custom-categories">
-                <div class="cc__custom-category">
-                    <input type="checkbox" checked disabled id="cat-necessary">
-                    <label for="cat-necessary">Necesarias</label>
-                </div>
-                <div class="cc__custom-category">
-                    <input type="checkbox" checked id="cat-analytics" onchange="window.CookieConsent.setCategory('analytics', this.checked)">
-                    <label for="cat-analytics">Estadísticas</label>
-                </div>
-            </div>
+            <p class="cc__text">Narbo's Salón Spa utiliza cookies de estadísticas para mejorar la web. Solo se activan si las aceptas; en «Configurar» puedes elegir.</p>
             <p class="cc__subtext">Consulta nuestra <a href="${resolveRoute('legal/cookies', this.appRoot)}" class="cc__link">Política de Cookies</a>.</p>
         `;
     }
@@ -256,22 +287,6 @@ class CookieConsentService {
             .cc__subtext { margin-top: 1.5rem; font-size: 0.8rem; }
             .cc__link { color: #6B755A !important; font-weight: bold; text-decoration: underline; transition: opacity 0.2s; }
             .cc__link:hover { opacity: 0.8; }
-
-            .cc__custom-categories {
-                display: flex; flex-direction: column; gap: 0.75rem;
-                background: rgba(107, 117, 90, 0.05); padding: 1.25rem;
-                border-radius: 1.5rem; border: 1px solid rgba(107, 117, 90, 0.1);
-            }
-            .cc__custom-category { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; font-size: 0.85rem; color: #364041; }
-            .cc__custom-category input[type="checkbox"] {
-                appearance: none; width: 34px; height: 20px; background: #ddd; border-radius: 20px; position: relative; cursor: pointer; transition: background 0.3s;
-            }
-            .cc__custom-category input[type="checkbox"]:checked { background: #6B755A; }
-            .cc__custom-category input[type="checkbox"]::before {
-                content: ""; position: absolute; width: 14px; height: 14px; background: white; border-radius: 50%; top: 3px; left: 3px; transition: transform 0.3s;
-            }
-            .cc__custom-category input[type="checkbox"]:checked::before { transform: translateX(14px); }
-            .cc__custom-category input[type="checkbox"]:disabled { opacity: 0.5; cursor: not-allowed; }
 
             #cc-main .cm {
                 backdrop-filter: blur(25px) saturate(180%); -webkit-backdrop-filter: blur(25px) saturate(180%);

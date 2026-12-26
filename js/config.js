@@ -168,6 +168,7 @@ export const siteConfig = Object.freeze({
         address: `${BUSINESS_LOCATION.streetAddress}, ${BUSINESS_LOCATION.locality}, ${BUSINESS_LOCATION.region}, ${BUSINESS_LOCATION.countryName}.`,
         mapsLink: "https://maps.app.goo.gl/h3sVPXeiKamdy9KH9",
         googleAnalyticsId: "G-7XLWJJBSDL",
+        clarityId: "xcdx7c8sub",
         googleMapsApiKey: "___GOOGLE_MAPS_API_KEY___"
     }
 });

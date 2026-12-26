@@ -287,13 +287,13 @@ class App {
     }
 
     initConsentAndAnalytics() {
-        const gaId = siteConfig.contact.googleAnalyticsId;
-        if (!gaId) return;
+        const { googleAnalyticsId, clarityId } = siteConfig.contact;
+        if (!googleAnalyticsId) return;
 
-        this.analyticsService = new AnalyticsService(gaId);
+        this.analyticsService = new AnalyticsService(googleAnalyticsId, clarityId);
         this.cookieService = new CookieConsentService(this.analyticsService, this.appRoot);
 
-        // El servicio de cookies determinará si GA puede cargar de inmediato o si requiere banner
+        // El servicio de cookies determinará si GA y Clarity pueden cargar de inmediato o si requiere banner
         this.cookieService.init();
     }
 }
