@@ -29,6 +29,7 @@ import articles from '../js/data/articles.js';
 import { masterPrices } from '../js/data/masterPrices.js';
 import { ArticleCard } from '../js/components/ArticleCard.js';
 import { reviewCardHTML } from '../js/components/ReviewsMarquee.js';
+import { revisarHorarios } from './horarioTexto.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1519,6 +1520,25 @@ function checkPreciosEnTexto() {
 }
 
 /**
+ * Aborta si un horario escrito en el texto no es el de la ficha de Google.
+ *
+ * El footer, el badge y el `openingHoursSpecification` salen del horario sincronizado,
+ * pero la portada, contacto, nosotros y varios artículos lo llevan escrito a mano: al
+ * cambiarlo en la ficha seguirían anunciando el viejo sin que nada avisara.
+ */
+function checkHorariosEnTexto() {
+    const issues = [];
+    const revisar = (relPath, texto) => {
+        for (const fallo of revisarHorarios(texto, businessHours).fallos) issues.push(`${relPath} — ${fallo}`);
+    };
+
+    forEachDistPage(revisar);
+    revisar('llms.txt', fs.readFileSync(path.join(__dirname, '../llms.txt'), 'utf8'));
+
+    return issues;
+}
+
+/**
  * Aborta si una página se publica sin `<title>`, o si dos comparten el mismo.
  *
  * `injectSEO` compone el title como `metaTitle || hero.title`, así que una entrada de
@@ -1945,6 +1965,11 @@ async function runSSG() {
             titulo: 'Precios escritos en el texto que ya no están en masterPrices',
             issues: checkPreciosEnTexto(),
             motivo: 'la meta description o la FAQ siguen anunciando una tarifa vieja, y es lo primero que se lee en Google antes de reservar.'
+        },
+        {
+            titulo: 'Horarios escritos en el texto que no son los de la ficha de Google',
+            issues: checkHorariosEnTexto(),
+            motivo: 'la clienta llega con el salón cerrado. Si cambió en la ficha, corrige el texto; los festivos se comparan con scripts/sync-google-hours.js.'
         },
         {
             titulo: 'Páginas que piden código a un CDN o un fichero de vendor/ que falta',
