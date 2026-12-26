@@ -48,10 +48,7 @@ function schemaHTML({ titulo, descripcion, slug, iso, imagen, faqs }) {
         description: descripcion,
         image: `${SITE_URL}${rutaImagen(imagen)}`,
         author: organizacion,
-        publisher: {
-            ...organizacion,
-            logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/brand/logo_narbos.webp` }
-        },
+        publisher: organizacion, // El logo lo añade el build.
         datePublished: fecha,
         dateModified: fecha,
         mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/articles/${slug}` }

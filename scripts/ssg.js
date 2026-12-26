@@ -31,6 +31,7 @@ import { ArticleCard } from '../js/components/ArticleCard.js';
 import { reviewCardHTML } from '../js/components/ReviewsMarquee.js';
 import { revisarHorarios } from './horarioTexto.js';
 import { aniosEquivocados, resolverAnios } from './aniosExperiencia.js';
+import { camposAMano, esPublisherDelSalon, TIPOS_NEGOCIO } from './negocioEnSchema.js';
 import { enlazarWhatsApp } from '../js/utils/enlacesWhatsApp.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -666,12 +667,12 @@ function unificarNegocio(document) {
             if (Array.isArray(nodo)) return nodo.forEach(recorrer);
             if (!nodo || typeof nodo !== 'object') return;
             const tipos = [].concat(nodo['@type']);
-            if (tipos.includes('BeautySalon') || tipos.includes('HealthAndBeautyBusiness')) {
+            if (tipos.some(tipo => TIPOS_NEGOCIO.includes(tipo))) {
                 if (nodo['@id'] && nodo['@id'] !== ORG_ID) idsSustituidos.add(nodo['@id']);
                 Object.assign(nodo, structuredClone(negocio));
                 cambiado = true;
                 tocados++;
-            } else if (tipos.includes('Organization') && /Narbo/.test(nodo.name)) {
+            } else if (esPublisherDelSalon(nodo)) {
                 // El publisher de los artículos: se le corrigen la dirección (algunos la
                 // repetían con «Cajica») y el logo (la plantilla citaba uno que no existe);
                 // el resto del nodo es el de un publisher.
@@ -935,6 +936,15 @@ async function processPage(pageConfig) {
 
     const prefix = getRelativePrefix(pageConfig.path);
 
+    // Antes de unificarNegocio, que rellena estos mismos campos.
+    const negocioIssues = [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(script => {
+        try {
+            return camposAMano(JSON.parse(script.textContent)).map(campo => `${pageConfig.path}: «${campo}» del salón escrito a mano; bórralo`);
+        } catch {
+            return []; // Lo reporta checkBreadcrumbs.
+        }
+    });
+
     // Antes del layout: aquí solo están los enlaces que trae escritos la página.
     const whatsappIssues = [...document.querySelectorAll('a[href*="wa.me"], a[href*="api.whatsapp.com"]')]
         .map(enlace => `${pageConfig.path}: «${enlace.textContent.trim()}» lleva el enlace a mano; usa data-whatsapp="mensaje"`);
@@ -970,7 +980,7 @@ async function processPage(pageConfig) {
 
     fs.writeFileSync(fullPath, dom.serialize(), 'utf8');
 
-    return { videoIssue, catalogIssue, faqIssues, precioIssues, whatsappIssues, aniosIssues, breadcrumbIssues: checkBreadcrumbs(document, pageConfig.path) };
+    return { videoIssue, catalogIssue, faqIssues, precioIssues, whatsappIssues, aniosIssues, negocioIssues, breadcrumbIssues: checkBreadcrumbs(document, pageConfig.path) };
 }
 
 
@@ -1228,7 +1238,7 @@ function checkNap() {
                 if (Array.isArray(nodo)) return nodo.forEach(recorrer);
                 if (!nodo || typeof nodo !== 'object') return;
                 const tipos = [].concat(nodo['@type']);
-                if (tipos.includes('BeautySalon') || tipos.includes('HealthAndBeautyBusiness')) {
+                if (tipos.some(tipo => TIPOS_NEGOCIO.includes(tipo))) {
                     if (nodo['@id'] !== ORG_ID) issues.push(`${relPath}: negocio con @id «${nodo['@id']}»`);
                     if (nodo.telephone !== siteConfig.contact.phone) issues.push(`${relPath}: negocio con teléfono «${nodo.telephone}»`);
                 }
@@ -1873,14 +1883,16 @@ async function runSSG() {
     const precioIssues = [];
     const whatsappIssues = [];
     const aniosIssues = [];
+    const negocioIssues = [];
 
     for (const page of pages) {
         try {
-            const { videoIssue, catalogIssue, faqIssues: faqs, precioIssues: precios, whatsappIssues: enlaces, aniosIssues: anios, breadcrumbIssues: crumbs } = await processPage(page);
+            const { videoIssue, catalogIssue, faqIssues: faqs, precioIssues: precios, whatsappIssues: enlaces, aniosIssues: anios, negocioIssues: negocio, breadcrumbIssues: crumbs } = await processPage(page);
             faqIssues.push(...faqs);
             precioIssues.push(...precios);
             whatsappIssues.push(...enlaces);
             aniosIssues.push(...anios);
+            negocioIssues.push(...negocio);
             if (videoIssue) videoIssues.push(videoIssue);
             if (catalogIssue) catalogIssues.push(catalogIssue);
             breadcrumbIssues.push(...crumbs);
@@ -2020,6 +2032,11 @@ async function runSSG() {
             titulo: 'Enlaces de WhatsApp escritos a mano, sin destino o sin mensaje',
             issues: [...whatsappIssues, ...checkEnlacesWhatsApp()],
             motivo: 'el número sale de siteConfig, y el mensaje es lo que dice de qué página viene la clienta.'
+        },
+        {
+            titulo: 'Datos del salón copiados en el JSON-LD de una página',
+            issues: negocioIssues,
+            motivo: 'dirección, horario, teléfono y redes los escribe el build desde js/config.js y la ficha de Google.'
         },
         {
             titulo: 'Años de experiencia a mano o desfasados, o marcadores sin rellenar',
