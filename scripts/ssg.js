@@ -29,6 +29,11 @@ import articles from '../js/data/articles.js';
 import { masterPrices } from '../js/data/masterPrices.js';
 import { ArticleCard } from '../js/components/ArticleCard.js';
 import { reviewCardHTML } from '../js/components/ReviewsMarquee.js';
+import { revisarHorarios } from './horarioTexto.js';
+import { aniosEquivocados, resolverAnios } from './aniosExperiencia.js';
+import { camposAMano, esPublisherDelSalon, TIPOS_NEGOCIO } from './negocioEnSchema.js';
+import { resolverMaps } from './mapsEnlaces.js';
+import { enlazarWhatsApp } from '../js/utils/enlacesWhatsApp.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -663,12 +668,12 @@ function unificarNegocio(document) {
             if (Array.isArray(nodo)) return nodo.forEach(recorrer);
             if (!nodo || typeof nodo !== 'object') return;
             const tipos = [].concat(nodo['@type']);
-            if (tipos.includes('BeautySalon') || tipos.includes('HealthAndBeautyBusiness')) {
+            if (tipos.some(tipo => TIPOS_NEGOCIO.includes(tipo))) {
                 if (nodo['@id'] && nodo['@id'] !== ORG_ID) idsSustituidos.add(nodo['@id']);
                 Object.assign(nodo, structuredClone(negocio));
                 cambiado = true;
                 tocados++;
-            } else if (tipos.includes('Organization') && /Narbo/.test(nodo.name)) {
+            } else if (esPublisherDelSalon(nodo)) {
                 // El publisher de los artículos: se le corrigen la dirección (algunos la
                 // repetían con «Cajica») y el logo (la plantilla citaba uno que no existe);
                 // el resto del nodo es el de un publisher.
@@ -917,9 +922,13 @@ async function processPage(pageConfig) {
     const fullPath = path.join(DIST_DIR, pageConfig.path);
     if (!fs.existsSync(fullPath)) return;
 
-    const { html, issues: precioIssues } = resolverPreciosOffer(
+    const { html: conPrecios, issues: precioIssues } = resolverPreciosOffer(
         fs.readFileSync(fullPath, 'utf8'), pageConfig.path
     );
+    const { html: conAnios, aMano } = resolverAnios(conPrecios);
+    const aniosIssues = aMano.map(frase => `${pageConfig.path}: «${frase}» escrito a mano; usa {{anios_experiencia}}`);
+    const { html, aMano: mapsAMano } = resolverMaps(conAnios);
+    const mapsIssues = mapsAMano.map(url => `${pageConfig.path}: ${url.slice(0, 60)}… escrito a mano; usa {{maps_enlace}} o {{maps_mapa}}`);
     const dom = new JSDOM(html);
     const { document } = dom.window;
 
@@ -929,7 +938,21 @@ async function processPage(pageConfig) {
     global.HTMLElement = dom.window.HTMLElement;
 
     const prefix = getRelativePrefix(pageConfig.path);
-    
+
+    // Antes de unificarNegocio, que rellena estos mismos campos.
+    const negocioIssues = [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(script => {
+        try {
+            return camposAMano(JSON.parse(script.textContent)).map(campo => `${pageConfig.path}: «${campo}» del salón escrito a mano; bórralo`);
+        } catch {
+            return []; // Lo reporta checkBreadcrumbs.
+        }
+    });
+
+    // Antes del layout: aquí solo están los enlaces que trae escritos la página.
+    const whatsappIssues = [...document.querySelectorAll('a[href*="wa.me"], a[href*="api.whatsapp.com"]')]
+        .map(enlace => `${pageConfig.path}: «${enlace.textContent.trim()}» lleva el enlace a mano; usa data-whatsapp="mensaje"`);
+    enlazarWhatsApp(document);
+
     // Inyección de Layout Base
     const navbar = document.getElementById('navbar-root');
     const footer = document.getElementById('footer-root');
@@ -960,7 +983,7 @@ async function processPage(pageConfig) {
 
     fs.writeFileSync(fullPath, dom.serialize(), 'utf8');
 
-    return { videoIssue, catalogIssue, faqIssues, precioIssues, breadcrumbIssues: checkBreadcrumbs(document, pageConfig.path) };
+    return { videoIssue, catalogIssue, faqIssues, precioIssues, whatsappIssues, aniosIssues, negocioIssues, mapsIssues, breadcrumbIssues: checkBreadcrumbs(document, pageConfig.path) };
 }
 
 
@@ -1104,6 +1127,23 @@ function checkGeoIpLookup() {
 }
 
 /**
+ * Aborta si un HTML vuelve a cargar por su cuenta Clarity o Google Analytics.
+ *
+ * Clarity iba incrustado en el `<head>` de 49 archivos y grababa a los visitantes europeos
+ * antes de que eligieran, y también si rechazaban. Solo `AnalyticsService` los carga, y
+ * solo cuando `CookieConsentService` lo permite.
+ */
+function checkAnaliticaIncrustada() {
+    const issues = [];
+
+    forEachDistPage((relPath, html) => {
+        if (/clarity\.ms|googletagmanager\.com/.test(html)) issues.push(relPath);
+    });
+
+    return issues;
+}
+
+/**
  * Aborta si el banner de cookies vuelve a depender de un CDN, o si el fichero que
  * el bundle pide no está publicado.
  *
@@ -1143,7 +1183,14 @@ function checkVendoredConsent() {
 }
 
 /**
- * Aborta si un HTML vuelve a pedir animate.css a cdnjs. Las cinco animaciones que
+ * Aborta si un HTML vuelve a pedir código a un CDN, o si pide un fichero de `vendor/`
+ * que no está en dist.
+ *
+ * GLightbox venía de jsdelivr en las páginas con galería: un origen ajeno que recibía la
+ * IP de cada visitante y podía ejecutar lo que quisiera en la web. Vive en `vendor/`, y
+ * si faltara, cada foto se abriría suelta en la pestaña sin que nada avisara.
+ *
+ * Lo mismo con animate.css, que venía de cdnjs. Las cinco animaciones que
  * el sitio usa viven ahora en `css/input.css` y viajan dentro de styles.css: una
  * etiqueta nueva reintroduciría un origen externo entero —DNS, TCP y TLS— para
  * servir un CSS que ya está descargado. Se comprueba sobre dist, y no sobre las
@@ -1153,7 +1200,12 @@ function checkExternalCdn() {
     const issues = [];
 
     forEachDistPage((relPath, html) => {
-        if (html.includes('cdnjs.cloudflare.com')) issues.push(relPath);
+        const cdn = html.match(/cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com/);
+        if (cdn) issues.push(`${relPath} — pide algo a ${cdn[0]}`);
+
+        for (const [, ruta] of html.matchAll(/(?:src|href)="[^"]*?(vendor\/[^"?#]+)/g)) {
+            if (!fs.existsSync(path.join(DIST_DIR, ruta))) issues.push(`${relPath} — ${ruta} no está en dist`);
+        }
     });
 
     return issues;
@@ -1189,7 +1241,7 @@ function checkNap() {
                 if (Array.isArray(nodo)) return nodo.forEach(recorrer);
                 if (!nodo || typeof nodo !== 'object') return;
                 const tipos = [].concat(nodo['@type']);
-                if (tipos.includes('BeautySalon') || tipos.includes('HealthAndBeautyBusiness')) {
+                if (tipos.some(tipo => TIPOS_NEGOCIO.includes(tipo))) {
                     if (nodo['@id'] !== ORG_ID) issues.push(`${relPath}: negocio con @id «${nodo['@id']}»`);
                     if (nodo.telephone !== siteConfig.contact.phone) issues.push(`${relPath}: negocio con teléfono «${nodo.telephone}»`);
                 }
@@ -1490,6 +1542,62 @@ function checkPreciosEnTexto() {
 }
 
 /**
+ * Aborta si un horario escrito en el texto no es el de la ficha de Google.
+ *
+ * El footer, el badge y el `openingHoursSpecification` salen del horario sincronizado,
+ * pero la portada, contacto, nosotros y varios artículos lo llevan escrito a mano: al
+ * cambiarlo en la ficha seguirían anunciando el viejo sin que nada avisara.
+ */
+function checkHorariosEnTexto() {
+    const issues = [];
+    const revisar = (relPath, texto) => {
+        for (const fallo of revisarHorarios(texto, businessHours).fallos) issues.push(`${relPath} — ${fallo}`);
+    };
+
+    forEachDistPage(revisar);
+    revisar('llms.txt', fs.readFileSync(path.join(__dirname, '../llms.txt'), 'utf8'));
+
+    return issues;
+}
+
+/**
+ * Aborta si una página publica unos años de experiencia que no son los de hoy, o un
+ * marcador `{{…}}` sin rellenar: la clienta lo leería tal cual.
+ */
+function checkAniosExperiencia() {
+    const issues = [];
+
+    forEachDistPage((relPath, html) => {
+        for (const frase of aniosEquivocados(html)) issues.push(`${relPath} — «${frase}»`);
+        for (const [marcador] of html.matchAll(/\{\{[\w.:]+\}\}/g)) issues.push(`${relPath} — ${marcador} sin rellenar`);
+    });
+
+    return issues;
+}
+
+/**
+ * Aborta si un enlace de WhatsApp se publica sin destino, con otro número o sin mensaje.
+ *
+ * El mensaje es lo único que dice de qué página viene cada clienta. Dos enlaces estuvieron
+ * sin él hasta el 2026-12-26.
+ */
+function checkEnlacesWhatsApp() {
+    const issues = [];
+    const DESTINO = `https://wa.me/${siteConfig.contact.whatsapp}?text=`;
+
+    forEachDistPage((relPath, html) => {
+        for (const [etiqueta] of html.matchAll(/<a\s[^>]*(?:data-whatsapp=|wa\.me)[^>]*>/g)) {
+            const href = etiqueta.match(/\shref="([^"]*)"/)?.[1] ?? '';
+            if (!href.startsWith(DESTINO) || href.length === DESTINO.length) {
+                issues.push(`${relPath} — ${href || 'enlace sin destino'}`);
+            }
+        }
+    });
+
+    return issues;
+}
+
+/**
  * Aborta si una página se publica sin `<title>`, o si dos comparten el mismo.
  *
  * `injectSEO` compone el title como `metaTitle || hero.title`, así que una entrada de
@@ -1776,12 +1884,20 @@ async function runSSG() {
     const faqIssues = [];
     const breadcrumbIssues = [];
     const precioIssues = [];
+    const whatsappIssues = [];
+    const aniosIssues = [];
+    const negocioIssues = [];
+    const mapsIssues = [];
 
     for (const page of pages) {
         try {
-            const { videoIssue, catalogIssue, faqIssues: faqs, precioIssues: precios, breadcrumbIssues: crumbs } = await processPage(page);
+            const { videoIssue, catalogIssue, faqIssues: faqs, precioIssues: precios, whatsappIssues: enlaces, aniosIssues: anios, negocioIssues: negocio, mapsIssues: maps, breadcrumbIssues: crumbs } = await processPage(page);
             faqIssues.push(...faqs);
             precioIssues.push(...precios);
+            whatsappIssues.push(...enlaces);
+            aniosIssues.push(...anios);
+            negocioIssues.push(...negocio);
+            mapsIssues.push(...maps);
             if (videoIssue) videoIssues.push(videoIssue);
             if (catalogIssue) catalogIssues.push(catalogIssue);
             breadcrumbIssues.push(...crumbs);
@@ -1836,6 +1952,11 @@ async function runSSG() {
             titulo: 'Calificaciones que no cuadran con el sync de Google',
             issues: checkRatingConsistency(),
             motivo: 'un número visible que contradice al JSON-LD es lo que Google trata como marcado engañoso.'
+        },
+        {
+            titulo: 'Analítica cargada desde el HTML, sin pasar por el consentimiento',
+            issues: checkAnaliticaIncrustada(),
+            motivo: 'mide a quien no ha aceptado las cookies: tiene que cargarla AnalyticsService.'
         },
         {
             titulo: 'Banner de cookies sin autohospedar',
@@ -1913,9 +2034,34 @@ async function runSSG() {
             motivo: 'la meta description o la FAQ siguen anunciando una tarifa vieja, y es lo primero que se lee en Google antes de reservar.'
         },
         {
-            titulo: 'Páginas que vuelven a cargar animate.css desde cdnjs',
+            titulo: 'Enlaces de WhatsApp escritos a mano, sin destino o sin mensaje',
+            issues: [...whatsappIssues, ...checkEnlacesWhatsApp()],
+            motivo: 'el número sale de siteConfig, y el mensaje es lo que dice de qué página viene la clienta.'
+        },
+        {
+            titulo: 'Datos del salón copiados en el JSON-LD de una página',
+            issues: negocioIssues,
+            motivo: 'dirección, horario, teléfono y redes los escribe el build desde js/config.js y la ficha de Google.'
+        },
+        {
+            titulo: 'Direcciones de Google Maps escritas a mano',
+            issues: mapsIssues,
+            motivo: 'el enlace y el mapa del salón están solo en js/config.js.'
+        },
+        {
+            titulo: 'Años de experiencia a mano o desfasados, o marcadores sin rellenar',
+            issues: [...aniosIssues, ...checkAniosExperiencia()],
+            motivo: 'la cifra se calcula con el año de apertura de js/config.js; en pagesData, con aniosDeExperiencia().'
+        },
+        {
+            titulo: 'Horarios escritos en el texto que no son los de la ficha de Google',
+            issues: checkHorariosEnTexto(),
+            motivo: 'la clienta llega con el salón cerrado. Si cambió en la ficha, corrige el texto; los festivos se comparan con scripts/sync-google-hours.js.'
+        },
+        {
+            titulo: 'Páginas que piden código a un CDN o un fichero de vendor/ que falta',
             issues: checkExternalCdn(),
-            motivo: 'las animaciones ya viajan dentro de styles.css, y la etiqueta reintroduce un origen externo para servir lo ya descargado.'
+            motivo: 'las librerías viven en vendor/ y las animaciones en styles.css: un CDN puede ejecutar código ajeno en la web, y sin el visor las fotos se abren sueltas.'
         }
     ]);
 

@@ -1,28 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
   <head>
-    <!-- Clarity tracking code for https://narbossalon.com/ -->
-    <script>
-        (function(c,l,a,r,i){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            var done=false;
-            var load=function(){
-                if(done)return;
-                done=true;
-                var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
-                l.head.appendChild(t);
-            };
-            var idle=function(){
-                if(c.requestIdleCallback){c.requestIdleCallback(load,{timeout:4000});}else{c.setTimeout(load,4000);}
-            };
-            // El idle se espera al evento load: el navegador concede huecos ociosos
-            // entre frames aunque queden recursos críticos en vuelo, y ahí es justo
-            // donde Clarity le robaría ancho de banda a la imagen LCP.
-            if(l.readyState==="complete"){idle();}else{c.addEventListener("load",idle,{once:true});}
-            var events=['pointerdown','keydown','scroll','touchstart'];
-            for(var n=0;n<events.length;n++){c.addEventListener(events[n],load,{once:true,passive:true});}
-        })(window, document, "clarity", "script", "xcdx7c8sub");
-    </script>
     
     <meta
       name="google-site-verification"
@@ -70,10 +48,6 @@
         "@type": "Organization",
         "name": "Narbo's Salón Spa",
         "url": "https://narbossalon.com/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://narbossalon.com/images/brand/logo_narbos.webp"
-        },
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Bajos del hotel Ibis, Km 2 vía Chía - Cajicá Edificio Quantum, local 118",
@@ -352,7 +326,7 @@
             </p>
             <div class="text-center mt-8" data-animation="zoomIn">
               <a
-                href="https://wa.me/573123462618?text=Hola%2C%20le%C3%AD%20su%20art%C3%ADculo%20sobre%20los%20tratamientos%20capilares%20para%20el%20clima%20de%20Ch%C3%ADa%20y%20quiero%20agendar%20una%20cita."
+                data-whatsapp="Hola, leí su artículo sobre los tratamientos capilares para el clima de Chía y quiero agendar una cita."
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-block bg-brand-green text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300 ease-in-out"

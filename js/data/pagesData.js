@@ -1,5 +1,6 @@
 import { fotoAlisado } from './fotoAlisado.js';
 import { masterPrices } from './masterPrices.js';
+import { aniosDeExperiencia } from '../config.js';
 
 // Extensiones con color y masaje capilar (material del 04-12): el Short `wpW8aBpSB1M` y su
 // historia de clienta entran juntos en la página de extensiones. Es la hora de publicación
@@ -35,7 +36,7 @@ export const pagesData = Object.freeze({
             // El «|» va en sr-only: el H1 se pinta a dos líneas pero su texto sigue siendo
             // «Peluquería y spa en Chía | Narbo's Salón Spa». El &nbsp; une «en Chía».
             title: "Peluquería y spa en&nbsp;Chía<span class=\"sr-only\"> | </span><span class=\"block text-brand-green\">Narbo's Salón Spa</span>",
-            subtitle: "Más de 11 años de experiencia transformando tu estilo y bienestar.",
+            subtitle: `Más de ${aniosDeExperiencia()} años de experiencia transformando tu estilo y bienestar.`,
             secondaryCta: { label: "Ver servicios", href: "#servicios" },
             mosaic: true,
             imageSrc: "images/pages/home/mujer-maquillaje-spa-salon-belleza-chia.webp",
@@ -214,7 +215,7 @@ export const pagesData = Object.freeze({
         metaDescription: "Peluquería en Chía y Cajicá, cerca de Fontanar: cortes de dama, color y tinturas, balayage e iluminaciones, alisados y tratamientos capilares.",
         hero: {
             title: "Peluquería en Chía: cortes, color <span class=\"text-brand-green\">y balayage</span>",
-            subtitle: "Corte de dama, tintes y retoque de raíz, balayage e iluminaciones, alisados progresivos y recuperación capilar. Más de once años en Chía.",
+            subtitle: `Corte de dama, tintes y retoque de raíz, balayage e iluminaciones, alisados progresivos y recuperación capilar. Más de ${aniosDeExperiencia()} años en Chía.`,
             imageSrc: "images/pages/peluqueria/hair-hero.webp",
             imageSrcMobile: "images/pages/peluqueria/hair-hero-mobile.webp",
             imageAlt: "Servicio de peluquería profesional en Narbo's",
@@ -225,7 +226,7 @@ export const pagesData = Object.freeze({
             id: 'T11HZ98B1h4',
             headingId: 'peluqueria-video-title',
             heading: 'Así se vive una visita a <span class="text-brand-green">Narbo\'s</span>',
-            body: 'Más que un cambio de look. Nuestras clientas llegan con una idea y salen con un estilo pensado para su rostro, su rutina y su tipo de cabello. Asesoría antes de tocar una tijera, marcas premium y un equipo que lleva más de once años en Chía.',
+            body: `Más que un cambio de look. Nuestras clientas llegan con una idea y salen con un estilo pensado para su rostro, su rutina y su tipo de cabello. Asesoría antes de tocar una tijera, marcas premium y un equipo que lleva más de ${aniosDeExperiencia()} años en Chía.`,
             ctaLabel: 'Reservar mi cita',
             ctaMessage: 'Hola, vi el video de peluquería en su web y quiero reservar una cita.',
             alt: "Clienta mostrando su resultado junto a su estilista en Narbo's Salón Spa Chía",

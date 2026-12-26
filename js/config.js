@@ -12,6 +12,7 @@
  * @property {string} email - Correo electrónico.
  * @property {string} address - Dirección física.
  * @property {string} mapsLink - Enlace a Google Maps.
+ * @property {string} mapsEmbed - Mapa de Google para incrustar en un iframe.
  */
 
 /**
@@ -126,16 +127,36 @@ const BUSINESS_LOCATION = Object.freeze({
     lng: -74.0369066
 });
 
+/** Año en que abrió el salón (confirmado por Nelson el 2026-12-26). */
+const ANIO_APERTURA = 2013;
+
+/**
+ * Años cumplidos que son ciertos cualquier día del año, para escribir «más de X años». Se
+ * resta uno porque no se sabe el mes de apertura.
+ * @param {Date} [fecha]
+ * @returns {number}
+ */
+export function aniosDeExperiencia(fecha = new Date()) {
+    const anio = new Intl.DateTimeFormat('en', { timeZone: 'America/Bogota', year: 'numeric' }).format(fecha);
+    return Number(anio) - ANIO_APERTURA - 1;
+}
+
+/** Número del salón, con prefijo de país y sin «+». Es el único sitio donde se escribe. */
+const NUMERO = '573123462618';
+
+/** @param {string} mensaje */
+const enlaceWhatsApp = (mensaje) => `https://wa.me/${NUMERO}?text=${encodeURIComponent(mensaje)}`;
+
 /**
  * Configuración global del sitio.
  */
 export const siteConfig = Object.freeze({
-    version: "2.8.101", // Versión actualizada
+    version: "2.8.102", // Versión actualizada
     basePath: BASE_PATH,
     socialLinks: [
         {
             name: "WhatsApp",
-            url: "https://wa.me/573123462618?text=hola%2C%20%C2%A1Te%20hablo%20desde%20la%20web%20de%20Narbos%20Sal%C3%B3n%21",
+            url: enlaceWhatsApp("hola, ¡Te hablo desde la web de Narbos Salón!"),
             iconPath: "M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.8 0-66.3-8.8-94.3-25.7l-6.7-4-69.8 18.3L72 359.2l-4.5-7c-18.9-29.5-29.9-63.5-29.9-98.8 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"
         },
         {
@@ -162,12 +183,14 @@ export const siteConfig = Object.freeze({
     ],
     location: BUSINESS_LOCATION,
     contact: {
-        phone: "+573123462618",
-        whatsapp: "573123462618",
+        phone: `+${NUMERO}`,
+        whatsapp: NUMERO,
         email: "contacto@narbossalon.com",
         address: `${BUSINESS_LOCATION.streetAddress}, ${BUSINESS_LOCATION.locality}, ${BUSINESS_LOCATION.region}, ${BUSINESS_LOCATION.countryName}.`,
         mapsLink: "https://maps.app.goo.gl/h3sVPXeiKamdy9KH9",
+        mapsEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3975.3509389748656!2d-74.039479227166!3d4.880758995095013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4079007a3b0ab7%3A0xb81b9628c4e7ebba!2zUGVsdXF1ZXLDrWEgfCBOYXJib-KAmXMgc2Fsw7NuIHNwYSB8IENoaWE!5e0!3m2!1ses-419!2ses!4v1773042307626!5m2!1ses-419!2ses",
         googleAnalyticsId: "G-7XLWJJBSDL",
+        clarityId: "xcdx7c8sub",
         googleMapsApiKey: "___GOOGLE_MAPS_API_KEY___"
     }
 });
@@ -189,7 +212,7 @@ export const DEFAULT_WHATSAPP_MESSAGE = "Hola, vengo de la web de Narbo's y quie
  * @returns {string} URL de wa.me lista para un `href`.
  */
 export function getWhatsAppUrl(message) {
-    return `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(message)}`;
+    return enlaceWhatsApp(message);
 }
 
 /**

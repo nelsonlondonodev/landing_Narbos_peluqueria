@@ -19,7 +19,7 @@ const OPCIONES = {
     closeEffect: 'zoom'
 };
 
-// GLightbox llega por <script defer> antes que los módulos, pero si el CDN tarda se
+// GLightbox llega por <script defer> antes que los módulos, pero si tarda se
 // reintenta un rato (2 s) en vez de para siempre.
 const REINTENTOS = 20;
 const ESPERA_MS = 100;

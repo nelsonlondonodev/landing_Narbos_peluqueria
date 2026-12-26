@@ -1,28 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
   <head>
-    <!-- Clarity tracking code for https://narbossalon.com/ -->
-    <script>
-        (function(c,l,a,r,i){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            var done=false;
-            var load=function(){
-                if(done)return;
-                done=true;
-                var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
-                l.head.appendChild(t);
-            };
-            var idle=function(){
-                if(c.requestIdleCallback){c.requestIdleCallback(load,{timeout:4000});}else{c.setTimeout(load,4000);}
-            };
-            // El idle se espera al evento load: el navegador concede huecos ociosos
-            // entre frames aunque queden recursos críticos en vuelo, y ahí es justo
-            // donde Clarity le robaría ancho de banda a la imagen LCP.
-            if(l.readyState==="complete"){idle();}else{c.addEventListener("load",idle,{once:true});}
-            var events=['pointerdown','keydown','scroll','touchstart'];
-            for(var n=0;n<events.length;n++){c.addEventListener(events[n],load,{once:true,passive:true});}
-        })(window, document, "clarity", "script", "xcdx7c8sub");
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
@@ -62,11 +40,7 @@
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Narbo's Salón Spa",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://narbossalon.com/images/brand/logo_narbos.webp"
-        }
+        "name": "Narbo's Salón Spa"
       },
       "datePublished": "2026-02-18T08:00:00-05:00",
       "dateModified": "2026-09-21T09:58:00-05:00",
@@ -79,25 +53,7 @@
       "@context": "https://schema.org",
       "@type": "HealthAndBeautyBusiness",
       "name": "Narbo's Salon Spa",
-      "image": "https://narbossalon.com/images/pages/estetica/masaje-relajante-piedras-calientes-spa-chia.webp",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Bajos del hotel Ibis, Km 2 vía Chía - Cajicá Edificio Quantum, local 118",
-        "addressLocality": "Chía",
-        "addressRegion": "Cundinamarca",
-        "postalCode": "250001",
-        "addressCountry": "CO"
-      },
-      "priceRange": "$$",
-      "telephone": "+573123462618",
-      "openingHoursSpecification": [
-            {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-              "opens": "07:00",
-              "closes": "20:00"
-            }
-        ]
+      "image": "https://narbossalon.com/images/pages/estetica/masaje-relajante-piedras-calientes-spa-chia.webp"
     },
     {
       "@context": "https://schema.org",
@@ -277,7 +233,7 @@
                     <p class="mb-4 text-gray-700">
                         ¿Ya sabes cuál de los tres es el tuyo? Escríbenos y te confirmamos disponibilidad para esta semana.
                     </p>
-                    <a href="https://wa.me/573123462618?text=Hola%2C%20vi%20su%20gu%C3%ADa%20de%20spa%20en%20Ch%C3%ADa%20y%20quiero%20reservar%20un%20masaje.%20%C2%BFQu%C3%A9%20disponibilidad%20tienen%20esta%20semana%3F"
+                    <a data-whatsapp="Hola, vi su guía de spa en Chía y quiero reservar un masaje. ¿Qué disponibilidad tienen esta semana?"
                        class="inline-block bg-brand-green text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300 ease-in-out">Reservar mi masaje por WhatsApp 📲</a>
                 </div>
 
@@ -300,14 +256,14 @@
 
                 <div class="bg-brand-green/10 p-6 rounded-lg border-l-4 border-brand-green mb-12">
                     <p class="italic text-gray-700">
-                        "Con más de 11 años de experiencia, nuestros especialistas certificados están listos para brindarte la mejor atención. Tu cuerpo te lo agradecerá."
+                        "Con más de {{anios_experiencia}} años de experiencia, nuestros especialistas certificados están listos para brindarte la mejor atención. Tu cuerpo te lo agradecerá."
                     </p>
                 </div>
               </div>
               
               <div class="text-center mt-12 animate__animated animate__zoomIn">
                 <a
-                  href="https://wa.me/573123462618?text=Hola%2C%20le%C3%AD%20su%20gu%C3%ADa%20de%20spa%20y%20masajes%20en%20Ch%C3%ADa%20y%20quiero%20agendar%20una%20cita.%20%C2%BFMe%20ayudan%20con%20la%20reserva%3F"
+                  data-whatsapp="Hola, leí su guía de spa y masajes en Chía y quiero agendar una cita. ¿Me ayudan con la reserva?"
                   class="inline-block bg-brand-green text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300 ease-in-out"
                   >Agenda tu cita y asesoría personalizada 📲</a
                 >

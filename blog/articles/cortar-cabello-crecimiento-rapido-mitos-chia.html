@@ -1,28 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
   <head>
-    <!-- Clarity tracking code for https://narbossalon.com/ -->
-    <script>
-        (function(c,l,a,r,i){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            var done=false;
-            var load=function(){
-                if(done)return;
-                done=true;
-                var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
-                l.head.appendChild(t);
-            };
-            var idle=function(){
-                if(c.requestIdleCallback){c.requestIdleCallback(load,{timeout:4000});}else{c.setTimeout(load,4000);}
-            };
-            // El idle se espera al evento load: el navegador concede huecos ociosos
-            // entre frames aunque queden recursos críticos en vuelo, y ahí es justo
-            // donde Clarity le robaría ancho de banda a la imagen LCP.
-            if(l.readyState==="complete"){idle();}else{c.addEventListener("load",idle,{once:true});}
-            var events=['pointerdown','keydown','scroll','touchstart'];
-            for(var n=0;n<events.length;n++){c.addEventListener(events[n],load,{once:true,passive:true});}
-        })(window, document, "clarity", "script", "xcdx7c8sub");
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
@@ -63,11 +41,7 @@
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Narbo's Salón Spa",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://narbossalon.com/images/brand/logo_narbos.webp"
-        }
+        "name": "Narbo's Salón Spa"
       },
       "datePublished": "2026-02-10T08:00:00-05:00",
       "dateModified": "2026-02-10T08:00:00-05:00",
@@ -208,13 +182,13 @@
                 <div class="bg-brand-light/10 p-8 rounded-lg my-12 border-l-4 border-brand-green">
                     <h3 class="text-2xl font-serif font-bold mb-4">Conclusión</h3>
                     <p class="text-lg">Cortar el cabello es un acto de amor propio y salud capilar. Ya sea que busques mantener ese <em>bob</em> perfecto o estés en el camino hacia una melena XL, la constancia es la clave para evitar que las puntas abiertas arruinen tu progreso.</p>
-                    <p class="mt-4 font-bold">¿Sientes que tu cabello está estancado o sin vida? <a href="https://wa.me/573123462618" class="text-brand-green underline">Agenda tu diagnóstico capilar hoy mismo</a> en Narbo's Salón Spa en Chía.</p>
+                    <p class="mt-4 font-bold">¿Sientes que tu cabello está estancado o sin vida? <a data-whatsapp="Hola, leí su artículo sobre si cortar el cabello lo hace crecer más rápido y quiero agendar un diagnóstico capilar." class="text-brand-green underline">Agenda tu diagnóstico capilar hoy mismo</a> en Narbo's Salón Spa en Chía.</p>
                 </div>
               </div>
               
               <div class="text-center mt-12 animate__animated animate__zoomIn">
                 <a
-                  href="https://wa.me/573123462618?text=Hola%2C%20le%C3%AD%20su%20art%C3%ADculo%20sobre%20%C2%BFCortar%20el%20cabello%20hace%20que%20crezca%20m%C3%A1s%20r%C3%A1pido%3F%20y%20quiero%20agendar%20una%20cita."
+                  data-whatsapp="Hola, leí su artículo sobre ¿Cortar el cabello hace que crezca más rápido? y quiero agendar una cita."
                   class="inline-block bg-brand-green text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300 ease-in-out"
                   >Agenda tu cita y asesoría personalizada 📲</a
                 >

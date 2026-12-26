@@ -1,6 +1,7 @@
 import { getHomeModalsHTML } from '../components/HomeModals.js';
 import { ServiceCard } from '../components/ServiceCard.js';
 import { servicesData } from '../data/servicesData.js';
+import { siteConfig } from '../config.js';
 
 /**
  * HomeHubController
@@ -122,7 +123,7 @@ export class HomeHubController {
         if (!container || !placeholder) return;
 
         const iframe = document.createElement('iframe');
-        iframe.src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3975.3509389748656!2d-74.039479227166!3d4.880758995095013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4079007a3b0ab7%3A0xb81b9628c4e7ebba!2zUGVsdXF1ZXLDrWEgfCBOYXJib-KAmXMgc2Fsw7NuIHNwYSB8IENoaWE!5e0!3m2!1ses-419!2ses!4v1773042307626!5m2!1ses-419!2ses";
+        iframe.src = siteConfig.contact.mapsEmbed;
         iframe.title = "Ubicación de Narbo's Salón Spa en Google Maps";
         iframe.className = "absolute inset-0 w-full h-full border-0 animate__animated animate__fadeIn";
         iframe.allowFullscreen = "";

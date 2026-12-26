@@ -2,259 +2,101 @@ import fs from 'fs';
 import path from 'path';
 import readline from 'readline';
 import { fileURLToPath } from 'url';
+import { anadirAlListado, crearArticuloHTML } from './plantillaArticulo.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-// --- CONFIGURACIÓN DE RUTAS ---
-const PATHS = {
-    TEMPLATE: path.join(__dirname, '../blog/article.template.html'),
-    ARTICLES_DIR: path.join(__dirname, '../blog/articles'),
-    DB: path.join(__dirname, '../js/data/articles.js')
+const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const RUTAS = {
+    plantilla: path.join(RAIZ, 'blog/article.template.html'),
+    articulos: path.join(RAIZ, 'blog/articles'),
+    imagenes: path.join(RAIZ, 'blog/articles/images'),
+    listado: path.join(RAIZ, 'js/data/articles.js')
 };
 
-const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout
-});
+const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+const lineas = rl[Symbol.asyncIterator]();
+
+/** @param {string} pregunta */
+async function preguntar(pregunta) {
+    process.stdout.write(pregunta);
+    const { value, done } = await lineas.next();
+    if (done) throw new Error('Se cerró la entrada antes de terminar.');
+    return value.trim();
+}
 
 /**
- * Función auxiliar para realizar preguntas en la consola.
+ * Repite la pregunta hasta que la respuesta vale.
+ * @param {string} pregunta
+ * @param {(respuesta: string) => string|null} [fallo] - Qué está mal, o null.
  */
-const ask = (question) => new Promise((resolve) => rl.question(question, resolve));
+async function preguntarHasta(pregunta, fallo = respuesta => respuesta ? null : 'No puede quedar vacío.') {
+    for (;;) {
+        const respuesta = await preguntar(pregunta);
+        const motivo = fallo(respuesta);
+        if (!motivo) return respuesta;
+        console.log(`   ⚠️  ${motivo}`);
+    }
+}
 
-/**
- * Formatea las fechas para el artículo.
- */
-function getFormattedDates(dateInput) {
-    const dateObj = dateInput ? new Date(dateInput) : new Date();
-    // Fecha local, no UTC: `toISOString()` fechaba el día anterior un artículo creado
-    // en España entre las 00:00 y las 02:00.
+/** Fecha local a partir de `AAAA-MM-DD`; vacía, hoy. */
+function fechas(entrada) {
+    // A mediodía: `new Date('2026-12-26')` es medianoche UTC, el día anterior en Colombia.
+    const dia = entrada ? new Date(`${entrada}T12:00:00`) : new Date();
     const pad = n => String(n).padStart(2, '0');
     return {
-        iso: `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}`,
-        display: dateObj.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })
+        iso: `${dia.getFullYear()}-${pad(dia.getMonth() + 1)}-${pad(dia.getDate())}`,
+        fecha: dia.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })
     };
 }
 
-/**
- * Genera el Schema Markup (JSON-LD) para el artículo, incluyendo FAQs si existen.
- */
-function generateSchemaMarkup(data) {
-    const { title, description, imagePath, isoDate, slug, faqs } = data;
-    
-    const blogPostingSchema = {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": title.replace(/"/g, '\\"'),
-      "description": description.replace(/"/g, '\\"'),
-      "image": `https://narbossalon.com/${imagePath}`,
-      "author": {
-        "@type": "Organization",
-        "name": "Narbo's Salón Spa"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Narbo's Salón Spa",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://narbossalon.com/images/brand/logo_narbos.webp"
-        }
-      },
-      // Google avisa si la fecha va sin hora ni zona horaria. Las 8:00 de Bogotá es la
-      // convención del resto de artículos; `isoDate` sigue siendo AAAA-MM-DD para el
-      // orden del blog; el `lastmod` del sitemap sale de `dateModified`.
-      "datePublished": `${isoDate}T08:00:00-05:00`,
-      "dateModified": `${isoDate}T08:00:00-05:00`,
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": `https://narbossalon.com/blog/articles/${slug}`
-      }
-    };
-
-    let schemas = [blogPostingSchema];
-
-    if (faqs && faqs.length > 0) {
-        const faqSchema = {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": faqs.map(faq => ({
-                "@type": "Question",
-                "name": faq.question,
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": faq.answer
-                }
-            }))
-        };
-        schemas.push(faqSchema);
-    }
-
-    return schemas.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n    ');
-}
-
-/**
- * Genera el HTML para la sección de FAQ.
- */
-function generateFAQHTML(faqs) {
-    if (!faqs || faqs.length === 0) return '';
-
-    const faqItems = faqs.map(faq => `
-                <details class="group border-b border-gray-200 pb-4">
-                    <summary class="flex justify-between items-center font-bold text-gray-900 cursor-pointer list-none py-4 px-2 hover:bg-gray-50 transition-colors">
-                        <span>${faq.question}</span>
-                        <span class="transition-transform group-open:rotate-180">
-                            <svg class="w-5 h-5 text-brand-green" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </span>
-                    </summary>
-                    <div class="faq-content overflow-hidden px-4 text-gray-700 leading-relaxed">
-                        <p class="py-4">${faq.answer}</p>
-                    </div>
-                </details>`).join('');
-
-    return `
-              <section id="article-faq" class="mt-16 pt-16 border-t border-gray-100 animate__animated animate__fadeInUp">
-                <h2 class="text-3xl font-serif font-bold text-gray-900 mb-8">Preguntas frecuentes</h2>
-                <div class="space-y-4">
-                    ${faqItems}
-                </div>
-              </section>`;
-}
-
-/**
- * Procesa el template HTML reemplazando placeholders.
- */
-function processTemplate(data) {
-    const { title, slug, description, category, displayDate, imagePath, schemaMarkup, breadcrumbTitle, faqHTML } = data;
-    const template = fs.readFileSync(PATHS.TEMPLATE, 'utf8');
-
-    return template
-        .replace(/{{TITLE}}/g, title)
-        .replace(/{{SLUG}}/g, slug)
-        .replace(/{{DESCRIPTION}}/g, description)
-        .replace(/{{CATEGORY}}/g, category)
-        .replace(/{{DATE}}/g, displayDate)
-        .replace(/{{BREADCRUMB_TITLE}}/g, breadcrumbTitle)
-        .replace(/{{IMAGE_PATH}}/g, `/blog/articles/${imagePath}`)
-        .replace(/{{IMAGE_ALT}}/g, title)
-        .replace(/{{FAQ_SECTION}}/g, faqHTML)
-        .replace('<!-- Robots: This will be replaced by JSON-LD Schema in production articles -->', schemaMarkup);
-}
-
-/**
- * Actualiza la base de datos de artículos (js/data/articles.js).
- */
-function updateArticlesDatabase(data) {
-    const { slug, displayDate, isoDate, category, title, description, imagePath, filename } = data;
-    const dbContent = fs.readFileSync(PATHS.DB, 'utf8');
-
-    const newEntry = `    {
-        id: '${slug}',
-        date: '${displayDate}',
-        isoDate: '${isoDate}',
-        category: '${category}',
-        title: '${title.replace(/'/g, "\\'")}',
-        description: '${description.replace(/'/g, "\\'")}',
-        image: '${imagePath}',
-        alt: '${title.replace(/'/g, "\\'")}',
-        link: '/blog/articles/${slug}'
-    },`;
-
-    const updatedDb = dbContent.replace('const articles = [', `const articles = [\n${newEntry}`);
-    fs.writeFileSync(PATHS.DB, updatedDb);
-    console.log(`✅ Base de datos actualizada: js/data/articles.js`);
-}
-
-/**
- * Función principal para orquestar la creación del artículo.
- */
-/**
- * Recopila los datos del artículo mediante prompts en la consola.
- */
-async function collectArticleData() {
-    console.log('\n✨ GENERADOR DE ARTÍCULOS - NARBO\'S SALON ✨\n');
-
-    const title = await ask('📝 Título del Artículo: ');
-    const slug = await ask('🔗 Slug (URL amigable): ');
-    const description = await ask('📄 Meta Descripción (SEO): ');
-    const breadcrumbTitle = await ask('🍞 Título corto para Breadcrumbs (opcional): ');
-    const category = await ask('📂 Categoría: ');
-    const dateInput = await ask('📅 Fecha (YYYY-MM-DD) [Hoy]: ');
-    
-    const faqs = await collectFAQs();
-
-    return { title, slug, description, breadcrumbTitle, category, dateInput, faqs };
-}
-
-/**
- * Recopila las preguntas frecuentes una por una.
- */
-async function collectFAQs() {
-    console.log('\n❓ SECCIÓN DE PREGUNTAS FRECUENTES (FAQ)');
+async function pedirFaqs() {
     const faqs = [];
-    let addFaq = await ask('¿Deseas añadir FAQs? (s/n): ');
-    while (addFaq.toLowerCase() === 's') {
-        const question = await ask('   Pregunta: ');
-        const answer = await ask('   Respuesta: ');
-        faqs.push({ question, answer });
-        addFaq = await ask('   ¿Añadir otra? (s/n): ');
+    console.log('\n❓ Preguntas frecuentes (deja la pregunta vacía para terminar)');
+    for (;;) {
+        const pregunta = await preguntar('   Pregunta: ');
+        if (!pregunta) return faqs;
+        faqs.push({ pregunta, respuesta: await preguntarHasta('   Respuesta: ') });
     }
-    return faqs;
 }
 
-/**
- * Crea los archivos físicos y actualiza la BD.
- */
-function createArticleFiles(data) {
-    const { title, slug, description, breadcrumbTitle, category, iso, display, faqs } = data;
-    
-    const imagePath = 'images/image_blog_1.webp'; // Relativa a blog/articles/
-    const filename = `${slug}.html`;
-    const filePath = path.join(PATHS.ARTICLES_DIR, filename);
+/** @returns {Promise<import('./plantillaArticulo.js').ArticuloNuevo>} */
+async function pedirDatos() {
+    console.log("\n✨ ARTÍCULO NUEVO — NARBO'S SALÓN SPA ✨\n");
 
-    if (fs.existsSync(filePath)) {
-        throw new Error(`El archivo ${filename} ya existe.`);
-    }
-
-    const absoluteImagePath = `blog/articles/${imagePath}`;
-    const schemaMarkup = generateSchemaMarkup({ 
-        title, description, imagePath: absoluteImagePath, 
-        isoDate: iso, slug, faqs 
+    const titulo = await preguntarHasta('📝 Título: ');
+    const slug = await preguntarHasta('🔗 Slug (p. ej. cuidado-cabello-chia): ', s => {
+        if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s)) return 'Solo minúsculas sin tilde, cifras y guiones.';
+        return fs.existsSync(path.join(RUTAS.articulos, `${s}.html`)) ? 'Ya hay un artículo con ese slug.' : null;
     });
-    const faqHTML = generateFAQHTML(faqs);
-    
-    const htmlContent = processTemplate({
-        title, slug, description, category, 
-        displayDate: display, imagePath, schemaMarkup,
-        breadcrumbTitle: breadcrumbTitle || title,
-        faqHTML
+    const descripcion = await preguntarHasta('📄 Meta descripción: ');
+    const tituloCorto = await preguntar('🍞 Título corto para la miga de pan (vacío = el título): ') || titulo;
+    const categoria = await preguntarHasta('📂 Categoría: ');
+    const imagen = await preguntarHasta('🖼️  Imagen, en blog/articles/images/ (p. ej. foto.webp): ', archivo => {
+        const ruta = path.join(RUTAS.imagenes, archivo);
+        const vale = archivo && path.dirname(ruta) === RUTAS.imagenes && fs.existsSync(ruta);
+        return vale ? null : 'No encuentro ese archivo en blog/articles/images/.';
     });
+    const alt = await preguntarHasta('👁️  Texto alternativo de la imagen: ');
+    const dia = await preguntarHasta('📅 Fecha AAAA-MM-DD (vacío = hoy): ', f =>
+        !f || (/^\d{4}-\d{2}-\d{2}$/.test(f) && fechas(f).iso === f) ? null : 'No es una fecha válida.');
 
-    fs.writeFileSync(filePath, htmlContent);
-    console.log(`\n✅ Archivo creado: blog/articles/${filename}`);
-
-    updateArticlesDatabase({
-        slug, displayDate: display, isoDate: iso, 
-        category, title, description, imagePath, filename
-    });
+    return { titulo, slug, descripcion, tituloCorto, categoria, imagen, alt, ...fechas(dia), faqs: await pedirFaqs() };
 }
 
-/**
- * Función principal para orquestar la creación del artículo.
- */
 async function main() {
     try {
-        const rawData = await collectArticleData();
-        const { iso, display } = getFormattedDates(rawData.dateInput);
-        
-        createArticleFiles({ ...rawData, iso, display });
+        const articulo = await pedirDatos();
+        // Los dos textos se componen antes de escribir: si algo falla, no queda nada a medias.
+        const html = crearArticuloHTML(fs.readFileSync(RUTAS.plantilla, 'utf8'), articulo);
+        const listado = anadirAlListado(fs.readFileSync(RUTAS.listado, 'utf8'), articulo);
 
-        console.log(`\n🎉 ¡Artículo listo! Edita el contenido en: blog/articles/${rawData.slug}.html`);
+        fs.writeFileSync(path.join(RUTAS.articulos, `${articulo.slug}.html`), html);
+        fs.writeFileSync(RUTAS.listado, listado);
 
+        console.log(`\n✅ Creado blog/articles/${articulo.slug}.html y añadido a js/data/articles.js`);
+        console.log('   Escribe el contenido donde pone {{…}}: mientras quede alguno, el build no lo publica.');
     } catch (error) {
-        console.error(`\n❌ Error: ${error.message}`);
+        console.error(`\n❌ ${error.message}`);
+        process.exitCode = 1;
     } finally {
         rl.close();
     }

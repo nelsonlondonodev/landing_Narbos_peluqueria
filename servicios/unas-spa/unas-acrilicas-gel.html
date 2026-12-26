@@ -8,28 +8,6 @@
     <!-- SEO MASTER START -->
     <title>Uñas en Chía: Manicure, Pedicure y Diseños | Narbo's Salon</title>
 
-    <!-- Clarity tracking code for https://narbossalon.com/ -->
-    <script>
-        (function(c,l,a,r,i){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            var done=false;
-            var load=function(){
-                if(done)return;
-                done=true;
-                var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
-                l.head.appendChild(t);
-            };
-            var idle=function(){
-                if(c.requestIdleCallback){c.requestIdleCallback(load,{timeout:4000});}else{c.setTimeout(load,4000);}
-            };
-            // El idle se espera al evento load: el navegador concede huecos ociosos
-            // entre frames aunque queden recursos críticos en vuelo, y ahí es justo
-            // donde Clarity le robaría ancho de banda a la imagen LCP.
-            if(l.readyState==="complete"){idle();}else{c.addEventListener("load",idle,{once:true});}
-            var events=['pointerdown','keydown','scroll','touchstart'];
-            for(var n=0;n<events.length;n++){c.addEventListener(events[n],load,{once:true,passive:true});}
-        })(window, document, "clarity", "script", "xcdx7c8sub");
-    </script>
     <meta name="google-site-verification" content="z7iMcq4xUxxKeXpDsVU32HJ_a0jXCwyOFmZi-7vvCKs" />
     <meta id="meta-description" name="description" content="¿Buscas uñas en Chía? Expertos en manicure, pedicure, uñas polygel, acrílicas y diseños de uñas (cortas, decoradas, animal print). ¡Reserva aquí!" />
     <link rel="canonical" href="https://narbossalon.com/servicios/unas-spa/unas-acrilicas-gel" />
@@ -64,36 +42,6 @@
         "https://narbossalon.com/images/pages/unas/unas-acrilicas-tendencia-2026-chia.webp"
       ],
       "@id": "https://narbossalon.com/servicios/unas-spa/unas-acrilicas-gel#organization",
-      "url": "https://narbossalon.com/servicios/unas-spa/unas-acrilicas-gel",
-      "telephone": "+573123462618",
-      "priceRange": "$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Bajos del hotel Ibis, Km 2 vía Chía - Cajicá Edificio Quantum, local 118",
-        "addressLocality": "Chía",
-        "addressRegion": "Cundinamarca",
-        "postalCode": "250001",
-        "addressCountry": "CO"
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "08:00",
-          "closes": "19:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": "Saturday",
-          "opens": "08:00",
-          "closes": "17:00"
-        }
-      ],
-      "sameAs": [
-        "https://www.instagram.com/narbossalon/",
-        "https://www.facebook.com/narbossalon",
-        "https://www.tiktok.com/@narbossalon"
-      ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Sistemas de Uñas Artificiales",
@@ -230,8 +178,7 @@
 
     <!-- LCP Optimization: Preload Hero Image -->
     <link rel="preload" as="image" href="../../images/pages/unas/unas-decoradas-personalizadas-narbos-salon-spa-chia-cundinamarca.webp" fetchpriority="high" type="image/webp">
-    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="../../vendor/glightbox/glightbox-3.3.1.min.css" media="print" onload="this.media='all'">
 <style>
         /* Optimización de CLS */
         #navbar-root { min-height: 80px; }
@@ -416,7 +363,7 @@
     <!-- Scripts -->
 
     <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js" defer></script>
+    <script src="../../vendor/glightbox/glightbox-3.3.1.min.js" defer></script>
     <script type="module" src="../../js/main.js?v=2.8.20"></script>
     <script type="module" src="../../js/nails-page.js?v=2.8.20"></script>
   </body>

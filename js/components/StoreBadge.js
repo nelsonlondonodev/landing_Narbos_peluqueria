@@ -110,7 +110,7 @@ export class StoreBadge {
 
             return `
                 <li class="flex justify-between items-center gap-3">
-                    <span class="opacity-80 capitalize">${row.label}:${row.special ? SPECIAL_BADGE_HTML : ''}</span>
+                    <span class="opacity-80 first-letter:uppercase">${row.label}:${row.special ? SPECIAL_BADGE_HTML : ''}</span>
                     <span class="font-bold text-right whitespace-nowrap ${colorClass}">${row.time}</span>
                 </li>
             `;

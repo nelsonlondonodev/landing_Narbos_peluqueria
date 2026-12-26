@@ -1,48 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- Clarity tracking code for https://narbossalon.com/ -->
-    <script>
-        (function(c,l,a,r,i){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            var done=false;
-            var load=function(){
-                if(done)return;
-                done=true;
-                var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
-                l.head.appendChild(t);
-            };
-            var idle=function(){
-                if(c.requestIdleCallback){c.requestIdleCallback(load,{timeout:4000});}else{c.setTimeout(load,4000);}
-            };
-            // El idle se espera al evento load: el navegador concede huecos ociosos
-            // entre frames aunque queden recursos críticos en vuelo, y ahí es justo
-            // donde Clarity le robaría ancho de banda a la imagen LCP.
-            if(l.readyState==="complete"){idle();}else{c.addEventListener("load",idle,{once:true});}
-            var events=['pointerdown','keydown','scroll','touchstart'];
-            for(var n=0;n<events.length;n++){c.addEventListener(events[n],load,{once:true,passive:true});}
-        })(window, document, "clarity", "script", "xcdx7c8sub");
-    </script>
     <meta name="google-site-verification" content="z7iMcq4xUxxKeXpDsVU32HJ_a0jXCwyOFmZi-7vvCKs" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Sobre Nosotros | Peluquería, Salón y Spa en Chía - Narbo's</title>
-    <meta name="description" content="Conoce la historia de Narbo's, tu peluquería y spa en Chía con más de 11 años de experiencia. ¡Ven y vive una experiencia de belleza única!" />
+    <meta name="description" content="Conoce la historia de Narbo's, tu peluquería y spa en Chía con más de {{anios_experiencia}} años de experiencia. ¡Ven y vive una experiencia de belleza única!" />
     <link rel="canonical" href="https://narbossalon.com/nosotros" />
     
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://narbossalon.com/nosotros" />
     <meta property="og:title" content="Sobre Nosotros | Peluquería, Salón y Spa en Chía - Narbo's" />
-    <meta property="og:description" content="Conoce la historia de Narbo's, tu peluquería y spa en Chía con más de 11 años de experiencia. ¡Ven y vive una experiencia de belleza única!" />
+    <meta property="og:description" content="Conoce la historia de Narbo's, tu peluquería y spa en Chía con más de {{anios_experiencia}} años de experiencia. ¡Ven y vive una experiencia de belleza única!" />
     <meta property="og:image" content="https://narbossalon.com/images/nosotros/narbos-team-hero.webp" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://narbossalon.com/nosotros" />
     <meta property="twitter:title" content="Sobre Nosotros | Peluquería, Salón y Spa en Chía - Narbo's" />
-    <meta property="twitter:description" content="Conoce la historia de Narbo's, tu peluquería y spa en Chía con más de 11 años de experiencia. ¡Ven y vive una experiencia de belleza única!" />
+    <meta property="twitter:description" content="Conoce la historia de Narbo's, tu peluquería y spa en Chía con más de {{anios_experiencia}} años de experiencia. ¡Ven y vive una experiencia de belleza única!" />
     <meta property="twitter:image" content="https://narbossalon.com/images/nosotros/narbos-team-hero.webp" />
 
     <!-- Fuentes autohospedadas: sin preload no se descubren hasta parsear el CSS. -->
@@ -67,46 +45,17 @@
           "@id": "https://narbossalon.com/nosotros#webpage",
           "url": "https://narbossalon.com/nosotros",
           "name": "Sobre Nosotros | Peluquería, Salón y Spa en Chía - Narbo's",
-          "description": "Conoce la historia de Narbo's, tu peluquería y spa en Chía con más de 11 años de experiencia. ¡Ven y vive una experiencia de belleza única!",
+          "description": "Conoce la historia de Narbo's, tu peluquería y spa en Chía con más de {{anios_experiencia}} años de experiencia. ¡Ven y vive una experiencia de belleza única!",
           "breadcrumb": { "@id": "https://narbossalon.com/nosotros#breadcrumb" },
           "mainEntity": {
             "@type": "BeautySalon",
             "name": "Narbo's Salón Spa",
             "@id": "https://narbossalon.com/#organization",
-            "url": "https://narbossalon.com/",
-            "telephone": "+573123462618",
             "image": [
               "https://narbossalon.com/images/nosotros/narbos-team-hero.webp",
               "https://narbossalon.com/images/nosotros/peluqueria-chia-recepcion.webp",
               "https://narbossalon.com/images/nosotros/salon-de-belleza-chia-zona-espera-narbos.webp",
               "https://narbossalon.com/images/pages/estetica/cabinas-spa-estetica-narbos.webp"
-            ],
-            "priceRange": "$$",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "Bajos del hotel Ibis, Km 2 vía Chía - Cajicá Edificio Quantum, local 118",
-              "addressLocality": "Chía",
-              "addressRegion": "Cundinamarca",
-              "postalCode": "250001",
-              "addressCountry": "CO"
-            },
-            "openingHoursSpecification": [
-              {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-                "opens": "07:00",
-                "closes": "20:00"
-              },
-              {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": "PublicHolidays",
-                "opens": "09:00",
-                "closes": "18:00"
-              }
-            ],
-            "sameAs": [
-              "https://www.instagram.com/narbossalon/",
-              "https://www.facebook.com/narbossalonspa"
             ],
             "areaServed": ["Chía", "Cajicá", "Zipaquirá"],
             "aggregateRating": {

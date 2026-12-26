@@ -1,28 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- Clarity tracking code for https://narbossalon.com/ -->
-    <script>
-        (function(c,l,a,r,i){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            var done=false;
-            var load=function(){
-                if(done)return;
-                done=true;
-                var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
-                l.head.appendChild(t);
-            };
-            var idle=function(){
-                if(c.requestIdleCallback){c.requestIdleCallback(load,{timeout:4000});}else{c.setTimeout(load,4000);}
-            };
-            // El idle se espera al evento load: el navegador concede huecos ociosos
-            // entre frames aunque queden recursos críticos en vuelo, y ahí es justo
-            // donde Clarity le robaría ancho de banda a la imagen LCP.
-            if(l.readyState==="complete"){idle();}else{c.addEventListener("load",idle,{once:true});}
-            var events=['pointerdown','keydown','scroll','touchstart'];
-            for(var n=0;n<events.length;n++){c.addEventListener(events[n],load,{once:true,passive:true});}
-        })(window, document, "clarity", "script", "xcdx7c8sub");
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- La precarga de la foto del hero la inyecta el SSG desde `pagesData.home.hero`. -->
@@ -35,14 +13,14 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://narbossalon.com/">
     <meta property="og:title" content="Peluquería y Spa en Chía | Narbo's Salon Spa">
-    <meta property="og:description" content="¿Buscas la mejor peluquería en Chía? Expertos en cortes, color, spa y bienestar con más de 11 años de experiencia. ¡Reserva tu cita hoy!">
+    <meta property="og:description" content="¿Buscas la mejor peluquería en Chía? Expertos en cortes, color, spa y bienestar con más de {{anios_experiencia}} años de experiencia. ¡Reserva tu cita hoy!">
     <meta property="og:image" content="https://narbossalon.com/images/pages/home/mujer-maquillaje-spa-salon-belleza-chia.webp">
 
     <!-- SEO Social: Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://narbossalon.com/">
     <meta property="twitter:title" content="Peluquería y Spa en Chía | Narbo's Salon Spa">
-    <meta property="twitter:description" content="¿Buscas la mejor peluquería en Chía? Expertos en cortes, color, spa y bienestar con más de 11 años de experiencia. ¡Reserva tu cita hoy!">
+    <meta property="twitter:description" content="¿Buscas la mejor peluquería en Chía? Expertos en cortes, color, spa y bienestar con más de {{anios_experiencia}} años de experiencia. ¡Reserva tu cita hoy!">
     <meta property="twitter:image" content="https://narbossalon.com/images/pages/home/mujer-maquillaje-spa-salon-belleza-chia.webp">
 
     <!-- Fuentes autohospedadas: sin preload no se descubren hasta parsear el CSS. -->
@@ -68,36 +46,7 @@
         "https://narbossalon.com/images/nosotros/salon-de-belleza-chia-zona-espera-narbos.webp"
       ],
       "@id": "https://narbossalon.com/#organization",
-      "url": "https://narbossalon.com/",
-      "telephone": "+573123462618",
-      "priceRange": "$",
-      "hasMap": "https://maps.app.goo.gl/h3sVPXeiKamdy9KH9",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Bajos del hotel Ibis, Km 2 vía Chía - Cajicá Edificio Quantum, local 118",
-        "addressLocality": "Chía",
-        "addressRegion": "Cundinamarca",
-        "postalCode": "250001",
-        "addressCountry": "CO"
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          "opens": "07:00",
-          "closes": "20:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": "PublicHolidays",
-          "opens": "09:00",
-          "closes": "18:00"
-        }
-      ],
-      "sameAs": [
-        "https://www.instagram.com/narbossalon/",
-        "https://www.facebook.com/narbossalonspa"
-      ],
+      "hasMap": "{{maps_enlace}}",
       "areaServed": [
         {
           "@type": "AdministrativeArea",
@@ -448,7 +397,7 @@
                     <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4 text-brand-gray-dark" data-animation="fadeInUp">Lo que dicen nuestros clientes</h2>
                     <p class="text-lg text-brand-gray-dark/70 mb-12 max-w-xl mx-auto" data-animation="fadeInUp" data-animation-delay="0.2s">Calificación de 5 estrellas de nuestra ficha oficial en Google Business Profile.</p>
                     
-                    <a href="https://maps.app.goo.gl/h3sVPXeiKamdy9KH9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 mb-12 hover:scale-105 active:scale-95 transition-transform duration-300" title="Ver opiniones en Google Maps">
+                    <a href="{{maps_enlace}}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 mb-12 hover:scale-105 active:scale-95 transition-transform duration-300" title="Ver opiniones en Google Maps">
                         <div class="flex gap-0.5 text-yellow-400">
                             <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><use href="#star-icon"/></svg>
                             <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><use href="#star-icon"/></svg>
@@ -625,7 +574,7 @@
                             </div>
 
                             <!-- Botón CTA Maps -->
-                            <a href="https://maps.app.goo.gl/h3sVPXeiKamdy9KH9" target="_blank" class="inline-flex items-center justify-center bg-brand-green text-white font-bold py-3 px-8 rounded-full shadow-md hover:bg-brand-gray-dark hover:shadow-lg hover:-translate-y-1 transition-all duration-300 mb-8 group">
+                            <a href="{{maps_enlace}}" target="_blank" class="inline-flex items-center justify-center bg-brand-green text-white font-bold py-3 px-8 rounded-full shadow-md hover:bg-brand-gray-dark hover:shadow-lg hover:-translate-y-1 transition-all duration-300 mb-8 group">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2 group-hover:animate-bounce" viewBox="0 0 24 24" fill="currentColor">
                                    <path d="M12 2C7.589 2 4 5.589 4 10c0 4.411 8 12 8 12s8-7.589 8-12c0-4.411-3.589-8-8-8zm0 11.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/>
                                 </svg>

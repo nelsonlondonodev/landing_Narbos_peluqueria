@@ -17,6 +17,7 @@ import { CookieConsentService } from './services/CookieConsentService.js';
 import { HoursController } from './controllers/HoursController.js';
 import { SearchController } from './controllers/SearchController.js';
 import { trackClarityEvent } from './utils/clarity.js';
+import { enlazarWhatsApp } from './utils/enlacesWhatsApp.js';
 import { migasDePagina } from './utils/migas.js';
 
 class App {
@@ -51,6 +52,7 @@ class App {
     }
 
     init() {
+        enlazarWhatsApp(document);
         this.mountLayout();
         this.mountHero();
         if (this.isHomePage) {
@@ -287,13 +289,13 @@ class App {
     }
 
     initConsentAndAnalytics() {
-        const gaId = siteConfig.contact.googleAnalyticsId;
-        if (!gaId) return;
+        const { googleAnalyticsId, clarityId } = siteConfig.contact;
+        if (!googleAnalyticsId) return;
 
-        this.analyticsService = new AnalyticsService(gaId);
+        this.analyticsService = new AnalyticsService(googleAnalyticsId, clarityId);
         this.cookieService = new CookieConsentService(this.analyticsService, this.appRoot);
 
-        // El servicio de cookies determinará si GA puede cargar de inmediato o si requiere banner
+        // El servicio de cookies determinará si GA y Clarity pueden cargar de inmediato o si requiere banner
         this.cookieService.init();
     }
 }

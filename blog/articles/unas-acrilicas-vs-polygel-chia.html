@@ -1,28 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
   <head>
-    <!-- Clarity tracking code for https://narbossalon.com/ -->
-    <script>
-        (function(c,l,a,r,i){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            var done=false;
-            var load=function(){
-                if(done)return;
-                done=true;
-                var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
-                l.head.appendChild(t);
-            };
-            var idle=function(){
-                if(c.requestIdleCallback){c.requestIdleCallback(load,{timeout:4000});}else{c.setTimeout(load,4000);}
-            };
-            // El idle se espera al evento load: el navegador concede huecos ociosos
-            // entre frames aunque queden recursos críticos en vuelo, y ahí es justo
-            // donde Clarity le robaría ancho de banda a la imagen LCP.
-            if(l.readyState==="complete"){idle();}else{c.addEventListener("load",idle,{once:true});}
-            var events=['pointerdown','keydown','scroll','touchstart'];
-            for(var n=0;n<events.length;n++){c.addEventListener(events[n],load,{once:true,passive:true});}
-        })(window, document, "clarity", "script", "xcdx7c8sub");
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
@@ -81,11 +59,7 @@
           },
           "publisher": {
             "@type": "Organization",
-            "name": "Narbo's Salón Spa",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://narbossalon.com/images/brand/logo_narbos.webp"
-            }
+            "name": "Narbo's Salón Spa"
           },
           "datePublished": "2026-04-20T08:00:00-05:00",
           "dateModified": "2026-04-20T08:00:00-05:00"
@@ -288,7 +262,7 @@
               <!-- CTA de agendamiento -->
               <div class="text-center mt-12 animate__animated animate__zoomIn">
                 <a
-                  href="https://wa.me/573123462618?text=Hola%2C%20le%C3%AD%20su%20art%C3%ADculo%20sobre%20U%C3%B1as%20Acr%C3%ADlicas%20vs%20Polygel%20y%20quiero%20agendar%20mi%20cita%20de%20u%C3%B1as."
+                  data-whatsapp="Hola, leí su artículo sobre Uñas Acrílicas vs Polygel y quiero agendar mi cita de uñas."
                   class="inline-block bg-brand-green text-white font-bold py-4 px-10 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300 ease-in-out"
                   >Agenda tu cita de uñas impecables hoy 📲</a>
               </div>

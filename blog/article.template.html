@@ -1,28 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
   <head>
-    <!-- Clarity tracking code for https://narbossalon.com/ -->
-    <script>
-        (function(c,l,a,r,i){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            var done=false;
-            var load=function(){
-                if(done)return;
-                done=true;
-                var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
-                l.head.appendChild(t);
-            };
-            var idle=function(){
-                if(c.requestIdleCallback){c.requestIdleCallback(load,{timeout:4000});}else{c.setTimeout(load,4000);}
-            };
-            // El idle se espera al evento load: el navegador concede huecos ociosos
-            // entre frames aunque queden recursos críticos en vuelo, y ahí es justo
-            // donde Clarity le robaría ancho de banda a la imagen LCP.
-            if(l.readyState==="complete"){idle();}else{c.addEventListener("load",idle,{once:true});}
-            var events=['pointerdown','keydown','scroll','touchstart'];
-            for(var n=0;n<events.length;n++){c.addEventListener(events[n],load,{once:true,passive:true});}
-        })(window, document, "clarity", "script", "xcdx7c8sub");
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
@@ -116,7 +94,7 @@
                 <h3 class="text-2xl font-serif font-bold text-gray-900 mb-4">Tabla de contenidos</h3>
                 <ol class="list-decimal list-inside space-y-2 text-lg text-brand-green">
                    <!-- Items dinámicos -->
-                   <li><a href="#seccion-1" class="hover:underline">Título de sección 1</a></li>
+                   <li><a href="#seccion-1" class="hover:underline">{{titulo_seccion_1}}</a></li>
                 </ol>
               </div>
 
@@ -155,22 +133,24 @@
                 <h2 class="text-3xl font-serif font-bold text-gray-900 mb-8 text-center">Nuestra ubicación en la sabana</h2>
                 <div class="rounded-xl overflow-hidden shadow-lg aspect-video">
                   <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3975.3509389748656!2d-74.039479227166!3d4.880758995095013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4079007a3b0ab7%3A0xb81b9628c4e7ebba!2zUGVsdXF1ZXLDrWEgfCBOYXJib-KAmXMgc2Fsw7NuIHNwYSB8IENoaWE!5e0!3m2!1ses-419!2ses!4v1773042307626!5m2!1ses-419!2ses" 
+                    src="{{maps_mapa}}" 
                     width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
                   </iframe>
                 </div>
+              </section>
+
               <!-- Fuentes Técnicas -->
               <section id="fuentes" class="mt-20 pt-12 border-t border-gray-100 text-sm text-gray-500 italic">
                 <h4 class="font-bold uppercase tracking-wider mb-4 text-gray-400">Fuentes Técnicas:</h4>
                 <ul class="space-y-2">
-                  <li>• <strong>Fuente 1:</strong> <a href="#" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green hover:underline">Nombre del estudio o artículo</a>.</li>
+                  <li>• <strong>Fuente 1:</strong> <a href="{{fuente_1_url}}" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green hover:underline">{{fuente_1}}</a>.</li>
                 </ul>
               </section>
               
               <!-- CTA final -->
               <div class="text-center mt-12 animate__animated animate__zoomIn">
                 <a
-                  href="https://wa.me/573123462618?text=Hola%2C%20le%C3%AD%20el%20art%C3%ADculo%20sobre%20{{titulo_articulo}}%20y%20quiero%20más%20información."
+                  data-whatsapp="Hola, leí el artículo sobre {{titulo_articulo}} y quiero más información."
                   class="inline-block bg-brand-green text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300 ease-in-out"
                   rel="noopener noreferrer"
                 >Agenda tu asesoría personalizada 📲</a>
