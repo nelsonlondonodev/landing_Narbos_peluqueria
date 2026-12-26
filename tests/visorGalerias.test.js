@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 
@@ -37,11 +37,13 @@ for (const ruta of archivos(RAIZ, '.html')) {
         assert.ok(visor < primerModulo, 'GLightbox tiene que ir antes de los módulos de la página');
     });
 
-    // Tres páginas de estética lo cargaban del repo de GitHub, sin versión y bloqueando.
-    test(`${relative(RAIZ, ruta)}: GLightbox fijado a la 3.3.1`, () => {
+    // Tres páginas de estética lo cargaban del repo de GitHub, sin versión y bloqueando, y
+    // todas de un CDN hasta el 2026-12-26.
+    test(`${relative(RAIZ, ruta)}: GLightbox 3.3.1, servido desde vendor/`, () => {
         const urls = [...document.querySelectorAll('link[href*="glightbox"], script[src*="glightbox"]')]
-            .map(e => e.href || e.src);
-        assert.deepEqual(urls.filter(url => !url.includes('glightbox@3.3.1')), []);
+            .map(e => e.getAttribute('href') ?? e.getAttribute('src'));
+        assert.deepEqual(urls.filter(url => !url.includes('vendor/glightbox/glightbox-3.3.1.min.')), []);
+        assert.deepEqual(urls.filter(url => !existsSync(join(dirname(ruta), url))), []);
     });
 }
 

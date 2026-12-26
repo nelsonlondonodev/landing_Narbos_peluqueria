@@ -1160,7 +1160,14 @@ function checkVendoredConsent() {
 }
 
 /**
- * Aborta si un HTML vuelve a pedir animate.css a cdnjs. Las cinco animaciones que
+ * Aborta si un HTML vuelve a pedir código a un CDN, o si pide un fichero de `vendor/`
+ * que no está en dist.
+ *
+ * GLightbox venía de jsdelivr en las páginas con galería: un origen ajeno que recibía la
+ * IP de cada visitante y podía ejecutar lo que quisiera en la web. Vive en `vendor/`, y
+ * si faltara, cada foto se abriría suelta en la pestaña sin que nada avisara.
+ *
+ * Lo mismo con animate.css, que venía de cdnjs. Las cinco animaciones que
  * el sitio usa viven ahora en `css/input.css` y viajan dentro de styles.css: una
  * etiqueta nueva reintroduciría un origen externo entero —DNS, TCP y TLS— para
  * servir un CSS que ya está descargado. Se comprueba sobre dist, y no sobre las
@@ -1170,7 +1177,12 @@ function checkExternalCdn() {
     const issues = [];
 
     forEachDistPage((relPath, html) => {
-        if (html.includes('cdnjs.cloudflare.com')) issues.push(relPath);
+        const cdn = html.match(/cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com/);
+        if (cdn) issues.push(`${relPath} — pide algo a ${cdn[0]}`);
+
+        for (const [, ruta] of html.matchAll(/(?:src|href)="[^"]*?(vendor\/[^"?#]+)/g)) {
+            if (!fs.existsSync(path.join(DIST_DIR, ruta))) issues.push(`${relPath} — ${ruta} no está en dist`);
+        }
     });
 
     return issues;
@@ -1935,9 +1947,9 @@ async function runSSG() {
             motivo: 'la meta description o la FAQ siguen anunciando una tarifa vieja, y es lo primero que se lee en Google antes de reservar.'
         },
         {
-            titulo: 'Páginas que vuelven a cargar animate.css desde cdnjs',
+            titulo: 'Páginas que piden código a un CDN o un fichero de vendor/ que falta',
             issues: checkExternalCdn(),
-            motivo: 'las animaciones ya viajan dentro de styles.css, y la etiqueta reintroduce un origen externo para servir lo ya descargado.'
+            motivo: 'las librerías viven en vendor/ y las animaciones en styles.css: un CDN puede ejecutar código ajeno en la web, y sin el visor las fotos se abren sueltas.'
         }
     ]);
 
