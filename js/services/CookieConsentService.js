@@ -262,13 +262,14 @@ class CookieConsentService {
     }
 
     /**
-     * Aplica el diseño Premium Glassmorphism con colores de marca.
+     * Aplica los colores de marca. El fondo es liso: translúcido, el texto de la página se
+     * mezclaba con el del panel de preferencias y no se leía.
      */
     _applyCustomStyles() {
         const style = document.createElement('style');
         style.innerHTML = `
             #cc-main {
-                --cc-bg: rgba(255, 255, 255, 0.65);
+                --cc-bg: #ffffff;
                 --cc-primary-color: #364041;
                 --cc-secondary-color: #6B755A;
                 --cc-btn-primary-bg: #6B755A;
@@ -282,15 +283,15 @@ class CookieConsentService {
                 --cc-modal-border-radius: 2rem;
                 --cc-btn-border-radius: 50px;
             }
-            .cc__logo-img { height: 40px; width: auto; margin-bottom: 1rem; display: block; }
+            /* El logo es blanco, hecho para el verde de la navbar: aquí se oscurece. */
+            .cc__logo-img { height: 40px; width: auto; margin-bottom: 1rem; display: block; filter: brightness(0) opacity(0.8); }
             .cc__text { margin-bottom: 1.5rem; font-size: 0.9rem; line-height: 1.5; }
             .cc__subtext { margin-top: 1.5rem; font-size: 0.8rem; }
             .cc__link { color: #6B755A !important; font-weight: bold; text-decoration: underline; transition: opacity 0.2s; }
             .cc__link:hover { opacity: 0.8; }
 
             #cc-main .cm {
-                backdrop-filter: blur(25px) saturate(180%); -webkit-backdrop-filter: blur(25px) saturate(180%);
-                border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: 0 20px 50px rgba(0,0,0,0.1); max-width: 320px !important;
+                box-shadow: 0 20px 50px rgba(0,0,0,0.2); max-width: 320px !important;
             }
             #cc-main .cm__title { font-family: 'Playfair Display', serif !important; font-size: 1.4rem !important; color: #364041 !important; line-height: 1.2; }
             #cc-main .cm__btn { font-weight: 700 !important; letter-spacing: 0.5px !important; }
