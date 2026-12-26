@@ -126,6 +126,20 @@ const BUSINESS_LOCATION = Object.freeze({
     lng: -74.0369066
 });
 
+/** Año en que abrió el salón (confirmado por Nelson el 2026-12-26). */
+const ANIO_APERTURA = 2013;
+
+/**
+ * Años cumplidos que son ciertos cualquier día del año, para escribir «más de X años». Se
+ * resta uno porque no se sabe el mes de apertura.
+ * @param {Date} [fecha]
+ * @returns {number}
+ */
+export function aniosDeExperiencia(fecha = new Date()) {
+    const anio = new Intl.DateTimeFormat('en', { timeZone: 'America/Bogota', year: 'numeric' }).format(fecha);
+    return Number(anio) - ANIO_APERTURA - 1;
+}
+
 /** Número del salón, con prefijo de país y sin «+». Es el único sitio donde se escribe. */
 const NUMERO = '573123462618';
 

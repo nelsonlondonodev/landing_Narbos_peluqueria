@@ -30,6 +30,7 @@ import { masterPrices } from '../js/data/masterPrices.js';
 import { ArticleCard } from '../js/components/ArticleCard.js';
 import { reviewCardHTML } from '../js/components/ReviewsMarquee.js';
 import { revisarHorarios } from './horarioTexto.js';
+import { aniosEquivocados, resolverAnios } from './aniosExperiencia.js';
 import { enlazarWhatsApp } from '../js/utils/enlacesWhatsApp.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -919,9 +920,11 @@ async function processPage(pageConfig) {
     const fullPath = path.join(DIST_DIR, pageConfig.path);
     if (!fs.existsSync(fullPath)) return;
 
-    const { html, issues: precioIssues } = resolverPreciosOffer(
+    const { html: conPrecios, issues: precioIssues } = resolverPreciosOffer(
         fs.readFileSync(fullPath, 'utf8'), pageConfig.path
     );
+    const { html, aMano } = resolverAnios(conPrecios);
+    const aniosIssues = aMano.map(frase => `${pageConfig.path}: «${frase}» escrito a mano; usa {{anios_experiencia}}`);
     const dom = new JSDOM(html);
     const { document } = dom.window;
 
@@ -967,7 +970,7 @@ async function processPage(pageConfig) {
 
     fs.writeFileSync(fullPath, dom.serialize(), 'utf8');
 
-    return { videoIssue, catalogIssue, faqIssues, precioIssues, whatsappIssues, breadcrumbIssues: checkBreadcrumbs(document, pageConfig.path) };
+    return { videoIssue, catalogIssue, faqIssues, precioIssues, whatsappIssues, aniosIssues, breadcrumbIssues: checkBreadcrumbs(document, pageConfig.path) };
 }
 
 
@@ -1545,6 +1548,21 @@ function checkHorariosEnTexto() {
 }
 
 /**
+ * Aborta si una página publica unos años de experiencia que no son los de hoy, o un
+ * marcador `{{…}}` sin rellenar: la clienta lo leería tal cual.
+ */
+function checkAniosExperiencia() {
+    const issues = [];
+
+    forEachDistPage((relPath, html) => {
+        for (const frase of aniosEquivocados(html)) issues.push(`${relPath} — «${frase}»`);
+        for (const [marcador] of html.matchAll(/\{\{[\w.:]+\}\}/g)) issues.push(`${relPath} — ${marcador} sin rellenar`);
+    });
+
+    return issues;
+}
+
+/**
  * Aborta si un enlace de WhatsApp se publica sin destino, con otro número o sin mensaje.
  *
  * El mensaje es lo único que dice de qué página viene cada clienta. Dos enlaces estuvieron
@@ -1854,13 +1872,15 @@ async function runSSG() {
     const breadcrumbIssues = [];
     const precioIssues = [];
     const whatsappIssues = [];
+    const aniosIssues = [];
 
     for (const page of pages) {
         try {
-            const { videoIssue, catalogIssue, faqIssues: faqs, precioIssues: precios, whatsappIssues: enlaces, breadcrumbIssues: crumbs } = await processPage(page);
+            const { videoIssue, catalogIssue, faqIssues: faqs, precioIssues: precios, whatsappIssues: enlaces, aniosIssues: anios, breadcrumbIssues: crumbs } = await processPage(page);
             faqIssues.push(...faqs);
             precioIssues.push(...precios);
             whatsappIssues.push(...enlaces);
+            aniosIssues.push(...anios);
             if (videoIssue) videoIssues.push(videoIssue);
             if (catalogIssue) catalogIssues.push(catalogIssue);
             breadcrumbIssues.push(...crumbs);
@@ -2000,6 +2020,11 @@ async function runSSG() {
             titulo: 'Enlaces de WhatsApp escritos a mano, sin destino o sin mensaje',
             issues: [...whatsappIssues, ...checkEnlacesWhatsApp()],
             motivo: 'el número sale de siteConfig, y el mensaje es lo que dice de qué página viene la clienta.'
+        },
+        {
+            titulo: 'Años de experiencia a mano o desfasados, o marcadores sin rellenar',
+            issues: [...aniosIssues, ...checkAniosExperiencia()],
+            motivo: 'la cifra se calcula con el año de apertura de js/config.js; en pagesData, con aniosDeExperiencia().'
         },
         {
             titulo: 'Horarios escritos en el texto que no son los de la ficha de Google',
