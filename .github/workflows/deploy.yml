@@ -33,6 +33,10 @@ jobs:
       - name: 📦 Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Antes de compilar: con una prueba rota no se publica y la web queda como estaba.
+      - name: 🧪 Run tests
+        run: pnpm test
+
       - name: 🏗️ Build Project
         run: pnpm run build
         env:
