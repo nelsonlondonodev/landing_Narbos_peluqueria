@@ -263,6 +263,15 @@ export const videoCatalog = [
         // También es el vídeo de la página de maquillaje.
         // Miniatura propia (la portada antes/después, «Maquillaje»).
         thumbnailUrl: getYouTubeThumbnail('JZks6eFBy9Y', 'maxresdefault')
+    },
+    {
+        id: 'SYkXX95iWMM',
+        title: "De Boston a Chía: Dos Hermanas Cuentan su Experiencia de Color",
+        description: "Marcela viaja desde Boston a Colombia y vino con su hermana Jimena a hacerse el color en Narbo's Salón Spa, Chía. Cuentan cómo les fue y muestran el resultado: rubios suaves, raíz más oscura y ondas con movimiento.",
+        uploadDate: "2026-12-28T01:28:59-05:00",
+        // También es el vídeo de la página de color (sustituye a `nDH5jTYxaU8`, que sigue
+        // en la galería). Miniatura propia (la portada de las dos hermanas, «Color»).
+        thumbnailUrl: getYouTubeThumbnail('SYkXX95iWMM', 'maxresdefault')
     }
 ];
 
