@@ -581,19 +581,32 @@ export const pagesData = Object.freeze({
         metaTitle: "Coloración y Tinturas en Chía | Cubrimiento de Canas | Narbo's",
         metaDescription: "Especialistas en tintura global, retoque de raíz y matización en Chía. Brindamos cobertura 100% de canas y brillo duradero para tu cabello.",
         video: {
-            id: 'nDH5jTYxaU8',
+            id: 'SYkXX95iWMM',
+            // La portada de la edición (las dos hermanas, «Color»), 9:16 nativa.
+            poster: 'images/pages/peluqueria/video-color-cabello-testimonio-hermanas-chia.webp',
+            // Etiqueta «Nuevo» 28 días desde que salió en YouTube.
+            addedAt: '2026-12-28T01:28:59-05:00',
+            badgeDurationDays: 28,
             headingId: 'color-video-title',
-            heading: 'El poder del <span class="text-brand-green">diseño de color</span>',
-            body: 'De la raíz oscura al rubio dorado, en un solo servicio. Así construimos el color a medida: elegimos el tono que favorece tu piel, respetamos la fibra en cada paso y sellamos el brillo para que el resultado dure entre visitas.',
+            heading: 'Color de cabello en Chía: <span class="text-brand-green">lo cuentan ellas</span>',
+            body: 'Marcela viaja desde Boston a Colombia y vino con su hermana Jimena a hacerse el color. «El tiempo fue corto, el color fue el que queríamos y nos sentimos muy felices de estar acá», cuentan. Mira cómo quedaron: rubios suaves, raíz más oscura y ondas con movimiento.',
             ctaLabel: 'Agendar mi Color',
-            ctaMessage: 'Hola, vi el video de diseño de color en su web y quiero agendar mi diagnóstico.',
-            alt: "Antes y después de un diseño de color: rubio dorado con ondas realizado en Narbo's Salón Spa Chía",
-            ariaLabel: 'Reproducir video: Antes y Después, El Poder del Diseño de Color en Chía'
+            ctaMessage: 'Hola, vi el video de las hermanas en su web y quiero agendar una valoración de color.',
+            alt: "Dos hermanas con su color de cabello rubio y ondas recién hecho en Narbo's Salón Spa Chía",
+            ariaLabel: 'Reproducir video: Dos Hermanas Cuentan su Experiencia de Color en Chía'
         },
         // El vídeo de esta página vive en su propia sección, no en el bento: la galería
-        // queda solo para los antes/después. Al sacar el item `youtube` (era `horizontal`)
-        // la parrilla pasa de 3 filas con 2 huecos a 2 filas exactas de 4 columnas.
+        // queda solo para fotos de resultados. Tres verticales y dos cuadradas llenan justo
+        // 2 filas de 4 columnas: si entra otra pieza, hay que sacar una que ocupe lo mismo.
         gallery: [
+            {
+                type: 'image',
+                layout: 'vertical',
+                src: 'images/pages/peluqueria/color-rubio-raiz-oscura-ondas-chia.webp',
+                title: "Rubio con Raíz Oscura",
+                subtitle: "Color y ondas",
+                alt: "Color de cabello rubio con raíz oscura y ondas, clienta de frente en Narbo's Salón Spa Chía"
+            },
             {
                 type: 'image',
                 layout: 'vertical',
@@ -609,14 +622,6 @@ export const pagesData = Object.freeze({
                 title: "Cubrimiento Canas",
                 subtitle: "Acabado Natural",
                 alt: "Cobertura 100% de canas con acabado natural"
-            },
-            {
-                type: 'logo-card',
-                layout: 'horizontal',
-                src: 'images/brand/logo_narbos.webp',
-                title: "Expertos en Color",
-                subtitle: "Técnica Profesional",
-                alt: "Logo Narbos Salon Colorimetría"
             },
             {
                 type: 'image',

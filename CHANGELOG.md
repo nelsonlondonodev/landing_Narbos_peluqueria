@@ -6,6 +6,15 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 💬 Dos hermanas cuentan su color v2.8.103 (28 de diciembre de 2026)
+
+*   **Página de color**: el vídeo pasa a ser el testimonio de Marcela y Jimena (Short `SYkXX95iWMM`), con portada, etiqueta «Nuevo» y mensaje de WhatsApp propios. Sustituye al antes y después de agosto, que sigue en la galería de la home.
+*   **Galería de color**: entra la foto de un rubio con raíz oscura en lugar de la tarjeta grande del logo.
+*   **Home**: el testimonio encabeza la galería de vídeos.
+*   **Versión**: `v2.8.103`.
+
+---
+
 ## 🛡️ Privacidad y datos en un solo sitio v2.8.102 (26 de diciembre de 2026)
 
 *   **Consentimiento**: Clarity ya no se carga por su cuenta en cada página. En Europa espera al «Aceptar»; en Colombia sigue activo salvo que se rechace. El footer permite cambiar la elección, y el banner de cookies se lee mejor.
