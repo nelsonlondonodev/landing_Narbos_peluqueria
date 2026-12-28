@@ -596,9 +596,17 @@ export const pagesData = Object.freeze({
             ariaLabel: 'Reproducir video: Dos Hermanas Cuentan su Experiencia de Color en Chía'
         },
         // El vídeo de esta página vive en su propia sección, no en el bento: la galería
-        // queda solo para los antes/después. Al sacar el item `youtube` (era `horizontal`)
-        // la parrilla pasa de 3 filas con 2 huecos a 2 filas exactas de 4 columnas.
+        // queda solo para fotos de resultados. Tres verticales y dos cuadradas llenan justo
+        // 2 filas de 4 columnas: si entra otra pieza, hay que sacar una que ocupe lo mismo.
         gallery: [
+            {
+                type: 'image',
+                layout: 'vertical',
+                src: 'images/pages/peluqueria/color-rubio-raiz-oscura-ondas-chia.webp',
+                title: "Rubio con Raíz Oscura",
+                subtitle: "Color y ondas",
+                alt: "Color de cabello rubio con raíz oscura y ondas, clienta de frente en Narbo's Salón Spa Chía"
+            },
             {
                 type: 'image',
                 layout: 'vertical',
@@ -614,14 +622,6 @@ export const pagesData = Object.freeze({
                 title: "Cubrimiento Canas",
                 subtitle: "Acabado Natural",
                 alt: "Cobertura 100% de canas con acabado natural"
-            },
-            {
-                type: 'logo-card',
-                layout: 'horizontal',
-                src: 'images/brand/logo_narbos.webp',
-                title: "Expertos en Color",
-                subtitle: "Técnica Profesional",
-                alt: "Logo Narbos Salon Colorimetría"
             },
             {
                 type: 'image',
