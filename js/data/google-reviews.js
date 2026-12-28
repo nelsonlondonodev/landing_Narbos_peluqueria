@@ -1,12 +1,12 @@
 /**
  * AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
- * Última sincronización con Google Business Profile: 2026-12-25T10:56:16.601Z
+ * Última sincronización con Google Business Profile: 2026-12-28T06:43:00.056Z
  */
 const googleReviews = {
-    "lastSync": "2026-12-25T10:56:16.601Z",
+    "lastSync": "2026-12-28T06:43:00.056Z",
     "source": "Google Places API (Sincronizado)",
     "rating": 5,
-    "userRatingCount": 400,
+    "userRatingCount": 401,
     "reviews": [
         {
             "author": "Allyhome Manager",
@@ -33,7 +33,7 @@ const googleReviews = {
             "author": "Marcela Cardona",
             "rating": 5,
             "text": "Me encanto la experiencia, el color fue tal cual como lo deseaba, usan una técnica llamada air touch lo que evita el carbado que enreda el cabello. Adicional la atención de José, Alex y Camilo fue muy amable y profesional. Ameeeeee!",
-            "relativeTime": "Hace una semana",
+            "relativeTime": "Hace 2 semanas",
             "verified": true
         },
         {
