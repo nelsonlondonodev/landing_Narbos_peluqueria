@@ -1,5 +1,7 @@
 import { getNewBadgeHTML } from '../utils/newBadge.js';
 import { getPlayIconHTML } from '../utils/playIcon.js';
+import { calcularCorte, columnasUsadas } from '../utils/rejillaBento.js';
+import { getVerMasButtonHTML } from './VerMasButton.js';
 
 /**
  * Genera el HTML para un Bento Grid Item.
@@ -23,16 +25,6 @@ const LAYOUT_CLASSES = {
  */
 function getSpanClass(layout) {
     return LAYOUT_CLASSES[layout] || LAYOUT_CLASSES['square'];
-}
-
-/**
- * Devuelve las dimensiones lógicas (ancho y alto en celdas) de un layout.
- */
-function getLayoutDimensions(layout) {
-    let w = 1, h = 1;
-    if (layout === 'featured-video' || layout === 'horizontal') w = 2;
-    if (layout === 'featured-video' || layout === 'vertical') h = 2;
-    return { w, h };
 }
 
 /**
@@ -138,7 +130,7 @@ function getTriggerLinkHTML(item, galleryId) {
 /**
  * Genera el HTML unitario de un card para el Bento. Ensambla todas sus partes.
  */
-function getGridItemHTML(item, index, options = {}) {
+function getGridItemHTML(item, index, options = {}, oculta = '') {
     const spanClass = getSpanClass(item.layout);
     const galleryId = getGalleryId(item, index, options);
     
@@ -150,7 +142,7 @@ function getGridItemHTML(item, index, options = {}) {
     const hiddenLinksHTML = getHiddenSubImagesHTML(item, galleryId);
 
     return `
-        <div class="${spanClass} relative group overflow-hidden rounded-2xl shadow-lg">
+        <div class="${spanClass} relative group overflow-hidden rounded-2xl shadow-lg${oculta && ` ${oculta}`}"${oculta && ' data-foto-extra'}>
             ${mediaHTML}
             ${badgeHTML}
             ${overlayHTML}
@@ -161,59 +153,65 @@ function getGridItemHTML(item, index, options = {}) {
 }
 
 /**
- * Simula el comportamiento del CSS Grid.
- * Determina cuántas columnas reales se usan para colapsar grids incompletos en ancho.
+ * Clase que esconde una foto (o el botón) según en qué pantallas le toque.
  */
-function calculateOptimalColumns(items) {
-    const grid = [];
-    let maxColUsed = -1;
-
-    items.forEach((item) => {
-        const { w, h } = getLayoutDimensions(item.layout);
-        let r = 0;
-        let placed = false;
-        
-        while (!placed) {
-            if (!grid[r]) grid[r] = [false, false, false, false];
-            
-            for (let c = 0; c <= 4 - w; c++) {
-                let empty = true;
-                for (let i = 0; i < h; i++) {
-                    if (!grid[r+i]) grid[r+i] = [false, false, false, false];
-                    for (let j = 0; j < w; j++) {
-                        if (grid[r+i][c+j]) { empty = false; break; }
-                    }
-                    if (!empty) break;
-                }
-                
-                if (empty) {
-                    for (let i = 0; i < h; i++) {
-                        for (let j = 0; j < w; j++) { 
-                            grid[r+i][c+j] = true; 
-                        }
-                    }
-                    if (c + w - 1 > maxColUsed) { maxColUsed = c + w - 1; }
-                    placed = true;
-                    break;
-                }
-            }
-            if (!placed) r++;
-        }
-    });
-    
-    const optimalCols = maxColUsed + 1 < 1 ? 4 : maxColUsed + 1;
-    return optimalCols;
+function claseOculta(enMovil, enEscritorio) {
+    if (enMovil && enEscritorio) return 'hidden';
+    if (enMovil) return 'max-md:hidden';
+    return enEscritorio ? 'md:hidden' : '';
 }
 
 /**
- * Función principal que orquesta y retorna todo el layout Bento
+ * El botón solo sale en las pantallas donde hay fotos escondidas.
+ */
+function getVerMasHTML(enMovil, enEscritorio) {
+    if (!enMovil && !enEscritorio) return '';
+    return `
+        <div class="mt-8 text-center ${claseOculta(!enMovil, !enEscritorio)}">
+            ${getVerMasButtonHTML({ texto: 'Ver más fotos', controla: 'bento-grid' })}
+        </div>
+    `;
+}
+
+/**
+ * Enseña las fotos que esconde «Ver más fotos» y lleva el foco a la primera, para que
+ * con teclado no se pierda cuando el botón desaparece.
+ * @param {Element} root Contenedor donde se pintó el bento.
+ * @param {() => void} [alAbrir]
+ */
+export function activarVerMas(root, alAbrir) {
+    const boton = root.querySelector('[data-gallery-more]');
+    boton?.addEventListener('click', () => {
+        const ocultas = [...root.querySelectorAll('[data-foto-extra]')];
+        // En cada pantalla se esconden fotos distintas: el foco va a la primera que no se veía.
+        const primera = ocultas.find(foto => foto.offsetParent === null) ?? ocultas[0];
+        ocultas.forEach(foto => {
+            foto.classList.remove('hidden', 'max-md:hidden', 'md:hidden');
+            foto.removeAttribute('data-foto-extra');
+        });
+        primera?.querySelector('a')?.focus({ preventScroll: true });
+        boton.parentElement.remove();
+        alAbrir?.();
+    });
+}
+
+/**
+ * Función principal que orquesta y retorna todo el layout Bento.
+ *
+ * Las galerías largas salen recortadas, con «Ver más fotos». Las escondidas siguen en el
+ * HTML: Google las ve, el visor las recorre y, al ir con `loading="lazy"`, no se descargan
+ * hasta que se enseñan.
  */
 export function getBentoGridHTML(items, options = {}) {
     if (!items || items.length === 0) return '';
 
-    const gridItemsHTML = items.map((item, index) => getGridItemHTML(item, index, options)).join('');
-    
-    const optimalCols = calculateOptimalColumns(items);
+    const optimalCols = columnasUsadas(items);
+    const movil = calcularCorte(items, 'movil');
+    const escritorio = calcularCorte(items, 'escritorio', optimalCols);
+
+    const gridItemsHTML = items.map((item, index) =>
+        getGridItemHTML(item, index, options, claseOculta(movil.has(index), escritorio.has(index)))
+    ).join('');
 
     const gridColsOptions = {
         1: 'md:grid-cols-1',
@@ -225,8 +223,9 @@ export function getBentoGridHTML(items, options = {}) {
     const dynamicGridClass = gridColsOptions[optimalCols] || 'md:grid-cols-4';
 
     return `
-        <div class="grid grid-cols-2 ${dynamicGridClass} gap-3 md:gap-4 auto-rows-[180px] md:auto-rows-[250px] grid-flow-row-dense" data-animation="fadeInUp" data-animation-delay="0.2s">
+        <div id="bento-grid" class="grid grid-cols-2 ${dynamicGridClass} gap-3 md:gap-4 auto-rows-[180px] md:auto-rows-[250px] grid-flow-row-dense" data-animation="fadeInUp" data-animation-delay="0.2s">
             ${gridItemsHTML}
         </div>
+        ${getVerMasHTML(movil.size > 0, escritorio.size > 0)}
     `;
 }

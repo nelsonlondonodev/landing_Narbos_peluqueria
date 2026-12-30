@@ -1,4 +1,5 @@
-import { getBentoGridHTML } from '../components/BentoGrid.js';
+import { activarVerMas, getBentoGridHTML } from '../components/BentoGrid.js';
+import { trackClarityEvent } from './clarity.js';
 import { initLightbox } from './lightbox.js';
 
 /**
@@ -22,6 +23,7 @@ export function pintarGaleria(root, config, { app, subtitulo, antes = '' }) {
     if (root.children.length === 0) {
         const fotos = config.gallery.map(item => app.resolveDeep(item));
         root.innerHTML = cabecera(subtitulo) + antes + getBentoGridHTML(fotos, config.galleryOptions || {});
+        activarVerMas(root, () => trackClarityEvent('ver_mas_fotos'));
     }
     initLightbox();
     return true;
