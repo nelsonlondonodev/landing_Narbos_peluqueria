@@ -3,6 +3,7 @@ import { GALLERY_INITIAL, GALLERY_STEP } from '../data/videoData.js';
 import { trackClarityEvent } from '../utils/clarity.js';
 import { getPlayIconHTML } from '../utils/playIcon.js';
 import { escapeHTML } from '../utils/escapeHTML.js';
+import { getVerMasButtonHTML } from './VerMasButton.js';
 
 /** @typedef {import('../data/videoData.js').VideoItem} VideoItem */
 
@@ -124,12 +125,7 @@ export class YouTubeGallery {
     _renderMoreButton() {
         if (this.newestFirst.length <= this.shown) return '';
 
-        return `
-            <button type="button" data-gallery-more aria-controls="${this.gridId}"
-                class="hidden md:inline-flex items-center px-8 py-3 border-2 border-brand-green text-brand-green font-bold rounded-full cursor-pointer hover:bg-brand-green hover:text-white transition-colors duration-300">
-                Ver más videos
-            </button>
-        `;
+        return getVerMasButtonHTML({ texto: 'Ver más videos', controla: this.gridId, display: 'hidden md:inline-flex' });
     }
 
     /**
