@@ -1287,8 +1287,21 @@ export const pagesData = Object.freeze({
                 badgeDurationDays: 28,
                 alt: "Uñas cortas con nail art navideño a mano alzada en vino, amarillo y naranja, con espiral y detalles de temporada"
             },
+            // Trabajo real, el mismo del post de la ficha del 2026-12-30. En grande, como la de
+            // Papá Noel de abajo: con las dos, la rejilla queda 4×7 y 2×11, sin huecos.
+            {
+                type: 'image',
+                layout: 'featured-video',
+                src: 'images/pages/unas/manicure-francesa-unas-cortas-chia-narbos.webp',
+                srcMobile: 'images/pages/unas/manicure-francesa-unas-cortas-chia-narbos-mobile.webp',
+                title: "Manicure Francesa",
+                subtitle: "Uñas cortas, punta blanca clásica",
+                addedAt: '2026-12-30T08:00:00-05:00',
+                badgeDurationDays: 28,
+                alt: "Manicure francesa en uñas cortas con base rosa translúcida y punta blanca fina en Narbo's Salón Spa, Chía"
+            },
             // Trabajo real del 2026-12-11, el mismo del post de la ficha del 2026-12-23. Va en grande
-            // (2×2 en escritorio, 1×2 en móvil): la rejilla queda 4×6 y 2×10, sin huecos.
+            // (2×2 en escritorio, 1×2 en móvil).
             {
                 type: 'image',
                 layout: 'featured-video',
