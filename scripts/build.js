@@ -6,10 +6,7 @@ import { fileURLToPath } from 'url';
 import crypto from 'crypto';
 import esbuild from 'esbuild';
 import { minify } from 'html-minifier-terser';
-import { loadEnv } from './load-env.js';
 import { CARPETAS_FUERA_DEL_SITIO } from './utils.js';
-
-loadEnv();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -125,7 +122,7 @@ const buildHTML = async () => {
 const copyAssets = async () => {
     log('Copying assets...');
     const assets = [
-        'images', 'fonts', 'vendor', 'blog/articles/images', 
+        'images', 'fonts', 'vendor', 'datos', 'blog/articles/images', 
         'robots.txt', 'sitemap.xml', 'llms.txt', '.htaccess'
     ];
     assets.forEach(asset => {
@@ -302,24 +299,6 @@ const runBuild = async () => {
         
         log('Running SSG...');
         await execPromise('node scripts/ssg.js');
-
-        log('Injecting Secrets...', colors.magenta);
-        // Clave WEB: viaja en el bundle público, por eso va restringida por referrer.
-        // Sin clave se inyecta cadena vacía y el cliente cae al horario del build.
-        // Nunca incrustar una clave literal aquí.
-        const apiKey = process.env.GOOGLE_MAPS_API_KEY_WEB || '';
-        if (!apiKey) {
-            log('⚠️  GOOGLE_MAPS_API_KEY_WEB ausente: el badge usará solo el horario estático.', colors.yellow);
-        }
-        const distJsFiles = getFiles(path.join(DIST_DIR, 'js'), '.js');
-        distJsFiles.forEach(file => {
-            let content = fs.readFileSync(file, 'utf8');
-            if (content.includes('___GOOGLE_MAPS_API_KEY___')) {
-                content = content.replace(/___GOOGLE_MAPS_API_KEY___/g, apiKey);
-                fs.writeFileSync(file, content, 'utf8');
-                log(`Clave inyectada en: ${path.basename(file)}`, colors.green);
-            }
-        });
 
         await injectModulePreloads();
         await versionAssets();

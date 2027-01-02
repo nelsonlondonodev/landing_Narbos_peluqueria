@@ -1,9 +1,9 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { PLACE_ID } from '../js/data/place-config.js';
 import { loadEnv } from './load-env.js';
 import { assertSyncedInCI } from './assert-synced.js';
+import { consultarHorario, escribirHorario } from './horario-google.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -50,32 +50,20 @@ async function syncHours() {
     if (apiKey) {
         try {
             console.log('📡 Realizando consulta HTTP a Google Places API...');
-            const url = `https://places.googleapis.com/v1/places/${PLACE_ID}?languageCode=es&fields=regularOpeningHours&key=${apiKey}`;
-            const response = await fetch(url);
+            const horario = await consultarHorario(apiKey);
 
-            if (!response.ok) {
-                throw new Error(`Google API respondió con código ${response.status}`);
-            }
-
-            const data = await response.json();
-
-            // Solo horario regular: este archivo es estático y currentOpeningHours
-            // caduca al terminar la semana del build. Los festivos y cierres
-            // excepcionales los resuelve GoogleMapsService en vivo desde el cliente.
-            const hours = data.regularOpeningHours || {};
-
-            if (hours.weekdayDescriptions && hours.weekdayDescriptions.length > 0) {
-                hoursData = {
-                    lastSync: new Date().toISOString(),
-                    source: 'Google Places API (Sincronizado)',
-                    weekdayText: hours.weekdayDescriptions,
-                    periods: hours.periods || fallbackHours.periods,
-                    schedule: fallbackHours.schedule // Mantenemos schedule para compatibilidad de fallback
-                };
-                console.log('✅ Datos de horarios obtenidos de Google exitosamente.');
-            } else {
-                console.warn('⚠️ La API de Google no retornó weekdayDescriptions. Usando fallback.');
-            }
+            // business-hours.js lleva solo el horario habitual: alimenta el HTML y el
+            // schema, que duran hasta el próximo build. Los festivos van en
+            // datos/horario.json, que la tarea diaria renueva sin desplegar.
+            escribirHorario(horario);
+            hoursData = {
+                lastSync: horario.lastSync,
+                source: 'Google Places API (Sincronizado)',
+                weekdayText: horario.regularWeekdayText,
+                periods: horario.regularPeriods,
+                schedule: fallbackHours.schedule // Mantenemos schedule para compatibilidad de fallback
+            };
+            console.log('✅ Datos de horarios obtenidos de Google exitosamente.');
         } catch (error) {
             console.error('❌ Error al consultar la API de Google, aplicando fallback seguro:', error.message);
         }

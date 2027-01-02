@@ -25,7 +25,7 @@ const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', '
  *
  * `currentOpeningHours` cubre los siete días que empiezan hoy, de modo que cada
  * día de la semana corresponde a su próxima fecha, contando hoy, en Bogotá. Por eso
- * los datos en vivo se piden con `desdeHoy`: de lunes a domingo mezclaban dos semanas,
+ * los datos de la semana se piden con `desdeHoy`: de lunes a domingo mezclaban dos semanas,
  * y el 31 de diciembre salía encima del 25. El horario del build es el habitual, sin
  * fechas, y se queda de lunes a domingo.
  *
@@ -64,6 +64,28 @@ export function buildHoursRows(weekdayText, { desdeHoy = false, specialDates = [
 
     if (desdeHoy) rows.sort((a, b) => (a.daysAhead ?? 7) - (b.daysAhead ?? 7));
     return rows.map(({ daysAhead, ...row }) => row);
+}
+
+/**
+ * Textos de la semana para hoy. Google describe siete días desde la consulta: si el
+ * archivo se queda atrasado, los días que ya no cubre pasan al horario habitual. Sin
+ * esto, el texto de un festivo pasado se repetía en el mismo día de la semana siguiente.
+ * @param {{ weekdayText: string[], regularWeekdayText?: string[], lastSync: string }} horario
+ * @param {Date} [now]
+ * @returns {string[]}
+ */
+export function textosVigentes({ weekdayText, regularWeekdayText = [], lastSync }, now = new Date()) {
+    const enUTC = ({ year, month, day }) => Date.UTC(year, month - 1, day);
+    const hoy = momentoEnZona(TIME_ZONE, now);
+    const consulta = momentoEnZona(TIME_ZONE, new Date(lastSync));
+    const atraso = Math.round((enUTC(hoy) - enUTC(consulta)) / 86400000);
+    const nombreDia = (texto) => texto.slice(0, texto.indexOf(':')).trim().toLowerCase();
+
+    return weekdayText.map(texto => {
+        const faltan = (DAY_INDEX[nombreDia(texto)] - diaDeLaSemana(hoy) + 7) % 7;
+        if (!(faltan + atraso > 6)) return texto;
+        return regularWeekdayText.find(t => nombreDia(t) === nombreDia(texto)) ?? texto;
+    });
 }
 
 /** Etiqueta en el tono dorado de la marca (brand-medium) para los días con horario especial. */

@@ -8,3 +8,6 @@ seo_tracking/
 gmb_inbox/*
 !gmb_inbox/.gitkeep
 !gmb_inbox/README.md
+
+# Horario del día: lo generan el build y la tarea diaria
+datos/

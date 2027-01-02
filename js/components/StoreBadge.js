@@ -1,5 +1,4 @@
-import { GoogleMapsService } from '../services/GoogleMapsService.js';
-import { siteConfig } from '../config.js';
+import { HorarioService } from '../services/HorarioService.js';
 import { TIME_ZONE } from '../data/place-config.js';
 import businessHours from '../data/business-hours.js';
 import { buildHoursRows, SPECIAL_BADGE_HTML } from '../utils/hoursRows.js';
@@ -14,8 +13,8 @@ export class StoreBadge {
         this.lastState = null;
         this.lastLabel = null;
         this.todayNote = null;
-        this.isLive = false;
-        this.liveData = null;
+        /** @type {import('../services/HorarioService.js').Horario|null} */
+        this.horarioDiario = null;
         this.weekdayText = businessHours.weekdayText || [];
     }
 
@@ -25,15 +24,13 @@ export class StoreBadge {
         // 1. Mostrar estado inicial basado en fallback local inmediato (LCP veloz)
         this.checkAndUpdate();
 
-        // 2. Intentar sincronizar estado real en vivo desde Google Maps (Places API)
+        // 2. Pasar al horario del día, con festivos (lo actualiza una tarea diaria)
         try {
-            const googleService = new GoogleMapsService(siteConfig.contact.googleMapsApiKey);
-            const liveData = await googleService.getBusinessHours();
+            const horario = await new HorarioService().getBusinessHours();
 
-            if (liveData && liveData.periods?.length) {
-                this.liveData = liveData;
-                this.isLive = true;
-                if (liveData.weekdayText?.length) this.weekdayText = liveData.weekdayText;
+            if (horario) {
+                this.horarioDiario = horario;
+                this.weekdayText = horario.weekdayText;
                 // Forzar el repintado: si la etiqueta no cambia, el popover se
                 // quedaba con el horario del build.
                 this.lastLabel = null;
@@ -44,17 +41,17 @@ export class StoreBadge {
         }
 
         // 3. Refrescar el estado cada minuto para que el badge no se congele
-        //    en pestañas abiertas mucho tiempo (no consume llamadas a la API).
+        //    en pestañas abiertas mucho tiempo.
         this.timer = setInterval(() => this.checkAndUpdate(), 60 * 1000);
     }
 
     checkAndUpdate() {
         if (!this.container) return;
-        // Datos en vivo de Google si los hay; si no, los sincronizados en el build.
+        // El horario del día si se pudo leer; si no, el del build.
         const delBuild = businessHours.periods || [];
         const { abierto: open, etiqueta: label, nota } = calcularEstadoNegocio({
-            periodos: this.liveData?.periods?.length ? this.liveData.periods : delBuild,
-            regulares: this.liveData?.regularPeriods?.length ? this.liveData.regularPeriods : delBuild,
+            periodos: this.horarioDiario?.periods ?? delBuild,
+            regulares: this.horarioDiario?.regularPeriods ?? delBuild,
             ahora: momentoEnZona(TIME_ZONE)
         });
         this.todayNote = nota;
@@ -62,7 +59,7 @@ export class StoreBadge {
         if (this.lastState !== open || this.lastLabel !== label) {
             this.lastState = open;
             this.lastLabel = label;
-            this.render(open, label, this.isLive);
+            this.render(open, label);
         }
     }
 
@@ -103,8 +100,8 @@ export class StoreBadge {
         }
 
         return buildHoursRows(this.weekdayText, {
-            desdeHoy: this.isLive,
-            specialDates: this.liveData?.specialDates
+            desdeHoy: Boolean(this.horarioDiario),
+            specialDates: this.horarioDiario?.specialDates
         }).map(row => {
             const colorClass = row.special ? 'text-brand-medium' : (row.closed ? 'text-red-400' : 'text-white');
 
@@ -119,13 +116,12 @@ export class StoreBadge {
 
     /**
      * Genera el HTML del popover flotante con el detalle de los horarios.
-     * @param {boolean} isLive
      * @returns {string} HTML del Popover
      */
-    _generatePopoverHTML(isLive) {
-        const syncText = isLive
-            ? 'Sincronizado en tiempo real con Google (incluye festivos y horarios especiales).'
-            : 'Mostrando horario local (sin conexión en tiempo real).';
+    _generatePopoverHTML() {
+        const syncText = this.horarioDiario
+            ? 'Actualizado a diario desde Google (incluye festivos y horarios especiales).'
+            : 'Horario habitual: puede cambiar en festivos.';
 
         const noteHtml = this.todayNote
             ? `<p class="mt-2 text-[10px] text-brand-gold font-semibold">${this.todayNote}</p>`
@@ -135,7 +131,7 @@ export class StoreBadge {
             <div id="store-badge-popover" class="absolute right-0 mt-2 w-64 bg-brand-gray-dark/95 backdrop-blur-md text-white rounded-xl shadow-2xl border border-white/10 p-4 invisible opacity-0 md:group-hover:visible md:group-hover:opacity-100 transition-all duration-300 z-50 text-left translate-y-1 md:group-hover:translate-y-0" role="region" aria-label="Detalle de horarios de atención">
                 <h4 class="font-serif font-bold text-xs text-brand-gold border-b border-white/10 pb-1.5 mb-2 flex justify-between items-center tracking-wider uppercase">
                     <span>Horario de Atención</span>
-                    <span class="text-[8px] px-1.5 py-0.5 rounded bg-white/10 font-sans tracking-normal lowercase font-semibold">${isLive ? 'en vivo' : 'local'}</span>
+                    <span class="text-[8px] px-1.5 py-0.5 rounded bg-white/10 font-sans tracking-normal lowercase font-semibold">${this.horarioDiario ? 'al día' : 'habitual'}</span>
                 </h4>
                 <ul class="space-y-1.5 text-[11px]">
                     ${this._generateScheduleRows()}
@@ -208,11 +204,11 @@ export class StoreBadge {
         });
     }
 
-    render(open, label, isLive = false) {
+    render(open, label) {
         if (!this.container) return;
 
         const { badgeClasses, dotColor, pingEffect } = this._getBadgeStyles(open);
-        const popoverHTML = this._generatePopoverHTML(isLive);
+        const popoverHTML = this._generatePopoverHTML();
 
         this.container.innerHTML = `
             <div class="relative inline-block group">

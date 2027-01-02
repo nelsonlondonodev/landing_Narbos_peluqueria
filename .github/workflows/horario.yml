@@ -1,0 +1,53 @@
+# Trae el horario de la ficha de Google, con sus festivos, y sube solo ese archivo.
+# La web lo lee de nuestro servidor: ningún visitante llama a Google.
+name: Horario diario
+
+on:
+  schedule:
+    - cron: '10 5 * * *' # 00:10 en Bogotá (UTC-5, sin cambio de hora)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  horario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 🚚 Get latest code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: 🛠️ Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+
+      # Si falla, los pasos siguientes no corren y el servidor conserva el último bueno.
+      - name: 🕐 Consultar el horario
+        run: node scripts/actualizar-horario.js
+        env:
+          GOOGLE_MAPS_API_KEY_BUILD: ${{ secrets.GOOGLE_MAPS_API_KEY_BUILD }}
+
+      # Se reintenta solo la subida: el SSH de Hostinger a veces no responde, y repetir
+      # el job entero gastaría otra consulta a Google.
+      - name: 🚀 Subir horario.json
+        env:
+          # La misma clave pública del servidor que en deploy.yml.
+          SSH_HOST_KEY: '[178.16.128.189]:65002 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIATqx21Ks8jSu0A+QcTfsP5pkni/nvSYSlPhOZfzBUKH'
+          SSH_PRIVATE_KEY_B64: ${{ secrets.SSH_PRIVATE_KEY_B64 }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_HOST_KEY" > ~/.ssh/known_hosts
+          echo "$SSH_PRIVATE_KEY_B64" | base64 -d > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          for intento in 1 2 3; do
+            rsync -vz \
+              -e "ssh -i ~/.ssh/deploy_key -p 65002 -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=20" \
+              datos/horario.json "u749405456@178.16.128.189:domains/narbossalon.com/public_html/datos/horario.json" && exit 0
+            echo "Intento $intento fallido"
+            [ "$intento" -lt 3 ] && sleep 60
+          done
+          echo "::error::No se pudo subir horario.json; la web sigue con el anterior."
+          exit 1
