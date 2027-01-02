@@ -272,6 +272,14 @@ export const videoCatalog = [
         // También es el vídeo de la página de color (sustituye a `nDH5jTYxaU8`, que sigue
         // en la galería). Miniatura propia (la portada de las dos hermanas, «Color»).
         thumbnailUrl: getYouTubeThumbnail('SYkXX95iWMM', 'maxresdefault')
+    },
+    {
+        id: 'I77FV_2xeNo',
+        title: "Color de Cabello sin Decoloración en Chía: Antes y Después",
+        description: "De un castaño oscuro y liso a un castaño miel con luz y ondas, sin decoloración. El color se trabaja mechón a mechón en Narbo's Salón Spa, Chía, y empieza siempre por una valoración.",
+        uploadDate: "2027-01-02T03:20:14-05:00",
+        // Miniatura propia (la portada antes/después, «Color sin decoloración»).
+        thumbnailUrl: getYouTubeThumbnail('I77FV_2xeNo', 'maxresdefault')
     }
 ];
 

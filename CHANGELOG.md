@@ -6,6 +6,14 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 🍯 Color sin decoloración en la home v2.8.105 (2 de enero de 2027)
+
+*   **Home**: el Short del color sin decoloración (`I77FV_2xeNo`) encabeza la galería de vídeos, con su `VideoObject`. La página de color conserva el testimonio de las dos hermanas.
+*   **Reseñas**: la cifra de Google pasa a 403.
+*   **Versión**: `v2.8.105`.
+
+---
+
 ## 💅 Galerías con «Ver más fotos» v2.8.104 (30 de diciembre de 2026)
 
 *   **Galerías de fotos**: las largas (uñas, maquillaje y, en móvil, acrílicas y gel) enseñan hasta 4 filas en escritorio y 6 en móvil, y el resto se abre con «Ver más fotos». El corte es automático y sin huecos (`js/utils/rejillaBento.js`). Evento de Clarity `ver_mas_fotos`.
