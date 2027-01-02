@@ -1,12 +1,12 @@
 /**
  * AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
- * Última sincronización con Google Business Profile: 2026-12-30T08:55:27.983Z
+ * Última sincronización con Google Business Profile: 2027-01-02T08:25:01.755Z
  */
 const googleReviews = {
-    "lastSync": "2026-12-30T08:55:27.983Z",
+    "lastSync": "2027-01-02T08:25:01.755Z",
     "source": "Google Places API (Sincronizado)",
     "rating": 5,
-    "userRatingCount": 402,
+    "userRatingCount": 403,
     "reviews": [
         {
             "author": "Allyhome Manager",
@@ -19,7 +19,7 @@ const googleReviews = {
             "author": "Diana Acosta",
             "rating": 5,
             "text": "Siempre es un placer regresar. Ceci, de uñas, es maravillosa y siempre me atiende con muchísimo cariño, dedicación y profesionalismo. Ya es parte de lo especial de cada visita. Esta vez también tuve la oportunidad de conocer a Cristian, de color, por primera vez, y quedé encantada con su trabajo. Fue muy atento, profesional y cuidó cada detalle. ¡Gracias a ambos por hacer que la experiencia sea siempre tan especial! Sin duda, un equipo excelente.",
-            "relativeTime": "Hace 2 semanas",
+            "relativeTime": "Hace 3 semanas",
             "verified": true
         },
         {
