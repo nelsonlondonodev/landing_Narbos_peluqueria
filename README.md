@@ -66,10 +66,10 @@ cd landing_Narbos_peluqueria
 pnpm install
 
 cp .env.example .env
-# Completa GOOGLE_MAPS_API_KEY en .env con una clave restringida a tu dominio/localhost.
+# Completa GOOGLE_MAPS_API_KEY_BUILD en .env (ver los comentarios del archivo).
 ```
 
-`.env` nunca se commitea (está en `.gitignore`); el build la inyecta en tiempo de compilación (ver `scripts/build.js`).
+`.env` nunca se commitea (está en `.gitignore`); la clave solo la usan los scripts de Node y nunca llega al navegador.
 
 ## Scripts disponibles
 

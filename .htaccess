@@ -65,13 +65,15 @@
     ExpiresByType application/xml "access plus 0 seconds"
     ExpiresByType text/xml "access plus 0 seconds"
     ExpiresByType text/plain "access plus 0 seconds"
+    # datos/horario.json cambia cada dia: con 1 mes de cache los festivos llegarian tarde.
+    ExpiresByType application/json "access plus 0 seconds"
 </IfModule>
 
 <IfModule mod_headers.c>
     <FilesMatch "\.(ico|pdf|flv|jpg|jpeg|png|gif|webp|js|css|swf|mp4|svg|woff2)$">
         Header set Cache-Control "max-age=31536000, public"
     </FilesMatch>
-    <FilesMatch "\.(html|htm)$">
+    <FilesMatch "\.(html|htm|json)$">
         # Sin `no-store`: se revalida en cada visita, pero el navegador puede
         # restaurar la pagina al instante con el boton «atras».
         Header set Cache-Control "max-age=0, no-cache, must-revalidate"

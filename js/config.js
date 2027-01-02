@@ -151,7 +151,7 @@ const enlaceWhatsApp = (mensaje) => `https://wa.me/${NUMERO}?text=${encodeURICom
  * Configuración global del sitio.
  */
 export const siteConfig = Object.freeze({
-    version: "2.8.105", // Versión actualizada
+    version: "2.8.106", // Versión actualizada
     basePath: BASE_PATH,
     socialLinks: [
         {
@@ -190,8 +190,7 @@ export const siteConfig = Object.freeze({
         mapsLink: "https://maps.app.goo.gl/h3sVPXeiKamdy9KH9",
         mapsEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3975.3509389748656!2d-74.039479227166!3d4.880758995095013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4079007a3b0ab7%3A0xb81b9628c4e7ebba!2zUGVsdXF1ZXLDrWEgfCBOYXJib-KAmXMgc2Fsw7NuIHNwYSB8IENoaWE!5e0!3m2!1ses-419!2ses!4v1773042307626!5m2!1ses-419!2ses",
         googleAnalyticsId: "G-7XLWJJBSDL",
-        clarityId: "xcdx7c8sub",
-        googleMapsApiKey: "___GOOGLE_MAPS_API_KEY___"
+        clarityId: "xcdx7c8sub"
     }
 });
 

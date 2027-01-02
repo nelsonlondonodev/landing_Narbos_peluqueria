@@ -6,6 +6,15 @@ Todos los cambios notables de este proyecto se documentan en este archivo, en or
 
 ---
 
+## 🕐 El horario ya no se consulta desde el navegador v2.8.106 (2 de enero de 2027)
+
+*   **Horario**: la web lee `datos/horario.json` de nuestro servidor en lugar de llamar a Google en cada visita, que se facturaba. Conserva los festivos y calcula «abierto/cerrado» con la hora de Bogotá.
+*   **Tarea diaria**: el workflow «Horario diario» consulta la ficha a las 00:10 de Bogotá y sube solo ese archivo. Si falla, queda el último horario bueno.
+*   **Seguridad**: la clave de Google para el navegador sale del código.
+*   **Versión**: `v2.8.106`.
+
+---
+
 ## 🍯 Color sin decoloración en la home v2.8.105 (2 de enero de 2027)
 
 *   **Home**: el Short del color sin decoloración (`I77FV_2xeNo`) encabeza la galería de vídeos, con su `VideoObject`. La página de color conserva el testimonio de las dos hermanas.

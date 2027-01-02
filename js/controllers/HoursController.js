@@ -1,15 +1,14 @@
-import { GoogleMapsService } from '../services/GoogleMapsService.js';
-import { siteConfig } from '../config.js';
+import { HorarioService } from '../services/HorarioService.js';
 import { buildHoursRows, hoursListHTML } from '../utils/hoursRows.js';
 
 /**
  * HoursController.js
  * Orquestador de la visualización de horarios. 
- * Maneja la transición entre el horario estático y la actualización dinámica desde Google.
+ * Maneja la transición entre el horario estático y el del día, que una tarea diaria trae de Google.
  */
 export class HoursController {
     constructor() {
-        this.googleService = new GoogleMapsService(siteConfig.contact.googleMapsApiKey);
+        this.horarioService = new HorarioService();
         this.containerId = 'hours-display-container'; // ID del contenedor en el footer/contacto
     }
 
@@ -19,12 +18,12 @@ export class HoursController {
     async init() {
         // 1. El HTML estático ya está renderizado (SEO garantizado).
         
-        // 2. Intentamos obtener la actualización "Live" desde Google
+        // 2. Lo cambiamos por el horario del día, con festivos
         try {
-            const liveData = await this.googleService.getBusinessHours();
+            const horario = await this.horarioService.getBusinessHours();
             
-            if (liveData) {
-                this.updateUI(liveData);
+            if (horario) {
+                this.updateUI(horario);
             }
         } catch (error) {
             // Fallback silencioso al horario estático (SEO)
@@ -32,7 +31,7 @@ export class HoursController {
     }
 
     /**
-     * Actualiza la interfaz de usuario con los datos frescos de Google.
+     * Actualiza la interfaz de usuario con el horario del día.
      * Implementa una transición suave para evitar parpadeos (FOUC).
      */
     updateUI(data) {
@@ -54,7 +53,7 @@ export class HoursController {
             container.classList.add('transition-opacity', 'duration-500', 'opacity-0');
 
             setTimeout(() => {
-                target.innerHTML = this._buildHoursHTML(data.weekdayText, data.specialDates);
+                target.innerHTML = this._buildHoursHTML(data);
                 container.classList.remove('opacity-0');
                 container.classList.add('opacity-100');
             }, 500);
@@ -68,14 +67,19 @@ export class HoursController {
     _stampSync(container, data) {
         const syncTag = container.querySelector('.sync-timestamp');
         if (!syncTag) return;
-        syncTag.textContent = `Sincronizado con Google • ${new Date(data.lastSync).toLocaleDateString()}`;
+        syncTag.textContent = this._textoSync(data);
+    }
+
+    /** @private */
+    _textoSync({ lastSync }) {
+        return `Sincronizado con Google • ${new Date(lastSync).toLocaleDateString()}`;
     }
 
     /**
      * Construye la lista de horarios día a día, con los días especiales señalados.
      * @private
      */
-    _buildHoursHTML(weekdayText, specialDates = []) {
+    _buildHoursHTML({ weekdayText, specialDates, lastSync }) {
         const listHtml = hoursListHTML(buildHoursRows(weekdayText, { desdeHoy: true, specialDates }));
 
         return `
@@ -86,7 +90,7 @@ export class HoursController {
                 <span class="font-bold uppercase tracking-wider text-xs opacity-70">Horario de atención</span>
             </div>
             ${listHtml}
-            <span class="sync-timestamp text-[9px] opacity-30 mt-1 uppercase tracking-tighter">Sincronizado con Google • En Vivo</span>
+            <span class="sync-timestamp text-[9px] opacity-30 mt-1 uppercase tracking-tighter">${this._textoSync({ lastSync })}</span>
         `;
     }
 }

@@ -40,8 +40,6 @@ jobs:
       - name: 🏗️ Build Project
         run: pnpm run build
         env:
-          # WEB: se incrusta en el bundle, restringida por referrer al dominio.
-          GOOGLE_MAPS_API_KEY_WEB: ${{ secrets.GOOGLE_MAPS_API_KEY_WEB }}
           # BUILD: la usan los scripts de sync desde Node, sin restricción de referrer.
           GOOGLE_MAPS_API_KEY_BUILD: ${{ secrets.GOOGLE_MAPS_API_KEY_BUILD }}
 
@@ -49,7 +47,7 @@ jobs:
       # vaciaría la web.
       - name: 🛡️ Verify build is complete
         run: |
-          for file in dist/index.html dist/.htaccess; do
+          for file in dist/index.html dist/.htaccess dist/datos/horario.json; do
             test -s "$file" || { echo "::error::Falta $file; no se publica."; exit 1; }
           done
           total=$(find dist -type f ! -name '.DS_Store' | wc -l)
@@ -61,7 +59,7 @@ jobs:
       - name: 🚀 Deploy to Hostinger via rsync/SSH
         env:
           # Clave pública del servidor. Si Hostinger la cambia, la publicación se cancela:
-          # comprobar el motivo antes de actualizarla.
+          # comprobar el motivo antes de actualizarla (también está en horario.yml).
           SSH_HOST_KEY: '[178.16.128.189]:65002 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIATqx21Ks8jSu0A+QcTfsP5pkni/nvSYSlPhOZfzBUKH'
         run: |
           mkdir -p ~/.ssh
