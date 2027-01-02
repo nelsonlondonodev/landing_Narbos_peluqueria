@@ -1,9 +1,9 @@
 /**
  * AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
- * Última sincronización con Google Business Profile: 2027-01-02T08:25:01.755Z
+ * Última sincronización con Google Business Profile: 2027-01-02T08:27:31.731Z
  */
 const googleReviews = {
-    "lastSync": "2027-01-02T08:25:01.755Z",
+    "lastSync": "2027-01-02T08:27:31.731Z",
     "source": "Google Places API (Sincronizado)",
     "rating": 5,
     "userRatingCount": 403,
